@@ -1,0 +1,1557 @@
+---
+const quickActions = [
+  {
+    label: "Найти платёж",
+    prompt: "Найди платёж 900000000000310001 и объясни его статус и ошибку",
+    tone: "blue"
+  },
+  {
+    label: "VRP истекают",
+    prompt: "Покажи VRP consents, срок которых скоро истекает",
+    tone: "amber"
+  },
+  {
+    label: "Проблемные connections",
+    prompt: "Покажи проблемные bank connections и providers",
+    tone: "rose"
+  },
+  {
+    label: "Подготовить платёж",
+    prompt: "Подготовь sandbox-платёж на 850 EUR",
+    tone: "green"
+  }
+];
+---
+
+<!doctype html>
+<html lang="ru" class="se-root">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      name="description"
+      content="ALFA Pulse concept prototype: AI operations interface for synthetic Salt Edge API v6 data."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Salt Edge AI Operations Concept | ALFA Pulse</title>
+    <style is:inline>
+      :root {
+        color-scheme: light;
+        --ink: #142033;
+        --muted: #6b7687;
+        --line: #dfe4e7;
+        --paper: #f5f3ed;
+        --panel: #fffefa;
+        --navy: #0d1928;
+        --navy-2: #14263a;
+        --cyan: #68d8e5;
+        --lime: #b8e85c;
+        --amber: #f2c769;
+        --rose: #ee8f94;
+        --shadow: 0 22px 60px rgba(29, 39, 48, 0.09);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: var(--paper);
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        min-height: 100vh;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 74% -10%, rgba(104, 216, 229, 0.14), transparent 31rem),
+          var(--paper);
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      button:focus-visible,
+      input:focus-visible {
+        outline: 3px solid rgba(104, 216, 229, 0.5);
+        outline-offset: 2px;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .se-shell {
+        display: grid;
+        grid-template-columns: 248px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+
+      .se-sidebar {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        display: flex;
+        height: 100vh;
+        flex-direction: column;
+        padding: 26px 20px 20px;
+        color: #eef4f7;
+        background:
+          radial-gradient(circle at 20% 4%, rgba(104, 216, 229, 0.13), transparent 15rem),
+          linear-gradient(180deg, var(--navy-2), var(--navy));
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .se-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .se-brand-mark {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        color: var(--navy);
+        background: var(--lime);
+        border-radius: 11px;
+        font-weight: 900;
+        letter-spacing: -0.08em;
+        box-shadow: 0 8px 26px rgba(184, 232, 92, 0.18);
+      }
+
+      .se-brand-copy strong,
+      .se-brand-copy span {
+        display: block;
+      }
+
+      .se-brand-copy strong {
+        font-size: 15px;
+        letter-spacing: 0.02em;
+      }
+
+      .se-brand-copy span {
+        margin-top: 2px;
+        color: #9dafbd;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .se-sidebar-kicker {
+        margin: 38px 8px 10px;
+        color: #718799;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .se-nav {
+        display: grid;
+        gap: 7px;
+      }
+
+      .se-nav-button {
+        display: grid;
+        grid-template-columns: 29px minmax(0, 1fr) auto;
+        align-items: center;
+        width: 100%;
+        padding: 11px 12px;
+        color: #afbec9;
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 12px;
+        text-align: left;
+      }
+
+      .se-nav-button.is-active {
+        color: #f9fcfd;
+        background: rgba(255, 255, 255, 0.07);
+        border-color: rgba(255, 255, 255, 0.08);
+      }
+
+      .se-nav-icon {
+        display: grid;
+        width: 24px;
+        height: 24px;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .se-nav-count {
+        min-width: 22px;
+        padding: 3px 6px;
+        color: var(--navy);
+        background: var(--cyan);
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 800;
+        text-align: center;
+      }
+
+      .se-sidebar-meta {
+        display: grid;
+        gap: 9px;
+        margin-top: auto;
+        padding: 16px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+      }
+
+      .se-meta-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        color: #8fa2b1;
+        font-size: 11px;
+      }
+
+      .se-meta-row strong {
+        color: #e8f0f4;
+        font-size: 11px;
+      }
+
+      .se-dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        margin-right: 6px;
+        background: var(--lime);
+        border-radius: 50%;
+        box-shadow: 0 0 0 4px rgba(184, 232, 92, 0.1);
+      }
+
+      .se-main {
+        min-width: 0;
+      }
+
+      .se-topbar {
+        display: flex;
+        min-height: 69px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 13px 30px;
+        background: rgba(245, 243, 237, 0.86);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(16px);
+      }
+
+      .se-title-wrap {
+        min-width: 0;
+      }
+
+      .se-title-wrap h1 {
+        margin: 0;
+        font-size: 17px;
+        letter-spacing: -0.02em;
+      }
+
+      .se-title-wrap p {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .se-labels {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 7px;
+      }
+
+      .se-label {
+        padding: 6px 9px;
+        color: #405064;
+        background: #fffefa;
+        border: 1px solid #d9dee1;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 750;
+        letter-spacing: 0.02em;
+      }
+
+      .se-label--accent {
+        color: #26330e;
+        background: rgba(184, 232, 92, 0.34);
+        border-color: rgba(135, 177, 54, 0.42);
+      }
+
+      .se-content {
+        padding: 22px 28px 26px;
+      }
+
+      .se-workspace {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 278px;
+        gap: 18px;
+        max-width: 1440px;
+        margin: 0 auto;
+      }
+
+      .se-assistant-panel,
+      .se-context,
+      .se-audit-panel {
+        background: rgba(255, 254, 250, 0.94);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+      }
+
+      .se-assistant-panel {
+        display: flex;
+        min-height: calc(100vh - 118px);
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .se-panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 18px 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .se-panel-head h2 {
+        margin: 0;
+        font-size: 15px;
+      }
+
+      .se-panel-head p {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .se-runtime {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        color: #40552b;
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .se-runtime::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        background: var(--lime);
+        border-radius: 50%;
+      }
+
+      .se-messages {
+        display: grid;
+        align-content: start;
+        gap: 14px;
+        min-height: 360px;
+        padding: 22px 20px;
+      }
+
+      .se-message {
+        display: grid;
+        grid-template-columns: 32px minmax(0, 1fr);
+        gap: 11px;
+        max-width: 830px;
+      }
+
+      .se-message--user {
+        grid-template-columns: minmax(0, 1fr) 32px;
+        justify-self: end;
+        width: min(78%, 680px);
+      }
+
+      .se-avatar {
+        display: grid;
+        width: 32px;
+        height: 32px;
+        place-items: center;
+        color: var(--navy);
+        background: var(--cyan);
+        border-radius: 10px;
+        font-size: 10px;
+        font-weight: 900;
+      }
+
+      .se-message--user .se-avatar {
+        grid-column: 2;
+        color: #f5f8fa;
+        background: var(--navy-2);
+      }
+
+      .se-message-body {
+        min-width: 0;
+      }
+
+      .se-message--user .se-message-body {
+        grid-column: 1;
+        grid-row: 1;
+        padding: 11px 14px;
+        color: #eff5f7;
+        background: var(--navy-2);
+        border-radius: 14px 4px 14px 14px;
+      }
+
+      .se-message-body > p {
+        margin: 0;
+        color: #435064;
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .se-message--user .se-message-body > p {
+        color: inherit;
+      }
+
+      .se-result-card {
+        margin-top: 9px;
+        padding: 15px;
+        background: #fbfaf5;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+      }
+
+      .se-result-head {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .se-result-head h3 {
+        margin: 0;
+        font-size: 14px;
+      }
+
+      .se-result-head p {
+        margin: 5px 0 0;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.45;
+      }
+
+      .se-status {
+        flex: 0 0 auto;
+        padding: 5px 8px;
+        color: #324758;
+        background: #e8eef1;
+        border-radius: 999px;
+        font-size: 9px;
+        font-weight: 900;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .se-status--failed,
+      .se-status--disabled {
+        color: #72272c;
+        background: #f8dfe1;
+      }
+
+      .se-status--active,
+      .se-status--initiated {
+        color: #39521b;
+        background: #e6f2ca;
+      }
+
+      .se-data-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 13px;
+      }
+
+      .se-data {
+        min-width: 0;
+        padding: 10px;
+        background: #fffefa;
+        border: 1px solid #e4e6e5;
+        border-radius: 10px;
+      }
+
+      .se-data span,
+      .se-data strong {
+        display: block;
+      }
+
+      .se-data span {
+        color: #7a8390;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .se-data strong {
+        overflow: hidden;
+        margin-top: 4px;
+        color: #26354a;
+        font-size: 11px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .se-diagnostic {
+        margin-top: 10px;
+        padding: 11px 12px;
+        color: #6d3034;
+        background: #fff1f1;
+        border-left: 3px solid var(--rose);
+        border-radius: 8px;
+        font-size: 11px;
+        line-height: 1.5;
+      }
+
+      .se-items {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .se-item {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 14px;
+        align-items: center;
+        padding: 11px 12px;
+        background: #fffefa;
+        border: 1px solid #e5e7e5;
+        border-radius: 11px;
+      }
+
+      .se-item strong,
+      .se-item span {
+        display: block;
+      }
+
+      .se-item strong {
+        font-size: 11px;
+      }
+
+      .se-item span {
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 10px;
+      }
+
+      .se-days {
+        min-width: 54px;
+        padding: 7px 8px;
+        color: #70480d;
+        background: #fff0ca;
+        border-radius: 9px;
+        font-size: 10px;
+        font-weight: 900;
+        text-align: center;
+      }
+
+      .se-review {
+        margin-top: 12px;
+        overflow: hidden;
+        background: #fffefa;
+        border: 1px solid #d8dedf;
+        border-radius: 13px;
+      }
+
+      .se-review-banner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 11px 13px;
+        color: #3d4b59;
+        background: #edf4f1;
+        border-bottom: 1px solid #dce4e2;
+        font-size: 10px;
+        font-weight: 800;
+      }
+
+      .se-review-body {
+        padding: 13px;
+      }
+
+      .se-confirm {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        margin-top: 12px;
+        color: #4d5968;
+        font-size: 10px;
+        line-height: 1.45;
+      }
+
+      .se-confirm input {
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        accent-color: #638823;
+      }
+
+      .se-confirm-button {
+        width: 100%;
+        margin-top: 11px;
+        padding: 10px 13px;
+        color: #14210a;
+        background: var(--lime);
+        border: 0;
+        border-radius: 10px;
+        font-size: 11px;
+        font-weight: 900;
+      }
+
+      .se-confirm-button:disabled {
+        cursor: not-allowed;
+        opacity: 0.42;
+      }
+
+      .se-quick {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 0 20px 14px;
+      }
+
+      .se-quick button {
+        padding: 8px 10px;
+        color: #344152;
+        background: #fffefa;
+        border: 1px solid #d8dddf;
+        border-radius: 10px;
+        font-size: 10px;
+        font-weight: 750;
+      }
+
+      .se-quick button::before {
+        content: "";
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        margin-right: 7px;
+        background: var(--cyan);
+        border-radius: 50%;
+      }
+
+      .se-quick button[data-tone="amber"]::before {
+        background: var(--amber);
+      }
+
+      .se-quick button[data-tone="rose"]::before {
+        background: var(--rose);
+      }
+
+      .se-quick button[data-tone="green"]::before {
+        background: var(--lime);
+      }
+
+      .se-composer {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 9px;
+        margin-top: auto;
+        padding: 14px 20px 18px;
+        background: #f8f7f2;
+        border-top: 1px solid var(--line);
+      }
+
+      .se-composer input {
+        width: 100%;
+        padding: 11px 13px;
+        color: var(--ink);
+        background: #fffefa;
+        border: 1px solid #d4dadd;
+        border-radius: 11px;
+        font-size: 12px;
+      }
+
+      .se-composer button {
+        min-width: 94px;
+        padding: 10px 15px;
+        color: #edf6f8;
+        background: var(--navy-2);
+        border: 0;
+        border-radius: 11px;
+        font-size: 11px;
+        font-weight: 850;
+      }
+
+      .se-context {
+        align-self: start;
+        overflow: hidden;
+      }
+
+      .se-context-section {
+        padding: 16px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .se-context-section:last-child {
+        border-bottom: 0;
+      }
+
+      .se-context-title {
+        margin: 0 0 12px;
+        color: #6e7887;
+        font-size: 9px;
+        font-weight: 900;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+      }
+
+      .se-guardrail {
+        display: grid;
+        grid-template-columns: 19px minmax(0, 1fr);
+        gap: 8px;
+        margin-top: 10px;
+        color: #536071;
+        font-size: 10px;
+        line-height: 1.45;
+      }
+
+      .se-check {
+        display: grid;
+        width: 18px;
+        height: 18px;
+        place-items: center;
+        color: #476717;
+        background: #eaf5d1;
+        border-radius: 6px;
+        font-size: 9px;
+        font-weight: 900;
+      }
+
+      .se-stat {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-top: 9px;
+        color: #6f7885;
+        font-size: 10px;
+      }
+
+      .se-stat strong {
+        color: #213249;
+        font-size: 17px;
+      }
+
+      .se-footer-note {
+        margin: 12px 0 0;
+        color: #89919b;
+        font-size: 9px;
+        line-height: 1.5;
+      }
+
+      .se-audit-panel {
+        min-height: calc(100vh - 118px);
+        overflow: hidden;
+      }
+
+      .se-audit-summary {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .se-audit-summary div {
+        padding: 13px;
+        background: #f8f7f2;
+        border: 1px solid #e0e4e3;
+        border-radius: 11px;
+      }
+
+      .se-audit-summary span,
+      .se-audit-summary strong {
+        display: block;
+      }
+
+      .se-audit-summary span {
+        color: var(--muted);
+        font-size: 9px;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .se-audit-summary strong {
+        margin-top: 4px;
+        font-size: 20px;
+      }
+
+      .se-audit-list {
+        display: grid;
+        gap: 0;
+        padding: 0 20px 20px;
+      }
+
+      .se-audit-row {
+        display: grid;
+        grid-template-columns: 86px 170px minmax(0, 1fr);
+        gap: 13px;
+        padding: 13px 5px;
+        border-bottom: 1px solid #e3e5e4;
+        font-size: 10px;
+        line-height: 1.45;
+      }
+
+      .se-audit-row time {
+        color: #8b939c;
+      }
+
+      .se-audit-row strong {
+        color: #2c3e52;
+      }
+
+      .se-audit-row span {
+        color: #626d7b;
+      }
+
+      .se-empty {
+        padding: 45px 20px;
+        color: var(--muted);
+        font-size: 12px;
+        text-align: center;
+      }
+
+      @media (max-width: 1050px) {
+        .se-shell {
+          grid-template-columns: 210px minmax(0, 1fr);
+        }
+
+        .se-workspace {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .se-context {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .se-context-section {
+          border-right: 1px solid var(--line);
+          border-bottom: 0;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .se-shell {
+          display: block;
+        }
+
+        .se-sidebar {
+          position: static;
+          display: grid;
+          grid-template-columns: 1fr auto;
+          height: auto;
+          padding: 14px;
+        }
+
+        .se-sidebar-kicker,
+        .se-sidebar-meta {
+          display: none;
+        }
+
+        .se-nav {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+        }
+
+        .se-nav-button {
+          grid-template-columns: auto auto;
+          padding: 8px;
+        }
+
+        .se-nav-button > span:nth-child(2) {
+          display: none;
+        }
+
+        .se-topbar {
+          display: block;
+          padding: 14px 16px;
+        }
+
+        .se-labels {
+          justify-content: flex-start;
+          margin-top: 10px;
+        }
+
+        .se-content {
+          padding: 12px;
+        }
+
+        .se-assistant-panel,
+        .se-audit-panel {
+          min-height: calc(100vh - 150px);
+          border-radius: 14px;
+        }
+
+        .se-context {
+          grid-template-columns: 1fr;
+        }
+
+        .se-context-section {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .se-message--user {
+          width: 92%;
+        }
+
+        .se-data-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .se-audit-summary {
+          grid-template-columns: 1fr;
+        }
+
+        .se-audit-row {
+          grid-template-columns: 72px minmax(0, 1fr);
+        }
+
+        .se-audit-row span {
+          grid-column: 1 / -1;
+        }
+      }
+
+      @media (max-width: 440px) {
+        .se-brand-copy span {
+          display: none;
+        }
+
+        .se-label {
+          padding: 5px 7px;
+          font-size: 8px;
+        }
+
+        .se-messages,
+        .se-panel-head,
+        .se-quick,
+        .se-composer {
+          padding-left: 13px;
+          padding-right: 13px;
+        }
+
+        .se-data-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .se-composer {
+          grid-template-columns: 1fr;
+        }
+
+        .se-composer button {
+          min-height: 42px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="se-shell" data-app>
+      <aside class="se-sidebar">
+        <a class="se-brand" href="https://alfarank.com/alfa-pulse/" aria-label="ALFA Pulse">
+          <span class="se-brand-mark">AP</span>
+          <span class="se-brand-copy">
+            <strong>ALFA Pulse</strong>
+            <span>AI Operations Concept</span>
+          </span>
+        </a>
+
+        <p class="se-sidebar-kicker">Workspace</p>
+        <nav class="se-nav" aria-label="Разделы прототипа">
+          <button class="se-nav-button is-active" type="button" data-view-button="assistant">
+            <span class="se-nav-icon">AI</span>
+            <span>AI Assistant</span>
+          </button>
+          <button class="se-nav-button" type="button" data-view-button="audit">
+            <span class="se-nav-icon">AL</span>
+            <span>Audit Log</span>
+            <span class="se-nav-count" data-audit-count>0</span>
+          </button>
+        </nav>
+
+        <div class="se-sidebar-meta">
+          <div class="se-meta-row">
+            <span><i class="se-dot"></i>Runtime</span>
+            <strong data-runtime-side>Synthetic</strong>
+          </div>
+          <div class="se-meta-row">
+            <span>API contract</span>
+            <strong>Salt Edge v6</strong>
+          </div>
+          <div class="se-meta-row">
+            <span>Live payments</span>
+            <strong>Disabled</strong>
+          </div>
+        </div>
+      </aside>
+
+      <main class="se-main">
+        <header class="se-topbar">
+          <div class="se-title-wrap">
+            <h1>Salt Edge AI Operations</h1>
+            <p>Операционный AI-слой для диагностики и sandbox-действий</p>
+          </div>
+          <div class="se-labels" aria-label="Статус прототипа">
+            <span class="se-label se-label--accent">Concept prototype by ALFA Pulse</span>
+            <span class="se-label">Synthetic data</span>
+            <span class="se-label">Not an official Salt Edge product</span>
+          </div>
+        </header>
+
+        <div class="se-content">
+          <section data-view="assistant">
+            <div class="se-workspace">
+              <section class="se-assistant-panel">
+                <header class="se-panel-head">
+                  <div>
+                    <h2>AI Assistant</h2>
+                    <p>Детерминированный demo intent layer · Salt Edge API v6 contracts</p>
+                  </div>
+                  <span class="se-runtime" data-runtime>synthetic</span>
+                </header>
+
+                <div class="se-messages" data-messages aria-live="polite">
+                  <article class="se-message">
+                    <div class="se-avatar">AI</div>
+                    <div class="se-message-body">
+                      <p>
+                        Я работаю только с синтетическими данными и Fake/Sandbox Providers.
+                        Могу объяснить ошибку платежа, найти истекающие VRP consents,
+                        диагностировать connections или подготовить платёж для явного review.
+                      </p>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="se-quick" aria-label="Быстрые сценарии">
+                  {
+                    quickActions.map((action) => (
+                      <button
+                        type="button"
+                        data-quick-prompt={action.prompt}
+                        data-tone={action.tone}
+                      >
+                        {action.label}
+                      </button>
+                    ))
+                  }
+                </div>
+
+                <form class="se-composer" data-composer>
+                  <input
+                    name="message"
+                    autocomplete="off"
+                    aria-label="Сообщение AI Assistant"
+                    placeholder="Например: почему платёж 900000000000310001 завершился ошибкой?"
+                  />
+                  <button type="submit">Отправить</button>
+                </form>
+              </section>
+
+              <aside class="se-context">
+                <section class="se-context-section">
+                  <h2 class="se-context-title">Guardrails</h2>
+                  <div class="se-guardrail">
+                    <span class="se-check">✓</span>
+                    <span>Payment action невозможен без явного подтверждения review card.</span>
+                  </div>
+                  <div class="se-guardrail">
+                    <span class="se-check">✓</span>
+                    <span>Production и Live Providers программно запрещены.</span>
+                  </div>
+                  <div class="se-guardrail">
+                    <span class="se-check">✓</span>
+                    <span>PII маскируется до отображения и записи в Audit Log.</span>
+                  </div>
+                  <div class="se-guardrail">
+                    <span class="se-check">✓</span>
+                    <span>App-id и Secret доступны только Pages Functions.</span>
+                  </div>
+                </section>
+
+                <section class="se-context-section">
+                  <h2 class="se-context-title">Session activity</h2>
+                  <div class="se-stat">
+                    <span>Events</span>
+                    <strong data-stat-events>0</strong>
+                  </div>
+                  <div class="se-stat">
+                    <span>Confirmations</span>
+                    <strong data-stat-confirmations>0</strong>
+                  </div>
+                  <div class="se-stat">
+                    <span>Blocked actions</span>
+                    <strong data-stat-blocked>0</strong>
+                  </div>
+                </section>
+
+                <section class="se-context-section">
+                  <h2 class="se-context-title">Scope</h2>
+                  <div class="se-meta-row">
+                    <span>Data source</span>
+                    <strong data-runtime-source>Synthetic fixtures</strong>
+                  </div>
+                  <div class="se-meta-row">
+                    <span>Payments</span>
+                    <strong>Fake only</strong>
+                  </div>
+                  <p class="se-footer-note">
+                    Демонстрация компетенции ALFA Pulse. Не является официальным продуктом
+                    Salt Edge или production banking application.
+                  </p>
+                </section>
+              </aside>
+            </div>
+          </section>
+
+          <section class="se-audit-panel" data-view="audit" hidden>
+            <header class="se-panel-head">
+              <div>
+                <h2>Audit Log</h2>
+                <p>Запросы, guardrail-решения, подтверждения и результаты текущей сессии</p>
+              </div>
+              <span class="se-runtime">PII masked</span>
+            </header>
+            <div class="se-audit-summary">
+              <div><span>All events</span><strong data-audit-events>0</strong></div>
+              <div><span>Confirmations</span><strong data-audit-confirmations>0</strong></div>
+              <div><span>Blocked</span><strong data-audit-blocked>0</strong></div>
+            </div>
+            <div class="se-audit-list" data-audit-list>
+              <p class="se-empty">События появятся после первого запроса к AI Assistant.</p>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script is:inline>
+      (() => {
+        const app = document.querySelector("[data-app]");
+        if (!app) return;
+
+        const messages = app.querySelector("[data-messages]");
+        const composer = app.querySelector("[data-composer]");
+        const input = composer?.querySelector('input[name="message"]');
+        const submitButton = composer?.querySelector('button[type="submit"]');
+        const auditKey = "alfa-pulse-saltedge-audit-v1";
+
+        let events = [];
+        try {
+          events = JSON.parse(sessionStorage.getItem(auditKey) || "[]");
+          if (!Array.isArray(events)) events = [];
+        } catch {
+          events = [];
+        }
+
+        const escapeHtml = (value) =>
+          String(value ?? "")
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+
+        const maskAccount = (value) => {
+          const compact = String(value || "").replace(/\s+/g, "");
+          if (compact.length <= 8) return "••••";
+          return `${compact.slice(0, 4)}••••••••${compact.slice(-4)}`;
+        };
+
+        const maskText = (value) =>
+          String(value || "")
+            .replace(/\b[A-Z]{2}\d{2}[A-Z0-9]{10,30}\b/gi, maskAccount)
+            .replace(
+              /\b([A-Z0-9._%+-])[A-Z0-9._%+-]*@([A-Z0-9.-]+\.[A-Z]{2,})\b/gi,
+              "$1***@$2"
+            )
+            .replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, "***.***.***.***");
+
+        const timeLabel = (iso) =>
+          new Intl.DateTimeFormat("ru-RU", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
+          }).format(new Date(iso));
+
+        const persistAudit = () => {
+          sessionStorage.setItem(auditKey, JSON.stringify(events.slice(-100)));
+        };
+
+        const counts = () => ({
+          confirmations: events.filter((event) => event.type === "payment.explicitly_confirmed")
+            .length,
+          blocked: events.filter((event) => event.type.includes("blocked")).length
+        });
+
+        const renderAudit = () => {
+          const count = counts();
+          app.querySelectorAll("[data-audit-count], [data-stat-events], [data-audit-events]")
+            .forEach((node) => (node.textContent = String(events.length)));
+          app.querySelectorAll("[data-stat-confirmations], [data-audit-confirmations]")
+            .forEach((node) => (node.textContent = String(count.confirmations)));
+          app.querySelectorAll("[data-stat-blocked], [data-audit-blocked]")
+            .forEach((node) => (node.textContent = String(count.blocked)));
+
+          const list = app.querySelector("[data-audit-list]");
+          if (!list) return;
+          if (!events.length) {
+            list.innerHTML =
+              '<p class="se-empty">События появятся после первого запроса к AI Assistant.</p>';
+            return;
+          }
+          list.innerHTML = [...events]
+            .reverse()
+            .map(
+              (event) => `
+                <article class="se-audit-row">
+                  <time datetime="${escapeHtml(event.at)}">${timeLabel(event.at)}</time>
+                  <strong>${escapeHtml(event.type)}</strong>
+                  <span>${escapeHtml(event.detail)}</span>
+                </article>
+              `
+            )
+            .join("");
+        };
+
+        const audit = (type, detail) => {
+          events.push({
+            id: `${Date.now()}-${events.length}`,
+            at: new Date().toISOString(),
+            type,
+            detail: maskText(detail)
+          });
+          persistAudit();
+          renderAudit();
+        };
+
+        const setView = (viewName) => {
+          app.querySelectorAll("[data-view]").forEach((view) => {
+            view.hidden = view.getAttribute("data-view") !== viewName;
+          });
+          app.querySelectorAll("[data-view-button]").forEach((button) => {
+            button.classList.toggle(
+              "is-active",
+              button.getAttribute("data-view-button") === viewName
+            );
+          });
+        };
+
+        app.querySelectorAll("[data-view-button]").forEach((button) => {
+          button.addEventListener("click", () =>
+            setView(button.getAttribute("data-view-button") || "assistant")
+          );
+        });
+
+        const addUserMessage = (text) => {
+          const article = document.createElement("article");
+          article.className = "se-message se-message--user";
+          article.innerHTML = `
+            <div class="se-avatar">YOU</div>
+            <div class="se-message-body"><p>${escapeHtml(maskText(text))}</p></div>
+          `;
+          messages?.append(article);
+        };
+
+        const addAssistantShell = () => {
+          const article = document.createElement("article");
+          article.className = "se-message";
+          article.innerHTML = `
+            <div class="se-avatar">AI</div>
+            <div class="se-message-body"><p>Анализирую синтетические API-данные…</p></div>
+          `;
+          messages?.append(article);
+          article.scrollIntoView({ block: "nearest", behavior: "smooth" });
+          return article;
+        };
+
+        const dataCell = (label, value) => `
+          <div class="se-data">
+            <span>${escapeHtml(label)}</span>
+            <strong title="${escapeHtml(value)}">${escapeHtml(value)}</strong>
+          </div>
+        `;
+
+        const renderPaymentDiagnostic = (result) => {
+          const payment = result.payment;
+          const attrs = payment.payment_attributes || {};
+          const diagnostic = payment.diagnostic || {};
+          return `
+            <p>${escapeHtml(result.summary)}</p>
+            <section class="se-result-card">
+              <div class="se-result-head">
+                <div>
+                  <h3>${escapeHtml(result.title)}</h3>
+                  <p>${escapeHtml(payment.provider_name)} · ${escapeHtml(payment.template_identifier)}</p>
+                </div>
+                <span class="se-status se-status--${escapeHtml(payment.status)}">${escapeHtml(payment.status)}</span>
+              </div>
+              <div class="se-data-grid">
+                ${dataCell("Raw status", payment.raw_provider_status || "—")}
+                ${dataCell("Amount", `${attrs.amount} ${attrs.currency_code}`)}
+                ${dataCell("Creditor IBAN", attrs.creditor_iban)}
+                ${dataCell("Error class", diagnostic.error_class || "—")}
+                ${dataCell("Last attempt", payment.last_attempt?.id || "—")}
+                ${dataCell("Updated", new Date(payment.updated_at).toLocaleString("ru-RU"))}
+              </div>
+              ${
+                diagnostic.message
+                  ? `<div class="se-diagnostic"><strong>${escapeHtml(diagnostic.error_class)}</strong><br>${escapeHtml(diagnostic.message)}<br><br>Рекомендация: проверить доступность fake provider и повторить только после операторского решения.</div>`
+                  : ""
+              }
+            </section>
+          `;
+        };
+
+        const renderVrp = (result) => `
+          <p>${escapeHtml(result.summary)}</p>
+          <section class="se-result-card">
+            <div class="se-result-head">
+              <div><h3>${escapeHtml(result.title)}</h3><p>valid_until · active · 30-day threshold</p></div>
+              <span class="se-status se-status--active">read only</span>
+            </div>
+            <div class="se-items">
+              ${result.items
+                .map(
+                  (item) => `
+                    <article class="se-item">
+                      <div>
+                        <strong>${escapeHtml(item.provider_name)} · ${escapeHtml(item.consent_details.vrp_type)}</strong>
+                        <span>${escapeHtml(item.consent_details.creditor_account)} · лимит ${escapeHtml(item.consent_details.period_max_amount)} ${escapeHtml(item.consent_details.creditor_currency_code)} / ${escapeHtml(item.consent_details.period_type)}</span>
+                      </div>
+                      <div class="se-days">${escapeHtml(item.days_remaining)} дней</div>
+                    </article>
+                  `
+                )
+                .join("")}
+            </div>
+          </section>
+        `;
+
+        const renderConnections = (result) => `
+          <p>${escapeHtml(result.summary)}</p>
+          <section class="se-result-card">
+            <div class="se-result-head">
+              <div><h3>${escapeHtml(result.title)}</h3><p>status · last_attempt · last_stage</p></div>
+              <span class="se-status se-status--failed">attention</span>
+            </div>
+            <div class="se-items">
+              ${result.items
+                .map(
+                  (item) => `
+                    <article class="se-item">
+                      <div>
+                        <strong>${escapeHtml(item.provider_name)} · ${escapeHtml(item.provider_code)}</strong>
+                        <span>${escapeHtml(item.last_attempt.fail_error_class || "UnknownError")} · ${escapeHtml(item.last_attempt.fail_message || "No diagnostic message")} · stage: ${escapeHtml(item.last_attempt.last_stage?.name || "—")}</span>
+                      </div>
+                      <span class="se-status se-status--${escapeHtml(item.status)}">${escapeHtml(item.status)}</span>
+                    </article>
+                  `
+                )
+                .join("")}
+            </div>
+          </section>
+        `;
+
+        const renderPaymentReview = (result, article) => {
+          const draft = result.draft;
+          article.querySelector(".se-message-body").innerHTML = `
+            <p>${escapeHtml(result.summary)}</p>
+            <section class="se-result-card">
+              <div class="se-result-head">
+                <div><h3>${escapeHtml(result.title)}</h3><p>POST /payments/create · include_sandboxes: true</p></div>
+                <span class="se-status se-status--initiated">${escapeHtml(result.mode)}</span>
+              </div>
+              <div class="se-review">
+                <div class="se-review-banner">
+                  <span>PAYMENT REVIEW</span>
+                  <span>Live mode disabled</span>
+                </div>
+                <div class="se-review-body">
+                  <div class="se-data-grid">
+                    ${dataCell("Amount", `${draft.amount} ${draft.currency_code}`)}
+                    ${dataCell("Template", draft.template_identifier)}
+                    ${dataCell("Provider", "fake_client_xf")}
+                    ${dataCell("Creditor", draft.creditor_name)}
+                    ${dataCell("IBAN", draft.creditor_iban)}
+                    ${dataCell("End-to-end", draft.end_to_end_id)}
+                  </div>
+                  <label class="se-confirm">
+                    <input type="checkbox" data-payment-consent />
+                    <span>Я проверил сумму и получателя и явно подтверждаю создание только синтетического sandbox-result.</span>
+                  </label>
+                  <button class="se-confirm-button" type="button" data-confirm-payment disabled>
+                    Подтвердить sandbox payment
+                  </button>
+                </div>
+              </div>
+            </section>
+          `;
+
+          const consent = article.querySelector("[data-payment-consent]");
+          const confirm = article.querySelector("[data-confirm-payment]");
+          consent?.addEventListener("change", () => {
+            confirm.disabled = !consent.checked;
+          });
+
+          confirm?.addEventListener("click", async () => {
+            if (!consent?.checked || confirm.disabled) {
+              audit("payment.blocked", "Confirmation checkbox is required");
+              return;
+            }
+            confirm.disabled = true;
+            confirm.textContent = "Создаю synthetic result…";
+            audit("payment.explicitly_confirmed", `${draft.amount} ${draft.currency_code}`);
+
+            try {
+              const response = await fetch("/api/saltedge/payment", {
+                method: "POST",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify({
+                  draft: result.execution_draft,
+                  confirmed: true,
+                  confirmation_token: result.confirmation_token
+                })
+              });
+              const payload = await response.json();
+              if (!response.ok) throw new Error(payload.error || "Payment action failed");
+              const payment = payload.data.payment;
+              audit(
+                "payment.sandbox_result_created",
+                `Payment ${payment.id}; status ${payment.status}; live_mode false`
+              );
+              article.querySelector(".se-review-body").innerHTML = `
+                <div class="se-result-head">
+                  <div>
+                    <h3>Synthetic sandbox-result создан</h3>
+                    <p>Никакой реальный банк или live provider не вызывался.</p>
+                  </div>
+                  <span class="se-status se-status--initiated">${escapeHtml(payment.status)}</span>
+                </div>
+                <div class="se-data-grid">
+                  ${dataCell("Payment ID", payment.id)}
+                  ${dataCell("Raw status", payment.raw_provider_status || "—")}
+                  ${dataCell("Mode", payload.data.synthetic ? "synthetic" : "sandbox")}
+                </div>
+              `;
+            } catch (error) {
+              audit("payment.blocked", error instanceof Error ? error.message : "Payment failed");
+              confirm.disabled = false;
+              confirm.textContent = "Повторить sandbox payment";
+            }
+          });
+        };
+
+        const renderAssistantResult = (result, article) => {
+          const body = article.querySelector(".se-message-body");
+          if (!body) return;
+          if (result.kind === "payment_review") {
+            renderPaymentReview(result, article);
+            return;
+          }
+          if (result.kind === "payment_diagnostic") {
+            body.innerHTML = renderPaymentDiagnostic(result);
+            return;
+          }
+          if (result.kind === "vrp_expiring") {
+            body.innerHTML = renderVrp(result);
+            return;
+          }
+          if (result.kind === "connection_issues") {
+            body.innerHTML = renderConnections(result);
+            return;
+          }
+          body.innerHTML = `<p>${escapeHtml(result.summary || "Готов к следующему запросу.")}</p>`;
+        };
+
+        const runPrompt = async (prompt) => {
+          const message = String(prompt || "").trim();
+          if (!message || !messages) return;
+          addUserMessage(message);
+          audit("assistant.request", message);
+          const article = addAssistantShell();
+          if (input) input.value = "";
+          if (submitButton) submitButton.disabled = true;
+
+          try {
+            const response = await fetch("/api/saltedge/assistant", {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({ message })
+            });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || "Assistant request failed");
+            renderAssistantResult(result, article);
+            audit(
+              result.kind === "payment_review"
+                ? "guardrail.payment_review_created"
+                : `assistant.result.${result.kind}`,
+              result.title || result.kind
+            );
+          } catch (error) {
+            const detail = error instanceof Error ? error.message : "Unexpected error";
+            article.querySelector(".se-message-body").innerHTML =
+              `<div class="se-diagnostic">${escapeHtml(detail)}</div>`;
+            audit("assistant.request_failed", detail);
+          } finally {
+            if (submitButton) submitButton.disabled = false;
+            article.scrollIntoView({ block: "nearest", behavior: "smooth" });
+          }
+        };
+
+        composer?.addEventListener("submit", (event) => {
+          event.preventDefault();
+          runPrompt(input?.value || "");
+        });
+
+        app.querySelectorAll("[data-quick-prompt]").forEach((button) => {
+          button.addEventListener("click", () =>
+            runPrompt(button.getAttribute("data-quick-prompt") || "")
+          );
+        });
+
+        fetch("/api/saltedge/runtime")
+          .then((response) => response.json())
+          .then((runtime) => {
+            const mode = runtime.mode || "synthetic";
+            app.querySelectorAll("[data-runtime]").forEach((node) => (node.textContent = mode));
+            const side = app.querySelector("[data-runtime-side]");
+            const source = app.querySelector("[data-runtime-source]");
+            if (side) side.textContent = mode === "sandbox" ? "Sandbox" : "Synthetic";
+            if (source) {
+              source.textContent =
+                mode === "sandbox" ? "Salt Edge Fake Providers" : "Synthetic fixtures";
+            }
+          })
+          .catch(() => {});
+
+        renderAudit();
+      })();
+    </script>
+  </body>
+</html>

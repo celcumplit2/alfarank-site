@@ -11,7 +11,14 @@ const DEFAULT_ACCESS_CODE = "AlfaProjects-2026!";
 const isProtectedProjectPath = (pathname: string) =>
   /^\/projects(?:\/|$)/.test(pathname) || /^\/(ro|ru)\/projects(?:\/|$)/.test(pathname);
 
-const slashRedirects = new Set(["/alfa-pulse", "/ro/alfa-pulse", "/ru/alfa-pulse"]);
+const slashRedirects = new Set([
+  "/alfa-pulse",
+  "/ro/alfa-pulse",
+  "/ru/alfa-pulse",
+  "/saltedge"
+]);
+
+const SALTEDGE_HOST = "saltedge.alfarank.com";
 
 const isPublicPageRequest = (request: Request, pathname: string) => {
   if (request.method !== "GET" && request.method !== "HEAD") return false;
@@ -88,6 +95,11 @@ const readCookie = (request: Request, name: string) => {
 
 export const onRequest: PagesFunction<Env> = async ({ request, env, next }) => {
   const url = new URL(request.url);
+
+  if (url.hostname.toLowerCase() === SALTEDGE_HOST && (url.pathname === "/" || url.pathname === "/index.html")) {
+    url.pathname = "/saltedge/";
+    return Response.redirect(url.toString(), 302);
+  }
 
   if (/\/feed\/?$/.test(url.pathname)) {
     return goneResponse(request);
