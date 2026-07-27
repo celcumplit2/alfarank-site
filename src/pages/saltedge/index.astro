@@ -33,26 +33,51 @@ const quickActions = [
       name="description"
       content="ALFA Pulse concept prototype: AI operations interface for synthetic Salt Edge API v6 data."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://saltedge.alfarank.com/saltedge/" />
+    <meta property="og:title" content="Salt Edge AI Operations Concept | ALFA Pulse" />
+    <meta
+      property="og:description"
+      content="Synthetic open-banking operations prototype by ALFA Pulse. Not an official Salt Edge product."
+    />
+    <meta
+      property="og:image"
+      content="https://saltedge.alfarank.com/saltedge/og-saltedge-style.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Salt Edge AI Operations Concept | ALFA Pulse" />
+    <meta
+      name="twitter:description"
+      content="Synthetic open-banking operations prototype by ALFA Pulse. Not an official Salt Edge product."
+    />
+    <meta
+      name="twitter:image"
+      content="https://saltedge.alfarank.com/saltedge/og-saltedge-style.png"
+    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Salt Edge AI Operations Concept | ALFA Pulse</title>
     <style is:inline>
       :root {
         color-scheme: light;
-        --ink: #142033;
-        --muted: #6b7687;
-        --line: #dfe4e7;
-        --paper: #f5f3ed;
-        --panel: #fffefa;
-        --navy: #0d1928;
-        --navy-2: #14263a;
-        --cyan: #68d8e5;
-        --lime: #b8e85c;
-        --amber: #f2c769;
-        --rose: #ee8f94;
-        --shadow: 0 22px 60px rgba(29, 39, 48, 0.09);
+        --ink: #051539;
+        --muted: #5c6e93;
+        --line: #dbe0f0;
+        --paper: #f4f6fc;
+        --panel: #ffffff;
+        --navy: #051539;
+        --navy-2: #102452;
+        --blue: #1a47ed;
+        --blue-deep: #1238c4;
+        --blue-soft: #e8eeff;
+        --cyan: #5bc8dc;
+        --lime: #b7e178;
+        --amber: #ffc85c;
+        --rose: #ff5f5f;
+        --rose-soft: #fff0f0;
+        --shadow: 0 18px 46px rgba(5, 21, 57, 0.08);
         font-family:
-          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-          sans-serif;
+          Gilroy, "Avenir Next", "Segoe UI Variable", Inter, ui-sans-serif, system-ui,
+          -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       }
 
       * {
@@ -64,12 +89,14 @@ const quickActions = [
       }
 
       body {
+        position: relative;
         margin: 0;
         min-width: 320px;
         min-height: 100vh;
         color: var(--ink);
         background:
-          radial-gradient(circle at 74% -10%, rgba(104, 216, 229, 0.14), transparent 31rem),
+          radial-gradient(circle at 86% -8%, rgba(26, 71, 237, 0.12), transparent 30rem),
+          radial-gradient(circle at 62% 104%, rgba(255, 95, 95, 0.08), transparent 24rem),
           var(--paper);
       }
 
@@ -84,7 +111,7 @@ const quickActions = [
 
       button:focus-visible,
       input:focus-visible {
-        outline: 3px solid rgba(104, 216, 229, 0.5);
+        outline: 3px solid rgba(26, 71, 237, 0.28);
         outline-offset: 2px;
       }
 
@@ -94,7 +121,7 @@ const quickActions = [
 
       .se-shell {
         display: grid;
-        grid-template-columns: 248px minmax(0, 1fr);
+        grid-template-columns: 252px minmax(0, 1fr);
         min-height: 100vh;
       }
 
@@ -105,12 +132,12 @@ const quickActions = [
         display: flex;
         height: 100vh;
         flex-direction: column;
-        padding: 26px 20px 20px;
-        color: #eef4f7;
+        padding: 28px 20px 20px;
+        color: var(--ink);
         background:
-          radial-gradient(circle at 20% 4%, rgba(104, 216, 229, 0.13), transparent 15rem),
-          linear-gradient(180deg, var(--navy-2), var(--navy));
-        border-right: 1px solid rgba(255, 255, 255, 0.08);
+          linear-gradient(145deg, rgba(232, 238, 255, 0.82), transparent 42%),
+          #ffffff;
+        border-right: 1px solid var(--line);
       }
 
       .se-brand {
@@ -123,15 +150,17 @@ const quickActions = [
 
       .se-brand-mark {
         display: grid;
-        width: 38px;
-        height: 38px;
+        width: 40px;
+        height: 40px;
         place-items: center;
-        color: var(--navy);
-        background: var(--lime);
-        border-radius: 11px;
+        color: #ffffff;
+        background:
+          radial-gradient(circle at 78% 22%, var(--rose) 0 4px, transparent 5px),
+          var(--blue);
+        border-radius: 6px;
         font-weight: 900;
         letter-spacing: -0.08em;
-        box-shadow: 0 8px 26px rgba(184, 232, 92, 0.18);
+        box-shadow: 0 10px 24px rgba(26, 71, 237, 0.22);
       }
 
       .se-brand-copy strong,
@@ -140,21 +169,23 @@ const quickActions = [
       }
 
       .se-brand-copy strong {
-        font-size: 15px;
-        letter-spacing: 0.02em;
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
       }
 
       .se-brand-copy span {
         margin-top: 2px;
-        color: #9dafbd;
-        font-size: 11px;
-        letter-spacing: 0.08em;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
       }
 
       .se-sidebar-kicker {
         margin: 38px 8px 10px;
-        color: #718799;
+        color: var(--muted);
         font-size: 10px;
         font-weight: 800;
         letter-spacing: 0.14em;
@@ -172,17 +203,24 @@ const quickActions = [
         align-items: center;
         width: 100%;
         padding: 11px 12px;
-        color: #afbec9;
+        color: var(--muted);
         background: transparent;
         border: 1px solid transparent;
-        border-radius: 12px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 700;
         text-align: left;
       }
 
+      .se-nav-button:hover {
+        color: var(--blue);
+        background: rgba(232, 238, 255, 0.62);
+      }
+
       .se-nav-button.is-active {
-        color: #f9fcfd;
-        background: rgba(255, 255, 255, 0.07);
-        border-color: rgba(255, 255, 255, 0.08);
+        color: var(--blue);
+        background: var(--blue-soft);
+        border-color: rgba(26, 71, 237, 0.13);
       }
 
       .se-nav-icon {
@@ -190,8 +228,10 @@ const quickActions = [
         width: 24px;
         height: 24px;
         place-items: center;
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        border-radius: 8px;
+        color: var(--blue);
+        background: #ffffff;
+        border: 1px solid rgba(26, 71, 237, 0.18);
+        border-radius: 5px;
         font-size: 11px;
         font-weight: 800;
       }
@@ -199,8 +239,8 @@ const quickActions = [
       .se-nav-count {
         min-width: 22px;
         padding: 3px 6px;
-        color: var(--navy);
-        background: var(--cyan);
+        color: #ffffff;
+        background: var(--rose);
         border-radius: 999px;
         font-size: 10px;
         font-weight: 800;
@@ -212,9 +252,9 @@ const quickActions = [
         gap: 9px;
         margin-top: auto;
         padding: 16px;
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 14px;
+        background: #f7f9ff;
+        border: 1px solid var(--line);
+        border-radius: 8px;
       }
 
       .se-meta-row {
@@ -222,12 +262,12 @@ const quickActions = [
         align-items: center;
         justify-content: space-between;
         gap: 10px;
-        color: #8fa2b1;
+        color: var(--muted);
         font-size: 11px;
       }
 
       .se-meta-row strong {
-        color: #e8f0f4;
+        color: var(--ink);
         font-size: 11px;
       }
 
@@ -236,9 +276,9 @@ const quickActions = [
         width: 7px;
         height: 7px;
         margin-right: 6px;
-        background: var(--lime);
+        background: #3ab887;
         border-radius: 50%;
-        box-shadow: 0 0 0 4px rgba(184, 232, 92, 0.1);
+        box-shadow: 0 0 0 4px rgba(58, 184, 135, 0.11);
       }
 
       .se-main {
@@ -247,12 +287,12 @@ const quickActions = [
 
       .se-topbar {
         display: flex;
-        min-height: 69px;
+        min-height: 78px;
         align-items: center;
         justify-content: space-between;
         gap: 20px;
-        padding: 13px 30px;
-        background: rgba(245, 243, 237, 0.86);
+        padding: 14px 32px;
+        background: rgba(255, 255, 255, 0.9);
         border-bottom: 1px solid var(--line);
         backdrop-filter: blur(16px);
       }
@@ -263,14 +303,16 @@ const quickActions = [
 
       .se-title-wrap h1 {
         margin: 0;
-        font-size: 17px;
-        letter-spacing: -0.02em;
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.035em;
       }
 
       .se-title-wrap p {
         margin: 4px 0 0;
         color: var(--muted);
-        font-size: 11px;
+        font-size: 12px;
+        font-weight: 500;
       }
 
       .se-labels {
@@ -282,23 +324,23 @@ const quickActions = [
 
       .se-label {
         padding: 6px 9px;
-        color: #405064;
-        background: #fffefa;
-        border: 1px solid #d9dee1;
-        border-radius: 999px;
+        color: var(--muted);
+        background: #f7f9ff;
+        border: 1px solid var(--line);
+        border-radius: 5px;
         font-size: 10px;
-        font-weight: 750;
+        font-weight: 700;
         letter-spacing: 0.02em;
       }
 
       .se-label--accent {
-        color: #26330e;
-        background: rgba(184, 232, 92, 0.34);
-        border-color: rgba(135, 177, 54, 0.42);
+        color: #ffffff;
+        background: var(--blue);
+        border-color: var(--blue);
       }
 
       .se-content {
-        padding: 22px 28px 26px;
+        padding: 24px 30px 30px;
       }
 
       .se-workspace {
@@ -312,9 +354,9 @@ const quickActions = [
       .se-assistant-panel,
       .se-context,
       .se-audit-panel {
-        background: rgba(255, 254, 250, 0.94);
+        background: rgba(255, 255, 255, 0.96);
         border: 1px solid var(--line);
-        border-radius: 18px;
+        border-radius: 10px;
         box-shadow: var(--shadow);
       }
 
@@ -336,7 +378,9 @@ const quickActions = [
 
       .se-panel-head h2 {
         margin: 0;
-        font-size: 15px;
+        font-size: 17px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
       }
 
       .se-panel-head p {
@@ -349,7 +393,7 @@ const quickActions = [
         display: flex;
         align-items: center;
         gap: 7px;
-        color: #40552b;
+        color: #18865f;
         font-size: 10px;
         font-weight: 800;
         text-transform: uppercase;
@@ -359,7 +403,7 @@ const quickActions = [
         content: "";
         width: 7px;
         height: 7px;
-        background: var(--lime);
+        background: #3ab887;
         border-radius: 50%;
       }
 
@@ -389,17 +433,17 @@ const quickActions = [
         width: 32px;
         height: 32px;
         place-items: center;
-        color: var(--navy);
-        background: var(--cyan);
-        border-radius: 10px;
+        color: #ffffff;
+        background: var(--blue);
+        border-radius: 6px;
         font-size: 10px;
         font-weight: 900;
       }
 
       .se-message--user .se-avatar {
         grid-column: 2;
-        color: #f5f8fa;
-        background: var(--navy-2);
+        color: #ffffff;
+        background: var(--rose);
       }
 
       .se-message-body {
@@ -410,14 +454,14 @@ const quickActions = [
         grid-column: 1;
         grid-row: 1;
         padding: 11px 14px;
-        color: #eff5f7;
-        background: var(--navy-2);
-        border-radius: 14px 4px 14px 14px;
+        color: #ffffff;
+        background: var(--navy);
+        border-radius: 10px 3px 10px 10px;
       }
 
       .se-message-body > p {
         margin: 0;
-        color: #435064;
+        color: #425377;
         font-size: 13px;
         line-height: 1.55;
       }
@@ -429,9 +473,9 @@ const quickActions = [
       .se-result-card {
         margin-top: 9px;
         padding: 15px;
-        background: #fbfaf5;
+        background: #f8faff;
         border: 1px solid var(--line);
-        border-radius: 13px;
+        border-radius: 8px;
       }
 
       .se-result-head {
@@ -444,6 +488,7 @@ const quickActions = [
       .se-result-head h3 {
         margin: 0;
         font-size: 14px;
+        font-weight: 800;
       }
 
       .se-result-head p {
@@ -456,8 +501,8 @@ const quickActions = [
       .se-status {
         flex: 0 0 auto;
         padding: 5px 8px;
-        color: #324758;
-        background: #e8eef1;
+        color: #425377;
+        background: #e8ecf6;
         border-radius: 999px;
         font-size: 9px;
         font-weight: 900;
@@ -467,14 +512,14 @@ const quickActions = [
 
       .se-status--failed,
       .se-status--disabled {
-        color: #72272c;
-        background: #f8dfe1;
+        color: #b72b34;
+        background: #ffe5e5;
       }
 
       .se-status--active,
       .se-status--initiated {
-        color: #39521b;
-        background: #e6f2ca;
+        color: #127451;
+        background: #dff6ed;
       }
 
       .se-data-grid {
@@ -487,9 +532,9 @@ const quickActions = [
       .se-data {
         min-width: 0;
         padding: 10px;
-        background: #fffefa;
-        border: 1px solid #e4e6e5;
-        border-radius: 10px;
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: 6px;
       }
 
       .se-data span,
@@ -498,7 +543,7 @@ const quickActions = [
       }
 
       .se-data span {
-        color: #7a8390;
+        color: var(--muted);
         font-size: 9px;
         font-weight: 800;
         letter-spacing: 0.06em;
@@ -508,7 +553,7 @@ const quickActions = [
       .se-data strong {
         overflow: hidden;
         margin-top: 4px;
-        color: #26354a;
+        color: var(--ink);
         font-size: 11px;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -517,10 +562,10 @@ const quickActions = [
       .se-diagnostic {
         margin-top: 10px;
         padding: 11px 12px;
-        color: #6d3034;
-        background: #fff1f1;
+        color: #9c2f35;
+        background: var(--rose-soft);
         border-left: 3px solid var(--rose);
-        border-radius: 8px;
+        border-radius: 5px;
         font-size: 11px;
         line-height: 1.5;
       }
@@ -537,9 +582,9 @@ const quickActions = [
         gap: 14px;
         align-items: center;
         padding: 11px 12px;
-        background: #fffefa;
-        border: 1px solid #e5e7e5;
-        border-radius: 11px;
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: 6px;
       }
 
       .se-item strong,
@@ -560,9 +605,9 @@ const quickActions = [
       .se-days {
         min-width: 54px;
         padding: 7px 8px;
-        color: #70480d;
-        background: #fff0ca;
-        border-radius: 9px;
+        color: #8a5300;
+        background: #fff2cf;
+        border-radius: 5px;
         font-size: 10px;
         font-weight: 900;
         text-align: center;
@@ -571,9 +616,9 @@ const quickActions = [
       .se-review {
         margin-top: 12px;
         overflow: hidden;
-        background: #fffefa;
-        border: 1px solid #d8dedf;
-        border-radius: 13px;
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: 8px;
       }
 
       .se-review-banner {
@@ -582,9 +627,9 @@ const quickActions = [
         justify-content: space-between;
         gap: 12px;
         padding: 11px 13px;
-        color: #3d4b59;
-        background: #edf4f1;
-        border-bottom: 1px solid #dce4e2;
+        color: #ffffff;
+        background: var(--blue);
+        border-bottom: 1px solid var(--blue);
         font-size: 10px;
         font-weight: 800;
       }
@@ -607,17 +652,17 @@ const quickActions = [
         width: 16px;
         height: 16px;
         margin: 0;
-        accent-color: #638823;
+        accent-color: var(--blue);
       }
 
       .se-confirm-button {
         width: 100%;
         margin-top: 11px;
         padding: 10px 13px;
-        color: #14210a;
-        background: var(--lime);
+        color: #ffffff;
+        background: var(--blue);
         border: 0;
-        border-radius: 10px;
+        border-radius: 6px;
         font-size: 11px;
         font-weight: 900;
       }
@@ -625,6 +670,10 @@ const quickActions = [
       .se-confirm-button:disabled {
         cursor: not-allowed;
         opacity: 0.42;
+      }
+
+      .se-confirm-button:not(:disabled):hover {
+        background: var(--blue-deep);
       }
 
       .se-quick {
@@ -636,12 +685,18 @@ const quickActions = [
 
       .se-quick button {
         padding: 8px 10px;
-        color: #344152;
-        background: #fffefa;
-        border: 1px solid #d8dddf;
-        border-radius: 10px;
+        color: var(--ink);
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: 6px;
         font-size: 10px;
-        font-weight: 750;
+        font-weight: 700;
+      }
+
+      .se-quick button:hover {
+        color: var(--blue);
+        background: var(--blue-soft);
+        border-color: rgba(26, 71, 237, 0.25);
       }
 
       .se-quick button::before {
@@ -650,7 +705,7 @@ const quickActions = [
         width: 6px;
         height: 6px;
         margin-right: 7px;
-        background: var(--cyan);
+        background: var(--blue);
         border-radius: 50%;
       }
 
@@ -672,7 +727,7 @@ const quickActions = [
         gap: 9px;
         margin-top: auto;
         padding: 14px 20px 18px;
-        background: #f8f7f2;
+        background: #f7f9ff;
         border-top: 1px solid var(--line);
       }
 
@@ -680,19 +735,23 @@ const quickActions = [
         width: 100%;
         padding: 11px 13px;
         color: var(--ink);
-        background: #fffefa;
-        border: 1px solid #d4dadd;
-        border-radius: 11px;
+        background: #ffffff;
+        border: 1px solid #ccd4ea;
+        border-radius: 6px;
         font-size: 12px;
+      }
+
+      .se-composer input:focus {
+        border-color: var(--blue);
       }
 
       .se-composer button {
         min-width: 94px;
         padding: 10px 15px;
         color: #edf6f8;
-        background: var(--navy-2);
+        background: var(--blue);
         border: 0;
-        border-radius: 11px;
+        border-radius: 6px;
         font-size: 11px;
         font-weight: 850;
       }
@@ -700,6 +759,7 @@ const quickActions = [
       .se-context {
         align-self: start;
         overflow: hidden;
+        border-top: 4px solid var(--rose);
       }
 
       .se-context-section {
@@ -713,7 +773,7 @@ const quickActions = [
 
       .se-context-title {
         margin: 0 0 12px;
-        color: #6e7887;
+        color: var(--blue);
         font-size: 9px;
         font-weight: 900;
         letter-spacing: 0.11em;
@@ -725,7 +785,7 @@ const quickActions = [
         grid-template-columns: 19px minmax(0, 1fr);
         gap: 8px;
         margin-top: 10px;
-        color: #536071;
+        color: #4b5c80;
         font-size: 10px;
         line-height: 1.45;
       }
@@ -735,9 +795,9 @@ const quickActions = [
         width: 18px;
         height: 18px;
         place-items: center;
-        color: #476717;
-        background: #eaf5d1;
-        border-radius: 6px;
+        color: #ffffff;
+        background: var(--blue);
+        border-radius: 4px;
         font-size: 9px;
         font-weight: 900;
       }
@@ -747,12 +807,12 @@ const quickActions = [
         align-items: baseline;
         justify-content: space-between;
         margin-top: 9px;
-        color: #6f7885;
+        color: var(--muted);
         font-size: 10px;
       }
 
       .se-stat strong {
-        color: #213249;
+        color: var(--ink);
         font-size: 17px;
       }
 
@@ -778,9 +838,9 @@ const quickActions = [
 
       .se-audit-summary div {
         padding: 13px;
-        background: #f8f7f2;
-        border: 1px solid #e0e4e3;
-        border-radius: 11px;
+        background: #f7f9ff;
+        border: 1px solid var(--line);
+        border-radius: 6px;
       }
 
       .se-audit-summary span,
@@ -797,6 +857,7 @@ const quickActions = [
 
       .se-audit-summary strong {
         margin-top: 4px;
+        color: var(--blue);
         font-size: 20px;
       }
 
@@ -811,7 +872,7 @@ const quickActions = [
         grid-template-columns: 86px 170px minmax(0, 1fr);
         gap: 13px;
         padding: 13px 5px;
-        border-bottom: 1px solid #e3e5e4;
+        border-bottom: 1px solid var(--line);
         font-size: 10px;
         line-height: 1.45;
       }
