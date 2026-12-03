@@ -7,6 +7,7 @@ import SystemIcon from "@/components/SystemIcon.astro";
 import TurnstileField from "@/components/TurnstileField.astro";
 import Layout from "@/layouts/Layout.astro";
 import { landingOfferHeroVisual, landingOffers } from "@/data/landing";
+import indexableCases from "@/data/indexable-cases.json";
 import { localizePath, translateCopy } from "@/data/i18n";
 import type { Locale } from "@/data/i18n";
 
@@ -32,6 +33,10 @@ const isLeadOffer = offer.slug === "automate-lead-processing";
 const isContentOffer = offer.slug === "ai-content-workflow";
 const isCommerceOffer = offer.slug === "ecommerce-feed-system";
 const isWordPressOffer = offer.slug === "wordpress-crm-integration";
+const editorCase = "/cases/wp-plugins/checontai-content-checker/";
+const localizationCase = "/cases/content-systems/lang-localization/";
+const linkedCaseRoutes: (keyof typeof indexableCases)[] = isWordPressOffer ? [editorCase] : isContentOffer ? [editorCase, localizationCase] : [];
+const caseSectionTitle = { en: "Project examples", ro: "Exemple de proiecte", ru: "Примеры проектов" }[locale];
 const [beforeSignal, afterSignal, measurableSignal] = offer.proofSignals;
 const offerLowerTitle = offer.title.toLowerCase();
 const offerOutput = offer.desiredOutput.toLowerCase();
@@ -490,6 +495,17 @@ const structuredData = [
   </section>
 
   <LeadProofPatterns locale={locale} ctaHref="#landing-intake" />
+
+  {linkedCaseRoutes.length > 0 && (
+    <section class="section" data-no-translate>
+      <div class="section-header"><h2>{caseSectionTitle}</h2></div>
+      <ul class="feature-list">
+        {linkedCaseRoutes.map((route) => (
+          <li><a class="text-link" href={localizePath(route, locale)}>{indexableCases[route][locale].title}</a></li>
+        ))}
+      </ul>
+    </section>
+  )}
 
   <section class="section split-panel landing-conversion" id="landing-intake">
     <div class="landing-conversion__forms">

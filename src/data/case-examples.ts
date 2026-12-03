@@ -3759,6 +3759,7 @@ const contentSystems: CaseDirection = {
   summary:
     "Сюда входят Rewritegen, Bela, NOVA, массовые публикации, новостные материалы и генераторы структурированных документов.",
   examples: [
+    portfolioCase("lang-localization"),
     portfolioCase("bella-desktop"),
     portfolioCase("pdfka-document-studio"),
     {
@@ -4151,7 +4152,7 @@ const wpPlugins: CaseDirection = {
         "WordPress editorial QA plugin: score, reasons, review workflow, admin states and badge без ложных обещаний абсолютного AI detection.",
       source: "C:\\Zenno\\PL\\ai-detector-rank\\checontai-content-checker",
       presentation: projectPresentations.checontaiContentChecker,
-      status: "draft",
+      status: "first-wave",
       tags: ["WordPress", "editorial QA", "badge"],
       shift:
         "Показываем custom editorial plugin: проверка, score, review workflow и публичный/админский output.",

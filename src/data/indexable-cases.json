@@ -732,5 +732,178 @@
       "alt": "Testul offline al botului cu mesajul generat și rezultatele verificării.",
       "cta": "Discută despre un bot Telegram pentru alerte"
     }
+  },
+  "/cases/wp-plugins/checontai-content-checker/": {
+    "image": "/images/cases/checontai-editorial-evidence.png",
+    "imageWidth": 1280,
+    "imageHeight": 900,
+    "portfolio": "https://freelancehunt.com/showcase/work/checontai-proverka-teksta-wordpress/2111722.html",
+    "product": "https://wordpress.org/plugins/checontai-content-checker/",
+    "ru": {
+      "title": "ChecontAI — редакционная проверка текста в WordPress",
+      "summary": "Плагин WordPress оценивает признаки, важные для редактора, показывает примеры в тексте и помогает вести ручную проверку публикаций.",
+      "tags": [
+        "WordPress",
+        "Плагин",
+        "Редакционная проверка"
+      ],
+      "challenge": [
+        "Задача редактора",
+        "Перед выпуском статьи нужно быстро найти повторы, нечёткие формулировки и другие фрагменты, которые стоит проверить вручную."
+      ],
+      "method": [
+        "Как работает плагин",
+        "При сохранении записи ChecontAI рассчитывает локальные сигналы. В панели редактора можно открыть причины оценки, посмотреть выделенные примеры и отметить итог проверки."
+      ],
+      "result": [
+        "Публичный выпуск",
+        "Плагин опубликован в каталоге WordPress.org. На кадре из каталога открыта вкладка Evidence с примерами, которые редактор может сверить с исходным текстом."
+      ],
+      "caption": "Вкладка Evidence с выделенными примерами. Скриншот автора из каталога WordPress.org.",
+      "alt": "ChecontAI в WordPress: редакционная панель Evidence с подсвеченными фрагментами.",
+      "cta": "Обсудить разработку плагина WordPress",
+      "open": "Открыть плагин в WordPress.org",
+      "card": "Посмотреть работу на Freelancehunt"
+    },
+    "en": {
+      "title": "ChecontAI: editorial text review in WordPress",
+      "summary": "A WordPress plugin that shows editorial signals, highlights examples in the post and supports a manual review workflow.",
+      "tags": [
+        "WordPress",
+        "Plugin development",
+        "Editorial review"
+      ],
+      "challenge": [
+        "What an editor needs",
+        "Before publishing, an editor needs to identify repetition, vague phrasing and other passages for closer review."
+      ],
+      "method": [
+        "How the plugin works",
+        "ChecontAI calculates local signals when a post is saved. The editor can inspect the reasons and highlighted examples and record the review status."
+      ],
+      "result": [
+        "Published release",
+        "ChecontAI is available in the official WordPress directory. Its Evidence tab shows examples in context so an editor can assess each signal."
+      ],
+      "caption": "Evidence tab with highlighted examples. Author screenshot from WordPress.org.",
+      "alt": "ChecontAI Evidence tab in WordPress highlighting phrases for editorial review.",
+      "cta": "Discuss a WordPress plugin",
+      "open": "View the WordPress.org listing",
+      "card": "View on Freelancehunt"
+    },
+    "ro": {
+      "title": "ChecontAI: verificarea editorială a textelor în WordPress",
+      "summary": "Plugin WordPress care afișează semnale editoriale, evidențiază exemple în articol și susține revizuirea manuală.",
+      "tags": [
+        "WordPress",
+        "Plugin",
+        "Revizuire editorială"
+      ],
+      "challenge": [
+        "Sarcina editorului",
+        "Înainte de publicare, editorul trebuie să găsească repetiții, formulări vagi și alte fragmente care merită revizuite."
+      ],
+      "method": [
+        "Cum funcționează pluginul",
+        "ChecontAI calculează semnalele local la salvarea articolului. Editorul poate vedea motivele, exemplele evidențiate și starea revizuirii."
+      ],
+      "result": [
+        "Lansarea publică",
+        "Pluginul este disponibil în directorul oficial WordPress. Fila Evidence arată exemple în context pentru revizuirea editorială."
+      ],
+      "caption": "Fila Evidence cu exemple evidențiate. Captura autorului din WordPress.org.",
+      "alt": "Fila Evidence din ChecontAI, cu fragmente evidențiate pentru editor.",
+      "cta": "Discută despre dezvoltarea unui plugin WordPress",
+      "open": "Vezi pluginul pe WordPress.org",
+      "card": "Vezi proiectul pe Freelancehunt"
+    }
+  },
+  "/cases/content-systems/lang-localization/": {
+    "image": "/images/cases/lang-localization-test.jpg",
+    "imageWidth": 1440,
+    "imageHeight": 880,
+    "portfolio": "https://freelancehunt.com/showcase/work/lang-rabochiy-protsess-lokalizatsii/2111723.html",
+    "product": "https://lang.alfarank.com/",
+    "ru": {
+      "title": "LANG — API локализации сайтов со словарём и кэшем",
+      "summary": "Сервис локализации управляет настройками языков, словарём и кэшем перевода отдельно для каждого подключённого сайта.",
+      "tags": [
+        "Локализация",
+        "API",
+        "Cloudflare Workers",
+        "D1"
+      ],
+      "challenge": [
+        "Единые термины на сайте",
+        "Редактору нужно сохранять согласованные термины и не переводить заново строки, которые уже встречались на том же сайте."
+      ],
+      "method": [
+        "Как обрабатывается перевод",
+        "API проверяет настройки сайта и языка. Для каждой строки сначала ищет точное совпадение в словаре, затем готовый результат в кэше."
+      ],
+      "result": [
+        "Что показала офлайн-проверка",
+        "Обработчик вернул две тестовые строки по порядку: одну из словаря и одну из кэша. Запросы с неподдерживаемым языком и неверным ключом были отклонены. Вызовов модели не потребовалось."
+      ],
+      "caption": "Офлайн-проверка обработчика локализации на тестовых строках EN → RO.",
+      "alt": "Таблица теста LANG с исходными и переведёнными строками, словарём и кэшем.",
+      "cta": "Обсудить локализацию сайта",
+      "open": "Открыть LANG",
+      "card": "Посмотреть работу на Freelancehunt"
+    },
+    "en": {
+      "title": "LANG: website localization API with a glossary and cache",
+      "summary": "A localization service that manages language settings, a glossary and a translation cache per connected website.",
+      "tags": [
+        "Localization",
+        "API",
+        "Cloudflare Workers",
+        "D1"
+      ],
+      "challenge": [
+        "Keeping site terminology consistent",
+        "Editors need to reuse approved terms and avoid requesting new translations for strings that already exist on the same site."
+      ],
+      "method": [
+        "How the API handles a translation",
+        "The API checks the site and language settings. For each string, it checks the glossary for an exact match, then looks for a cached result."
+      ],
+      "result": [
+        "What the offline check showed",
+        "The real handler returned two fixture strings in order, one from the glossary and one from the cache. It rejected an unsupported language and an invalid key. This run made no model calls."
+      ],
+      "caption": "Offline localization handler check with EN → RO test strings.",
+      "alt": "LANG check showing source and translated strings from a glossary and cache.",
+      "cta": "Discuss website localization",
+      "open": "Open LANG",
+      "card": "View on Freelancehunt"
+    },
+    "ro": {
+      "title": "LANG: API de localizare a site-urilor cu glosar și memorie cache",
+      "summary": "Serviciu de localizare cu setări de limbă, glosar și memorie cache separate pentru fiecare site.",
+      "tags": [
+        "Localizare",
+        "API",
+        "Cloudflare Workers",
+        "D1"
+      ],
+      "challenge": [
+        "Păstrarea terminologiei",
+        "Editorii trebuie să refolosească termenii stabiliți și traducerile existente pentru același site."
+      ],
+      "method": [
+        "Cum răspunde API-ul",
+        "API-ul verifică setările site-ului și ale limbii. Pentru fiecare text caută o potrivire în glosar, apoi un rezultat în memoria cache."
+      ],
+      "result": [
+        "Ce a arătat verificarea offline",
+        "Procesorul a returnat două texte de test în ordine, unul din glosar și unul din cache. O limbă neacceptată și o cheie incorectă au fost respinse. Testul nu a apelat un model."
+      ],
+      "caption": "Verificare offline a localizării pe texte de test EN → RO.",
+      "alt": "Test LANG cu texte originale și traduse din glosar și cache.",
+      "cta": "Discută despre localizarea unui site",
+      "open": "Deschide LANG",
+      "card": "Vezi proiectul pe Freelancehunt"
+    }
   }
 }
