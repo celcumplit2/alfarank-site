@@ -324,7 +324,7 @@
     }
   },
   "/cases/public-platforms/terra-return/": {
-    "image": "/images/cases/terra-return-gameplay.jpg",
+    "image": "/images/cases/terra-return-guest-colony.jpg",
     "portfolio": "https://freelancehunt.com/showcase/work/terra-return-brauzernaya-strategiya-na/2111738.html",
     "en": {
       "title": "Terra Return: a browser strategy game built in Unity",
@@ -343,13 +343,14 @@
         "A resource bar tracks the colony’s supplies. The build menu and building cards sit alongside the map, and a contextual tutorial guides the player to the next production action."
       ],
       "result": [
-        "What the gameplay capture shows",
-        "A working colony is visible on the game map. A tutorial prompt tells the player to open a building and collect its finished production, which frees the building’s buffer for the next cycle."
+        "How to try the game",
+        "The project includes a Unity build and a current browser version. Open the game and choose the guest option to reach the colony map and the first production tutorial."
       ],
-      "caption": "Gameplay capture from Terra Return showing the colony, resource bar and production tutorial.",
+      "caption": "The colony at the start of a guest session in the current web version.",
       "alt": "Terra Return colony map with buildings, a resource bar, the Build menu and a tutorial prompt.",
       "cta": "Discuss a browser game project",
-      "card": "View on Freelancehunt"
+      "card": "View on Freelancehunt",
+      "open": "Open the browser game"
     },
     "ru": {
       "title": "Terra Return — браузерная стратегия на Unity",
@@ -368,13 +369,14 @@
         "На карте видны здания колонии. Панель ресурсов, меню строительства и карточки зданий позволяют выбирать следующее действие. Обучение подсказывает его в подходящий момент."
       ],
       "result": [
-        "Что видно на игровом кадре",
-        "В колонии уже построено несколько зданий. Обучение предлагает открыть карточку здания и забрать готовую продукцию, чтобы использовать её и освободить место для следующего цикла."
+        "Как попробовать игру",
+        "У проекта есть Unity-сборка и актуальная браузерная версия. По ссылке можно выбрать «Начать без регистрации», открыть карту колонии и пройти обучение производству."
       ],
-      "caption": "Кадр из Terra Return с колонией, панелью ресурсов и подсказкой по производству.",
+      "caption": "Карта колонии в начале гостевой сессии в актуальной браузерной версии.",
       "alt": "Карта колонии Terra Return со зданиями, ресурсами, меню строительства и подсказкой игроку.",
       "cta": "Обсудить разработку браузерной игры",
-      "card": "Посмотреть работу на Freelancehunt"
+      "card": "Посмотреть работу на Freelancehunt",
+      "open": "Открыть игру в браузере"
     },
     "ro": {
       "title": "Terra Return: joc de strategie în browser, dezvoltat în Unity",
@@ -393,14 +395,18 @@
         "Bara de resurse, meniul de construcție și fișele clădirilor sunt accesibile de pe hartă. Tutorialul oferă indicații legate de următorul pas din ciclul de producție."
       ],
       "result": [
-        "Ce arată captura de joc",
-        "Colonia are clădiri funcționale. Tutorialul sugerează deschiderea fișei unei clădiri și colectarea producției finite pentru următorul ciclu."
+        "Cum poți încerca jocul",
+        "Proiectul include o versiune Unity și o versiune web actuală. Deschide jocul și alege accesul fără cont pentru a vedea harta coloniei și primul pas din tutorialul de producție."
       ],
-      "caption": "Captură Terra Return cu harta coloniei, resursele și indicația de colectare a producției.",
+      "caption": "Colonia la începutul unei sesiuni pentru oaspeți în versiunea web actuală.",
       "alt": "Harta coloniei Terra Return cu clădiri, resurse, meniul de construcție și tutorialul.",
       "cta": "Discută despre dezvoltarea unui joc în browser",
-      "card": "Vezi proiectul pe Freelancehunt"
-    }
+      "card": "Vezi proiectul pe Freelancehunt",
+      "open": "Deschide jocul în browser"
+    },
+    "product": "https://terra.alfarank.com/",
+    "imageWidth": 1440,
+    "imageHeight": 900
   },
   "/cases/public-platforms/reper-real-estate-website/": {
     "image": "/images/cases/reper-website.jpg",
