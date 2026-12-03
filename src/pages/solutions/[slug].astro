@@ -24,7 +24,8 @@ const { item, locale = "en" } = Astro.props as Props;
 const caseRoutes: Partial<Record<string, (keyof typeof indexableCases)[]>> = {
   "build-internal-tools": [
     "/cases/workflow-systems/real-estate-crm/",
-    "/cases/content-systems/pdfka-document-studio/"
+    "/cases/content-systems/pdfka-document-studio/",
+    "/cases/content-systems/bella-desktop/"
   ],
   "launch-digital-product": [
     "/cases/public-platforms/terra-return/",
@@ -34,7 +35,7 @@ const caseRoutes: Partial<Record<string, (keyof typeof indexableCases)[]>> = {
     "/cases/figma-design/fido/",
     "/cases/public-platforms/reper-real-estate-website/"
   ],
-  "build-data-monitoring-system": ["/cases/data-to-page/anomaly-ticket/"]
+  "build-data-monitoring-system": ["/cases/data-to-page/anomaly-ticket/", "/cases/data-to-page/expired-domains-monitor/"]
 };
 const relatedCases = caseRoutes[item.slug] ?? [];
 const relatedCasesHeading = { en: "Project examples", ru: "Примеры проектов", ro: "Exemple de proiecte" }[locale];

@@ -3576,7 +3576,7 @@ function portfolioCase(slug: string): CaseExample {
     slug,
     title: copy.title,
     summary: copy.summary,
-    source: detail.portfolio,
+    source: "portfolio" in detail ? detail.portfolio : detail.image,
     status: "first-wave",
     tags: copy.tags,
     shift: copy.challenge[1],
@@ -3634,7 +3634,7 @@ const dataToPage: CaseDirection = {
         "Мониторинг освобождающихся доменов: фильтры, проверки Wayback и Ahrefs, ссылочные доказательства и отчеты по кандидатам.",
       source: "C:\\GPT\\ExperedDomain",
       presentation: projectPresentations.expiredDomainsMonitor,
-      status: "needs-sanitizing",
+      status: "first-wave",
       tags: ["домены", "мониторинг", "отчеты"],
       shift:
         "Показывать как аналитический процесс: найти кандидатов, собрать доказательства, отфильтровать шум и подготовить отчет для решения.",
@@ -3759,6 +3759,7 @@ const contentSystems: CaseDirection = {
   summary:
     "Сюда входят Rewritegen, Bela, NOVA, массовые публикации, новостные материалы и генераторы структурированных документов.",
   examples: [
+    portfolioCase("bella-desktop"),
     portfolioCase("pdfka-document-studio"),
     {
       slug: "bela-content-engine",

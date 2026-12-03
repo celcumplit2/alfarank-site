@@ -44,6 +44,8 @@ const caseUi = getCaseUi(locale);
 const baseRoute = `/cases/${direction.slug}/${example.slug}/`;
 const indexed = indexableCases[baseRoute as keyof typeof indexableCases];
 const caseCopy = indexed?.[locale];
+const requestQuery = new URLSearchParams({ landing_page: localizePath(baseRoute, locale) });
+const requestHref = localizePath("/start-project/", locale) + "?" + requestQuery.toString();
 const caseAlternateLocales: Locale[] = ["en", "ro", "ru"];
 const presentation = getPublicCasePresentation(example, locale);
 const publicExampleTitle = getPublicCaseTitle(example, locale);
@@ -109,7 +111,7 @@ const pageCopy = {
         </div>
         <figure class="indexed-case-proof">
           <a href={indexed.image}>
-            <img src={indexed.image} alt={caseCopy.alt} width="1440" height="1080" loading="lazy" decoding="async" />
+            <img src={indexed.image} alt={caseCopy.alt} width={"imageWidth" in indexed ? indexed.imageWidth : 1440} height={"imageHeight" in indexed ? indexed.imageHeight : 1080} loading="lazy" decoding="async" />
           </a>
           <figcaption>{caseCopy.caption}</figcaption>
         </figure>
@@ -124,14 +126,16 @@ const pageCopy = {
       </section>
       <section class="section">
         <p class="indexed-case-links">
-          <a class="button primary" href={localizePath("/start-project/", locale)}>{caseCopy.cta}</a>
+          <a class="button primary" href={requestHref}>{caseCopy.cta}</a>
           {"product" in indexed && "open" in caseCopy && (
             <a class="button secondary" href={indexed.product}>{caseCopy.open}</a>
           )}
           {"related" in indexed && "relatedLabel" in caseCopy && (
             <a class="case-back-link" href={localizePath(indexed.related, locale)}>{caseCopy.relatedLabel}</a>
           )}
-          <a class="case-back-link" href={indexed.portfolio}>{caseCopy.card}</a>
+          {"portfolio" in indexed && "card" in caseCopy && (
+            <a class="case-back-link" href={indexed.portfolio}>{caseCopy.card}</a>
+          )}
         </p>
       </section>
     </div>

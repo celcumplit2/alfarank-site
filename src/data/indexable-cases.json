@@ -571,5 +571,166 @@
       "card": "Vezi proiectul pe Freelancehunt",
       "open": "Deschide Mobila Moldova"
     }
+  },
+  "/cases/content-systems/bella-desktop/": {
+    "image": "/images/cases/bella-desktop-editor.png",
+    "related": "/cases/content-systems/pdfka-document-studio/",
+    "en": {
+      "title": "Bella Desktop: a Windows editor for website pages",
+      "summary": "Bella Desktop is a C# and WPF application for editing website pages, checking the layout in a browser preview and exporting HTML with its assets.",
+      "tags": [
+        "Windows",
+        "C#",
+        "WPF",
+        "WebView2"
+      ],
+      "challenge": [
+        "Updating an existing website",
+        "An editor opening a saved page needs to change the material while preserving the site’s layout and check the result before handing it off."
+      ],
+      "method": [
+        "How page editing works",
+        "The editor opens an HTML file or starts from a site profile, arranges page blocks and previews the result in WebView2. Desktop and mobile previews run inside the application."
+      ],
+      "result": [
+        "What can be delivered",
+        "An editor can review the page in the application and export it as HTML or a ZIP with assets. The screenshot shows a public article example with interactive page blocks."
+      ],
+      "caption": "Bella Desktop with the block editor and a desktop preview of an example page.",
+      "alt": "Bella Desktop Windows application with editing controls and a rendered article preview.",
+      "cta": "Discuss a Windows editing tool",
+      "relatedLabel": "See PDFKA page review"
+    },
+    "ru": {
+      "title": "Белла Desktop — редактор веб-страниц для Windows",
+      "summary": "Десктопное приложение на C# и WPF для редактирования веб-страниц, браузерного предпросмотра и экспорта HTML с ресурсами.",
+      "tags": [
+        "Windows",
+        "C#",
+        "WPF",
+        "WebView2"
+      ],
+      "challenge": [
+        "Задача редактора",
+        "При обновлении страницы нужно отредактировать материал, сохранить оформление сайта и проверить итоговый вид до передачи в публикацию."
+      ],
+      "method": [
+        "Как устроена работа",
+        "Редактор открывает HTML-файл или выбирает профиль сайта, меняет состав и порядок блоков и проверяет результат в WebView2. В интерфейсе можно переключаться между десктопным и мобильным предпросмотром."
+      ],
+      "result": [
+        "Что можно передать на публикацию",
+        "Готовую страницу можно проверить в приложении и сохранить как HTML или ZIP с ресурсами. На снимке открыт пример статьи с интерактивными блоками."
+      ],
+      "caption": "Белла Desktop: редактирование блоков и десктопный предпросмотр страницы.",
+      "alt": "Окно Белла Desktop с редактором блоков и браузерным предпросмотром статьи.",
+      "cta": "Обсудить редактор для Windows",
+      "relatedLabel": "Посмотреть PDFKA с постраничной проверкой"
+    },
+    "ro": {
+      "title": "Bella Desktop: editor de pagini web pentru Windows",
+      "summary": "Aplicație C# și WPF pentru editarea paginilor web, previzualizarea în browser și exportul fișierelor HTML cu resursele lor.",
+      "tags": [
+        "Windows",
+        "C#",
+        "WPF",
+        "WebView2"
+      ],
+      "challenge": [
+        "Actualizarea unei pagini web",
+        "Editorul trebuie să poată modifica materialul și verifica aspectul paginii înainte de publicare."
+      ],
+      "method": [
+        "Cum funcționează editarea",
+        "Editorul deschide un fișier HTML sau alege un profil de site, aranjează blocurile și verifică rezultatul în WebView2. Aplicația include previzualizări pentru desktop și mobil."
+      ],
+      "result": [
+        "Ce poate fi predat pentru publicare",
+        "Pagina poate fi verificată în aplicație și exportată ca HTML sau arhivă ZIP cu resurse. Captura arată un articol demonstrativ cu blocuri interactive."
+      ],
+      "caption": "Bella Desktop cu editorul de blocuri și previzualizarea unei pagini.",
+      "alt": "Aplicația Bella Desktop cu instrumentele de editare și previzualizarea unui articol.",
+      "cta": "Discută despre un editor Windows",
+      "relatedLabel": "Vezi verificarea paginilor în PDFKA"
+    },
+    "imageWidth": 1700,
+    "imageHeight": 1100
+  },
+  "/cases/data-to-page/expired-domains-monitor/": {
+    "image": "/images/cases/domain-monitor-telegram-bot.jpg",
+    "imageWidth": 1440,
+    "imageHeight": 880,
+    "en": {
+      "title": "Telegram notification bot for expired-domain monitoring",
+      "summary": "A Python monitor screens expired domains and uses a Telegram bot to notify the team about candidates that need review.",
+      "tags": [
+        "Telegram Bot API",
+        "Python",
+        "Domain monitoring"
+      ],
+      "challenge": [
+        "Reviewing new domains",
+        "The team needs an alert when a domain is worth checking, with enough evidence to decide whether to investigate it."
+      ],
+      "method": [
+        "Filtering and notifications",
+        "The monitor checks availability, archive history and backlink signals. The bot builds a digest from candidates flagged for review and records which decisions have already been delivered."
+      ],
+      "result": [
+        "How the delivery logic was checked",
+        "We replayed the same run offline. The candidate marked for review appeared in the message generated by the program, the rejected item was excluded and the replay produced no second notification."
+      ],
+      "caption": "Notification generated by the program from synthetic data, with Telegram delivery replaced by an offline test.",
+      "alt": "Offline test of the Telegram bot showing the generated digest and three notification checks.",
+      "cta": "Discuss a Telegram notification bot"
+    },
+    "ru": {
+      "title": "Telegram-бот для мониторинга освободившихся доменов",
+      "summary": "Мониторинг на Python проверяет освободившиеся домены. Бот присылает в Telegram сводку по новым кандидатам для проверки.",
+      "tags": [
+        "Telegram Bot API",
+        "Python",
+        "Мониторинг доменов"
+      ],
+      "challenge": [
+        "Что нужно команде",
+        "Сразу видеть новые домены, которые стоит проверить, и понимать, на каких данных основано уведомление."
+      ],
+      "method": [
+        "Как работает связка",
+        "Мониторинг сверяет доступность, историю домена и ссылочные сигналы. Бот собирает сводку по кандидатам для проверки и запоминает, какие решения уже отправил."
+      ],
+      "result": [
+        "Что проверили",
+        "При офлайн-прогоне программа включила в сообщение кандидата для проверки и пропустила отклонённый домен. Повторный запуск с теми же данными пропустил отправку."
+      ],
+      "caption": "Сообщение сформировано рабочим кодом на тестовых данных. Отправку в Telegram заменили офлайн-проверкой.",
+      "alt": "Офлайн-проверка бота со сводкой и результатами фильтрации и повторного запуска.",
+      "cta": "Обсудить Telegram-бота для уведомлений"
+    },
+    "ro": {
+      "title": "Bot Telegram pentru monitorizarea domeniilor expirate",
+      "summary": "Un monitor Python verifică domeniile expirate și trimite în Telegram o sinteză cu domeniile care necesită analiză.",
+      "tags": [
+        "Telegram Bot API",
+        "Python",
+        "Monitorizarea domeniilor"
+      ],
+      "challenge": [
+        "Ce trebuie să afle echipa",
+        "Echipa are nevoie de o alertă pentru domeniile care merită verificate și de datele folosite pentru selecție."
+      ],
+      "method": [
+        "Cum se formează alerta",
+        "Monitorul verifică disponibilitatea, istoricul din arhivă și semnalele din linkuri. Botul trimite domeniile selectate și reține deciziile comunicate."
+      ],
+      "result": [
+        "Cum a fost verificată logica",
+        "În testul offline, domeniul pentru verificare a apărut în mesaj, cel respins a fost exclus, iar reluarea cu aceleași date nu a generat o a doua trimitere."
+      ],
+      "caption": "Mesaj generat de program pe date de test, cu livrarea în Telegram înlocuită de o verificare offline.",
+      "alt": "Testul offline al botului cu mesajul generat și rezultatele verificării.",
+      "cta": "Discută despre un bot Telegram pentru alerte"
+    }
   }
 }
