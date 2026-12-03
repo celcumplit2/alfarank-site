@@ -77,5 +77,246 @@
       "cta": "Discută despre verificarea site-ului după Figma",
       "card": "Vezi proiectul pe Freelancehunt"
     }
+  },
+  "/cases/workflow-systems/real-estate-crm/": {
+    "image": "/images/cases/real-estate-crm.jpg",
+    "portfolio": "https://freelancehunt.com/showcase/work/crm-dlya-nedvizhimosti-uchyot-obektov/2111742.html",
+    "en": {
+      "title": "Real estate CRM for property listings and client files",
+      "summary": "Reper keeps property records, lead pipelines and client files in one workspace for a real estate agency.",
+      "tags": [
+        "CRM",
+        "Real estate",
+        "Workflow automation"
+      ],
+      "challenge": [
+        "The agency’s task",
+        "An agency needs to find the right property record quickly and track what its team is doing with listings, contacts and upcoming viewings."
+      ],
+      "method": [
+        "How the CRM is organized",
+        "The properties workspace has search and status and agent filters. The same navigation gives agents access to lead pipelines, client files, tasks and the viewing calendar."
+      ],
+      "result": [
+        "What the team can do",
+        "An agent can filter property records, see their current status, open the full listing and return to the client workflow from the same workspace."
+      ],
+      "caption": "The Reper CRM property register with listing status and filters for the agency’s team.",
+      "alt": "Reper CRM screen with the property grid and navigation to leads, client files and viewings.",
+      "cta": "Discuss a real estate CRM",
+      "card": "View on Freelancehunt"
+    },
+    "ru": {
+      "title": "CRM для агентства недвижимости — объекты, лиды и дела клиентов",
+      "summary": "Reper объединяет реестр объектов, воронку лидов и клиентские дела в одном рабочем интерфейсе агентства недвижимости.",
+      "tags": [
+        "CRM",
+        "Недвижимость",
+        "Автоматизация процессов"
+      ],
+      "challenge": [
+        "Задача агентства",
+        "Сотрудникам нужно быстро находить объект, видеть статус публикации и понимать, с какими клиентами и показами предстоит работать."
+      ],
+      "method": [
+        "Как устроена CRM",
+        "В реестре объектов есть поиск и фильтры по статусу и ответственному агенту. Из того же меню доступны лиды и воронка, дела клиентов, задачи и календарь показов."
+      ],
+      "result": [
+        "Что может сделать агент",
+        "Агент фильтрует записи, видит статус объекта, открывает его карточку и возвращается к работе с клиентом в том же интерфейсе."
+      ],
+      "caption": "Реестр объектов в CRM Reper. Видны статусы публикации, поиск и фильтры для сотрудников агентства.",
+      "alt": "Экран CRM Reper со списком объектов и меню лидов, клиентских дел и показов.",
+      "cta": "Обсудить CRM для недвижимости",
+      "card": "Посмотреть работу на Freelancehunt"
+    },
+    "ro": {
+      "title": "CRM pentru agenții imobiliare: proprietăți, clienți și vizionări",
+      "summary": "Reper reunește registrul de proprietăți, oportunitățile și dosarele clienților în spațiul de lucru al unei agenții imobiliare.",
+      "tags": [
+        "CRM",
+        "Imobiliare",
+        "Automatizarea fluxurilor"
+      ],
+      "challenge": [
+        "Sarcina agenției",
+        "Agenții trebuie să găsească rapid o proprietate, să vadă dacă oferta este publicată și să urmărească dosarele clienților și vizionările."
+      ],
+      "method": [
+        "Cum este organizat CRM-ul",
+        "Registrul de proprietăți include căutare și filtre după stare și agent. Din același meniu sunt disponibile oportunitățile, dosarele clienților, sarcinile și calendarul vizionărilor."
+      ],
+      "result": [
+        "Ce poate face agentul",
+        "Agentul poate filtra înregistrările, vedea starea unei proprietăți, deschide fișa și reveni la dosarele clienților din același spațiu de lucru."
+      ],
+      "caption": "Registrul de proprietăți din Reper, cu starea ofertelor, căutare și filtre pentru echipă.",
+      "alt": "Interfața Reper cu lista de proprietăți și acces la oportunități, clienți și vizionări.",
+      "cta": "Discută despre un CRM imobiliar",
+      "card": "Vezi proiectul pe Freelancehunt"
+    }
+  },
+  "/cases/content-systems/pdfka-document-studio/": {
+    "image": "/images/cases/pdfka-page-review.jpg",
+    "portfolio": "https://freelancehunt.com/showcase/work/pdfka-desktopnaya-studiya-dokumentov-dlya/2111707.html",
+    "en": {
+      "title": "PDFKA: Windows desktop application for PDF production and review",
+      "summary": "PDFKA brings document assembly, page-by-page review and final PDF delivery into a Windows application.",
+      "tags": [
+        "Windows",
+        "PDF",
+        "Desktop development"
+      ],
+      "challenge": [
+        "Reviewing a document before delivery",
+        "When a team prepares a multi-page document, reviewers need to mark individual pages and keep track of which changes are still pending."
+      ],
+      "method": [
+        "The review workflow",
+        "The application shows rendered pages next to their review statuses. A reviewer can approve a page, request a fix or leave a comment. Statuses are kept separately from the generated files, so they survive a rebuild."
+      ],
+      "result": [
+        "What is shown in the case",
+        "The screenshot shows a three-page test document awaiting review. The interface lets a reviewer inspect it, record decisions for individual pages and open the generated PDF."
+      ],
+      "caption": "PDFKA’s page-by-page review screen for a three-page Windows test document.",
+      "alt": "PDFKA interface with previews, status controls and comment fields for three pages.",
+      "cta": "Discuss a Windows document application",
+      "card": "View on Freelancehunt"
+    },
+    "ru": {
+      "title": "PDFKA — десктопное приложение для выпуска и проверки PDF",
+      "summary": "PDFKA объединяет подготовку документа, постраничную приёмку и выпуск итогового PDF в приложении для Windows.",
+      "tags": [
+        "Windows",
+        "PDF",
+        "Десктопные приложения"
+      ],
+      "challenge": [
+        "Проверка перед выпуском",
+        "При подготовке многостраничного документа редактору нужно отмечать конкретные страницы и понимать, какие замечания ещё требуют правки."
+      ],
+      "method": [
+        "Как проходит приёмка",
+        "Приложение показывает отдельные страницы со статусами. Их можно принять, отправить на правку или прокомментировать. Статусы хранятся отдельно от сгенерированных файлов и сохраняются при повторной сборке."
+      ],
+      "result": [
+        "Что показано в кейсе",
+        "На кадре открыт тестовый документ из трёх страниц. Редактор может проверить каждую страницу, зафиксировать решение и открыть собранный PDF из приложения."
+      ],
+      "caption": "Постраничная приёмка в PDFKA на тестовом документе из трёх страниц.",
+      "alt": "PDFKA на Windows с предпросмотром трёх страниц, кнопками приёмки и полями для комментариев.",
+      "cta": "Обсудить приложение для работы с документами",
+      "card": "Посмотреть работу на Freelancehunt"
+    },
+    "ro": {
+      "title": "PDFKA: aplicație Windows pentru producerea și verificarea fișierelor PDF",
+      "summary": "PDFKA reunește pregătirea documentului, verificarea pagină cu pagină și deschiderea PDF-ului final într-o aplicație Windows.",
+      "tags": [
+        "Windows",
+        "PDF",
+        "Aplicații desktop"
+      ],
+      "challenge": [
+        "Verificarea înainte de livrare",
+        "La pregătirea unui document de mai multe pagini, editorul trebuie să poată marca fiecare pagină și să vadă unde au rămas observații."
+      ],
+      "method": [
+        "Cum decurge verificarea",
+        "Aplicația afișează paginile și starea fiecăreia. Editorul poate aproba o pagină, cere o corecție sau adăuga un comentariu. Stările sunt păstrate separat de fișierele generate și rămân disponibile la refacerea documentului."
+      ],
+      "result": [
+        "Ce se vede în exemplu",
+        "Captura arată un document de test cu trei pagini. Editorul poate verifica fiecare pagină, înregistra decizia și deschide PDF-ul din aplicație."
+      ],
+      "caption": "Verificarea pagină cu pagină în PDFKA pentru un document de test cu trei pagini.",
+      "alt": "Interfața PDFKA cu previzualizări, stări și câmpuri de comentarii pentru trei pagini.",
+      "cta": "Discută despre o aplicație Windows pentru documente",
+      "card": "Vezi proiectul pe Freelancehunt"
+    }
+  },
+  "/cases/data-to-page/anomaly-ticket/": {
+    "image": "/images/cases/anomaly-ticket-dashboard.jpg",
+    "portfolio": "https://freelancehunt.com/showcase/work/anomaly-ticket-poisk-anomaliy/2111746.html",
+    "product": "https://anomaly-ticket.businessclass.services/anomaly-ticket",
+    "en": {
+      "title": "Anomaly Ticket: airfare monitoring and verification",
+      "summary": "Anomaly Ticket scans airfares, compares prices by route and cabin, and rechecks unusual offers before showing them in the dashboard.",
+      "tags": [
+        "Travel technology",
+        "Fare monitoring",
+        "API integration"
+      ],
+      "challenge": [
+        "Why recheck an unusually low fare",
+        "A price can look low because it belongs to a different cabin or is no longer available. The dashboard needs to show comparable prices and confirm the exact candidate."
+      ],
+      "method": [
+        "How a fare is flagged",
+        "The tool builds a price distribution for each cabin, identifies candidates below the median and makes a second API request for the candidate’s route, date and cabin."
+      ],
+      "result": [
+        "One verified scan",
+        "The scan shown on 2 December 2026 observed 449 fares across six routes and four cabins. Three offers survived the exact recheck. These counts describe that run."
+      ],
+      "caption": "The 2 December 2026 dashboard snapshot shows three rechecked offers and the price distributions by cabin.",
+      "alt": "Anomaly Ticket dashboard showing 449 observed fares, three verified anomalies and price distributions.",
+      "cta": "Discuss a price monitoring tool",
+      "card": "View on Freelancehunt",
+      "open": "Open Anomaly Ticket"
+    },
+    "ru": {
+      "title": "Anomaly Ticket — мониторинг аномально низких цен на авиабилеты",
+      "summary": "Anomaly Ticket собирает цены, сопоставляет тарифы по маршруту и классу обслуживания и повторно проверяет необычные предложения.",
+      "tags": [
+        "Авиабилеты",
+        "Мониторинг цен",
+        "API-интеграция"
+      ],
+      "challenge": [
+        "Зачем перепроверять низкую цену",
+        "Цена может выглядеть необычно низкой из-за другого класса обслуживания или исчезнуть после первого запроса. Для принятия решения нужны сопоставимые тарифы и проверка конкретного предложения."
+      ],
+      "method": [
+        "Как находится аномалия",
+        "Система собирает распределение цен по классам, выделяет предложения ниже медианы и повторяет API-запрос для выбранного маршрута, даты и класса обслуживания."
+      ],
+      "result": [
+        "Что показал один скан",
+        "2 декабря 2026 года система проверила 449 тарифов на шести маршрутах в четырёх классах. Три предложения подтвердились при повторной проверке. Это результат конкретного сканирования."
+      ],
+      "caption": "Снимок от 2 декабря 2026 года показывает три перепроверенных предложения и распределение цен по классам.",
+      "alt": "Панель Anomaly Ticket с 449 наблюдениями, тремя подтверждёнными аномалиями и диаграммами цен.",
+      "cta": "Обсудить разработку мониторинга цен",
+      "card": "Посмотреть работу на Freelancehunt",
+      "open": "Открыть Anomaly Ticket"
+    },
+    "ro": {
+      "title": "Anomaly Ticket: monitorizarea tarifelor aeriene neobișnuit de mici",
+      "summary": "Anomaly Ticket colectează tarife, le compară după rută și clasă și reverifică ofertele neobișnuite înainte de a le afișa.",
+      "tags": [
+        "Tarife aeriene",
+        "Monitorizare prețuri",
+        "Integrare API"
+      ],
+      "challenge": [
+        "De ce este nevoie de o reverificare",
+        "Un tarif poate părea mic pentru că aparține altei clase sau poate să dispară după prima cerere. Pentru comparație sunt necesare tarife echivalente și verificarea ofertei exacte."
+      ],
+      "method": [
+        "Cum este detectată o anomalie",
+        "Instrumentul construiește distribuția prețurilor pe clase, identifică ofertele sub mediană și face o nouă cerere API pentru ruta, data și clasa ofertei."
+      ],
+      "result": [
+        "Rezultatul unei scanări",
+        "La 2 decembrie 2026, instrumentul a observat 449 de tarife pe șase rute și în patru clase. Trei oferte s-au confirmat la reverificare. Cifrele aparțin acestei scanări."
+      ],
+      "caption": "Captura din 2 decembrie 2026 arată trei oferte reverificate și distribuția tarifelor pe clase.",
+      "alt": "Panoul Anomaly Ticket cu 449 de tarife, trei anomalii confirmate și grafice de preț.",
+      "cta": "Discută despre un instrument de monitorizare a prețurilor",
+      "card": "Vezi proiectul pe Freelancehunt",
+      "open": "Deschide Anomaly Ticket"
+    }
   }
 }

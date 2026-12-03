@@ -125,6 +125,9 @@ const pageCopy = {
       <section class="section">
         <p class="indexed-case-links">
           <a class="button primary" href={localizePath("/start-project/", locale)}>{caseCopy.cta}</a>
+          {"product" in indexed && "open" in caseCopy && (
+            <a class="button secondary" href={indexed.product}>{caseCopy.open}</a>
+          )}
           <a class="case-back-link" href={indexed.portfolio}>{caseCopy.card}</a>
         </p>
       </section>

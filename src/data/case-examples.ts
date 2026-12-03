@@ -1,4 +1,9 @@
 import type { Locale } from "@/data/i18n";
+import indexableCases from "@/data/indexable-cases.json";
+
+const indexedCasesBySlug = new Map(
+  Object.entries(indexableCases).map(([route, detail]) => [route.split("/").at(-2), detail])
+);
 
 export type CaseStatus = "first-wave" | "draft" | "needs-sanitizing" | "archive";
 
@@ -3561,6 +3566,24 @@ const qaSystems: CaseDirection = {
   ]
 };
 
+const portfolioCase = (slug: string): CaseExample => {
+  const detail = indexedCasesBySlug.get(slug);
+  if (!detail) throw new Error(`Missing portfolio details for ${slug}`);
+  const copy = detail.ru;
+  return {
+    slug,
+    title: copy.title,
+    summary: copy.summary,
+    source: detail.portfolio,
+    status: "first-wave",
+    tags: copy.tags,
+    shift: copy.challenge[1],
+    show: [copy.method[1]],
+    evidence: [copy.caption],
+    next: []
+  };
+};
+
 const dataToPage: CaseDirection = {
   slug: "data-to-page",
   title: "Данные, SEO-сигналы и аналитические системы",
@@ -3571,6 +3594,7 @@ const dataToPage: CaseDirection = {
   summary:
     "Направление про загрузку данных из API, программные страницы, канонизацию URL, доменную аналитику, графы знаний и внутренние индексы.",
   examples: [
+    portfolioCase("anomaly-ticket"),
     {
       slug: "travel-air-api-route-data",
       title: "Маршрутная платформа для путешествий",
@@ -3659,6 +3683,7 @@ const workflowSystems: CaseDirection = {
   summary:
     "Здесь живут CRM/ops-системы, orchestration layers, broker workflows, внутренние панели и маршруты принятия решений.",
   examples: [
+    portfolioCase("real-estate-crm"),
     {
       slug: "travel-air-broker-crm",
       title: "Travel: обработка лидов",
@@ -3732,6 +3757,7 @@ const contentSystems: CaseDirection = {
   summary:
     "Сюда входят Rewritegen, Bela, NOVA, массовые публикации, новостные материалы и генераторы структурированных документов.",
   examples: [
+    portfolioCase("pdfka-document-studio"),
     {
       slug: "bela-content-engine",
       title: "Контентный промышленный движок",
@@ -4643,11 +4669,11 @@ export const getPublicDirectionSummary = (direction: CaseDirection, locale: Loca
       : sanitizePublicCaseCopy(direction.summary);
 
 export const getPublicCaseTitle = (example: CaseExample, locale: Locale = "ru") =>
-  locale === "en"
+  indexedCasesBySlug.get(example.slug)?.[locale].title ?? (locale === "en"
     ? titleFromSlug(example.slug)
     : locale === "ro"
       ? romanianCaseTitleOverrides[example.slug] ?? titleFromSlug(example.slug)
-      : sanitizePublicCaseCopy(example.title);
+      : sanitizePublicCaseCopy(example.title));
 
 const getEnglishStatusText = (status: CaseStatus) =>
   status === "first-wave" ? "detailed case" : status === "archive" ? "reference example" : "compact example";
@@ -5038,6 +5064,8 @@ const hasMostlyEnglishCopy = (text: string) => {
 };
 
 export const getPublicCaseSummary = (example: CaseExample, locale: Locale = "ru") => {
+  const curatedCopy = indexedCasesBySlug.get(example.slug)?.[locale];
+  if (curatedCopy) return curatedCopy.summary;
   if (locale === "en") {
     return getEnglishCaseSummary(example);
   }
