@@ -19,6 +19,7 @@ import {
 import { localizePath } from "@/data/i18n";
 import type { Locale } from "@/data/i18n";
 import Layout from "@/layouts/Layout.astro";
+import indexableCases from "@/data/indexable-cases.json";
 
 type Direction = NonNullable<ReturnType<typeof getCaseDirection>>;
 type Example = NonNullable<ReturnType<typeof getCaseExample>>;
@@ -40,6 +41,9 @@ export function getStaticPaths() {
 
 const { locale = "en", direction, example } = Astro.props as Props;
 const caseUi = getCaseUi(locale);
+const baseRoute = `/cases/${direction.slug}/${example.slug}/`;
+const indexed = indexableCases[baseRoute as keyof typeof indexableCases];
+const caseCopy = indexed?.[locale];
 const caseAlternateLocales: Locale[] = ["en", "ro", "ru"];
 const presentation = getPublicCasePresentation(example, locale);
 const publicExampleTitle = getPublicCaseTitle(example, locale);
@@ -83,12 +87,49 @@ const pageCopy = {
 ---
 
 <Layout
-  title={`${publicExampleTitle} | ${caseUi.title} | AlfaRank`}
-  description={publicSummary}
+  title={caseCopy ? `${caseCopy.title} | AlfaRank` : `${publicExampleTitle} | ${caseUi.title} | AlfaRank`}
+  description={caseCopy?.summary ?? publicSummary}
+  image={indexed?.image}
+  ogType={indexed ? "article" : "website"}
   locale={locale}
   alternateLocales={caseAlternateLocales}
-  robots="noindex, follow"
+  robots={indexed ? "index, follow" : "noindex, follow"}
 >
+  {indexed && caseCopy ? (
+    <div class="case-library-page" data-no-translate>
+      <section class="section case-library-hero indexed-case-hero">
+        <div class="case-library-hero__content">
+          <a class="case-back-link" href={localizePath(`/cases/${direction.slug}/`, locale)}>{caseUi.backToDirection}</a>
+          <p class="eyebrow">{publicDirectionTitle}</p>
+          <h1>{caseCopy.title}</h1>
+          <p>{caseCopy.summary}</p>
+          <div class="case-library-hero__tags">
+            {caseCopy.tags.map((tag) => <span>{tag}</span>)}
+          </div>
+        </div>
+        <figure class="indexed-case-proof">
+          <a href={indexed.image}>
+            <img src={indexed.image} alt={caseCopy.alt} width="1440" height="1080" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>{caseCopy.caption}</figcaption>
+        </figure>
+      </section>
+      <section class="section case-presentation-lead indexed-case-summary">
+        {[caseCopy.challenge, caseCopy.method, caseCopy.result].map(([title, body]) => (
+          <article class="case-detail-panel">
+            <h2>{title}</h2>
+            <p>{body}</p>
+          </article>
+        ))}
+      </section>
+      <section class="section">
+        <p class="indexed-case-links">
+          <a class="button primary" href={localizePath("/start-project/", locale)}>{caseCopy.cta}</a>
+          <a class="case-back-link" href={indexed.portfolio}>{caseCopy.card}</a>
+        </p>
+      </section>
+    </div>
+  ) : (
   <div class="case-library-page" data-no-translate>
     <section class="section case-library-hero case-library-hero--example">
       <div class="case-library-hero__content">
@@ -220,4 +261,18 @@ const pageCopy = {
     </section>
     )}
   </div>
+  )}
 </Layout>
+
+<style>
+  .indexed-case-hero { grid-template-columns: 1fr 1fr; align-items: center; }
+  .indexed-case-hero h1 { font-size: clamp(2.15rem, 4.2vw, 4rem); }
+  .indexed-case-proof { margin: 0; min-width: 0; }
+  .indexed-case-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 900px) {
+    .indexed-case-hero, .indexed-case-summary { grid-template-columns: 1fr; }
+  }
+  .indexed-case-proof img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .indexed-case-proof figcaption { margin-top: .75rem; }
+  .indexed-case-links { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 1.5rem; }
+</style>

@@ -2,7 +2,9 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
 const distDir = path.resolve("dist");
-const expectedIndexablePages = 192;
+const indexedCases = JSON.parse(await readFile(new URL("../src/data/indexable-cases.json", import.meta.url), "utf8"));
+const indexedCaseRoutes = new Set(Object.keys(indexedCases).flatMap((route) => [route, "/ro" + route, "/ru" + route]));
+const expectedIndexablePages = 192 + indexedCaseRoutes.size;
 
 async function listHtmlFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -68,7 +70,7 @@ const pages = await Promise.all(files.map(async (file) => {
 }));
 const indexable = pages.filter((page) => !page.robots.includes("noindex"));
 
-const requiredIndexable = ["/", "/cases/", "/news/", "/ru/alfa-pulse/"];
+const requiredIndexable = ["/", "/cases/", "/news/", "/ru/alfa-pulse/", ...indexedCaseRoutes];
 const newsHubRoutes = new Set([
   "/news/about/",
   "/news/editorial-policy/",
@@ -92,7 +94,7 @@ for (const route of requiredIndexable) {
 }
 
 for (const pattern of requiredNoindexPatterns) {
-  const matching = pages.filter((page) => pattern.test(page.route) && !newsHubRoutes.has(page.route));
+  const matching = pages.filter((page) => pattern.test(page.route) && !newsHubRoutes.has(page.route) && !indexedCaseRoutes.has(page.route));
   if (matching.length === 0) failures.push(`No pages matched expected noindex pattern: ${pattern}`);
   const incorrectlyIndexable = matching.filter((page) => !page.robots.includes("noindex"));
   if (incorrectlyIndexable.length > 0) {

@@ -1,0 +1,81 @@
+{
+  "/cases/figma-design/fido/": {
+    "image": "/images/cases/fido-comparison-report.jpg",
+    "portfolio": "https://freelancehunt.com/showcase/work/fido-vizualnaya-proverka-vyorstki-po/2112498.html",
+    "en": {
+      "title": "FIDO: visual regression testing for Figma and websites",
+      "summary": "FIDO compares a Figma reference with the page rendered in a browser. Its report pinpoints which sections differ and shows the reference, implementation and pixel diff side by side.",
+      "tags": [
+        "Figma",
+        "Visual QA",
+        "Frontend testing"
+      ],
+      "challenge": [
+        "What we needed to check",
+        "When a design is implemented on a website, a full-page screenshot can hide local changes in type, spacing and images. The reviewer needs to identify the exact section to fix and verify it again after the change."
+      ],
+      "method": [
+        "How the audit works",
+        "FIDO renders the candidate page in a browser, matches its sections to the design reference and flags differences above the configured threshold. The HTML report lets a designer or developer inspect each matched block and agree on what needs fixing."
+      ],
+      "result": [
+        "What the runs showed",
+        "The baseline on the Bean Scene community template compared 9 sections. One exceeded the threshold. In a separate positive-control run, intentionally inverting the page colors caused all 9 sections to exceed it, confirming that the check detected the deliberate change."
+      ],
+      "caption": "Baseline report on the Bean Scene community template. Figma, the rendered page and the difference image are shown for the same section.",
+      "alt": "FIDO report showing nine checked sections and a side-by-side Figma, Site and Diff comparison for the flagged section.",
+      "cta": "Discuss a Figma-to-website audit",
+      "card": "View on Freelancehunt"
+    },
+    "ru": {
+      "title": "FIDO: визуальная проверка вёрстки по макету Figma",
+      "summary": "FIDO сравнивает макет Figma со страницей, отрисованной в браузере. Отчёт показывает расхождения по отдельным блокам и выводит рядом макет, вёрстку и карту различий.",
+      "tags": [
+        "Figma",
+        "Визуальный контроль",
+        "Тестирование вёрстки"
+      ],
+      "challenge": [
+        "Задача",
+        "При приёмке сайта на общем скриншоте легко пропустить отличия в шрифтах, отступах и изображениях. Дизайнеру и разработчику нужна привязка к конкретному блоку, чтобы согласовать правку и проверить её повторно."
+      ],
+      "method": [
+        "Как устроена проверка",
+        "FIDO открывает проверяемую страницу в браузере, сопоставляет её секции с макетом и отмечает расхождения выше настроенного порога. В HTML-отчёте можно открыть каждый блок и увидеть, где отличается реализация."
+      ],
+      "result": [
+        "Что показали прогоны",
+        "На шаблоне Bean Scene исходная проверка сравнила 9 блоков. Один превысил порог. В отдельном контрольном прогоне мы намеренно инвертировали цвета страницы. Порог превысили все 9 блоков, так что проверка обнаружила внесённое изменение."
+      ],
+      "caption": "Исходный отчёт для общедоступного шаблона Bean Scene. Для одной секции показаны макет Figma, вёрстка и карта различий.",
+      "alt": "Отчёт FIDO с девятью проверенными блоками и сравнением макета, сайта и карты различий для отмеченной секции.",
+      "cta": "Обсудить проверку вёрстки по Figma",
+      "card": "Посмотреть работу на Freelancehunt"
+    },
+    "ro": {
+      "title": "FIDO: verificarea vizuală a unui site după designul Figma",
+      "summary": "FIDO compară designul din Figma cu pagina afișată în browser. Raportul localizează diferențele pe secțiuni și afișează alăturat designul, implementarea și harta diferențelor.",
+      "tags": [
+        "Figma",
+        "Control vizual",
+        "Testare frontend"
+      ],
+      "challenge": [
+        "Ce trebuia verificat",
+        "La recepția unui site, o captură a întregii pagini poate ascunde diferențe de font, spațiere și imagini. Designerul și dezvoltatorul au nevoie de secțiunea exactă pentru a stabili ce corectează și pentru a verifica ulterior modificarea."
+      ],
+      "method": [
+        "Cum funcționează verificarea",
+        "FIDO deschide pagina în browser, potrivește secțiunile cu designul de referință și semnalează diferențele care depășesc pragul configurat. Raportul HTML permite examinarea fiecărei secțiuni."
+      ],
+      "result": [
+        "Ce au arătat verificările",
+        "Pe șablonul Bean Scene, verificarea inițială a comparat 9 secțiuni. Una a depășit pragul. Într-un test de control separat am inversat intenționat culorile paginii. Toate cele 9 secțiuni au depășit pragul, confirmând detectarea modificării deliberate."
+      ],
+      "caption": "Raportul inițial pentru șablonul public Bean Scene. Pentru aceeași secțiune sunt afișate designul Figma, pagina și harta diferențelor.",
+      "alt": "Raport FIDO cu nouă secțiuni verificate și comparația dintre Figma, site și harta diferențelor.",
+      "cta": "Discută despre verificarea site-ului după Figma",
+      "card": "Vezi proiectul pe Freelancehunt"
+    }
+  }
+}

@@ -1,5 +1,8 @@
 import { allBaseRoutes, alternatePaths, allLocalizedRoutes } from "@/data/i18n";
 
+import indexableCases from "@/data/indexable-cases.json";
+
+const indexableCaseRoutes = new Set(Object.keys(indexableCases));
 const baseUrl = "https://alfarank.com";
 const excludedSitemapRoutes = new Set([
   "/start-project/thank-you/",
@@ -9,7 +12,7 @@ const excludedSitemapRoutes = new Set([
 
 const isCuratedPublicRoute = (route: string) => {
   const baseRoute = route.replace(/^\/(ro|ru)(?=\/)/, "");
-  return !/^\/cases\/[^/]+\/[^/]+\/$/.test(baseRoute);
+  return indexableCaseRoutes.has(baseRoute) || !/^\/cases\/[^/]+\/[^/]+\/$/.test(baseRoute);
 };
 
 const escapeXml = (value: string) =>
