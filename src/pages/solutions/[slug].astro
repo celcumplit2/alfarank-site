@@ -3,6 +3,7 @@ import PageHero from "@/components/PageHero.astro";
 import SystemIcon from "@/components/SystemIcon.astro";
 import Layout from "@/layouts/Layout.astro";
 import { solutions } from "@/data/site";
+import indexableCases from "@/data/indexable-cases.json";
 import { itemHeroVisual } from "@/data/hero";
 import { getCapabilities, getSystems, localizePath, translateCopy } from "@/data/i18n";
 import type { Locale } from "@/data/i18n";
@@ -20,6 +21,23 @@ export function getStaticPaths() {
 }
 
 const { item, locale = "en" } = Astro.props as Props;
+const caseRoutes: Partial<Record<string, (keyof typeof indexableCases)[]>> = {
+  "build-internal-tools": [
+    "/cases/workflow-systems/real-estate-crm/",
+    "/cases/content-systems/pdfka-document-studio/"
+  ],
+  "launch-digital-product": [
+    "/cases/public-platforms/terra-return/",
+    "/cases/commerce-systems/mobila-moldova/"
+  ],
+  "upgrade-existing-website": [
+    "/cases/figma-design/fido/",
+    "/cases/public-platforms/reper-real-estate-website/"
+  ],
+  "build-data-monitoring-system": ["/cases/data-to-page/anomaly-ticket/"]
+};
+const relatedCases = caseRoutes[item.slug] ?? [];
+const relatedCasesHeading = { en: "Project examples", ru: "Примеры проектов", ro: "Exemple de proiecte" }[locale];
 const localizedCapabilities = getCapabilities(locale);
 const localizedSystems = getSystems(locale);
 
@@ -455,6 +473,17 @@ const localizedSolutionProof = solutionProof.map((signal, index) => ({
       </div>
       <ul class="feature-list">
         {item.useCases.map((useCase) => <li>{useCase}</li>)}
+      </ul>
+    </section>
+  )}
+
+  {relatedCases.length > 0 && (
+    <section class="section">
+      <div class="section-header"><h2>{relatedCasesHeading}</h2></div>
+      <ul class="feature-list">
+        {relatedCases.map((route) => (
+          <li><a class="text-link" href={localizePath(route, locale)}>{indexableCases[route][locale].title}</a></li>
+        ))}
       </ul>
     </section>
   )}

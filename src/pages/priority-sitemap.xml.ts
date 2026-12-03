@@ -1,6 +1,7 @@
 import { alternatePaths, localesForBaseRoute, localizePath } from "@/data/i18n";
 import { caseDirections } from "@/data/case-examples";
 import { landingOffers } from "@/data/landing";
+import indexableCases from "@/data/indexable-cases.json";
 import { capabilities, industries, solutions, systems } from "@/data/site";
 
 const baseUrl = "https://alfarank.com";
@@ -18,6 +19,7 @@ const priorityBaseRoutes = [
   ...landingOffers.map((item) => `/lp/${item.slug}/`),
   "/cases/",
   ...caseDirections.map((direction) => `/cases/${direction.slug}/`),
+  ...Object.keys(indexableCases),
   "/about/",
   "/contact/",
   "/alfa-pulse/",

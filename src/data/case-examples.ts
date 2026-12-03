@@ -3357,6 +3357,8 @@ const publicPlatforms: CaseDirection = {
   summary:
     "Сюда входят публичные сайты, продуктовые платформы, документация, кабинеты, лендинги, контентные структуры и витрины, готовые к публикации.",
   examples: [
+    portfolioCase("terra-return"),
+    portfolioCase("reper-real-estate-website"),
     {
       slug: "infobon",
       title: "Infobon",
@@ -3566,7 +3568,7 @@ const qaSystems: CaseDirection = {
   ]
 };
 
-const portfolioCase = (slug: string): CaseExample => {
+function portfolioCase(slug: string): CaseExample {
   const detail = indexedCasesBySlug.get(slug);
   if (!detail) throw new Error(`Missing portfolio details for ${slug}`);
   const copy = detail.ru;
@@ -3582,7 +3584,7 @@ const portfolioCase = (slug: string): CaseExample => {
     evidence: [copy.caption],
     next: []
   };
-};
+}
 
 const dataToPage: CaseDirection = {
   slug: "data-to-page",
@@ -4082,6 +4084,7 @@ const commerceSystems: CaseDirection = {
   summary:
     "Фокус направления только на e-commerce классе, без привязки к конкретной товарной нише.",
   examples: [
+    portfolioCase("mobila-moldova"),
     {
       slug: "ecommerce-system",
       title: "Система интернет-магазина",

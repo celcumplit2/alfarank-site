@@ -104,7 +104,8 @@
       "caption": "The Reper CRM property register with listing status and filters for the agency’s team.",
       "alt": "Reper CRM screen with the property grid and navigation to leads, client files and viewings.",
       "cta": "Discuss a real estate CRM",
-      "card": "View on Freelancehunt"
+      "card": "View on Freelancehunt",
+      "relatedLabel": "See the public Reper website case"
     },
     "ru": {
       "title": "CRM для агентства недвижимости — объекты, лиды и дела клиентов",
@@ -129,7 +130,8 @@
       "caption": "Реестр объектов в CRM Reper. Видны статусы публикации, поиск и фильтры для сотрудников агентства.",
       "alt": "Экран CRM Reper со списком объектов и меню лидов, клиентских дел и показов.",
       "cta": "Обсудить CRM для недвижимости",
-      "card": "Посмотреть работу на Freelancehunt"
+      "card": "Посмотреть работу на Freelancehunt",
+      "relatedLabel": "Посмотреть кейс сайта Reper"
     },
     "ro": {
       "title": "CRM pentru agenții imobiliare: proprietăți, clienți și vizionări",
@@ -154,8 +156,10 @@
       "caption": "Registrul de proprietăți din Reper, cu starea ofertelor, căutare și filtre pentru echipă.",
       "alt": "Interfața Reper cu lista de proprietăți și acces la oportunități, clienți și vizionări.",
       "cta": "Discută despre un CRM imobiliar",
-      "card": "Vezi proiectul pe Freelancehunt"
-    }
+      "card": "Vezi proiectul pe Freelancehunt",
+      "relatedLabel": "Vezi studiul de caz pentru site-ul Reper"
+    },
+    "related": "/cases/public-platforms/reper-real-estate-website/"
   },
   "/cases/content-systems/pdfka-document-studio/": {
     "image": "/images/cases/pdfka-page-review.jpg",
@@ -317,6 +321,255 @@
       "cta": "Discută despre un instrument de monitorizare a prețurilor",
       "card": "Vezi proiectul pe Freelancehunt",
       "open": "Deschide Anomaly Ticket"
+    }
+  },
+  "/cases/public-platforms/terra-return/": {
+    "image": "/images/cases/terra-return-gameplay.jpg",
+    "portfolio": "https://freelancehunt.com/showcase/work/terra-return-brauzernaya-strategiya-na/2111738.html",
+    "en": {
+      "title": "Terra Return: a browser strategy game built in Unity",
+      "summary": "Terra Return is a science-fiction strategy game in which the player builds a colony, manages resources and collects production from buildings.",
+      "tags": [
+        "Unity",
+        "Browser game",
+        "Strategy game"
+      ],
+      "challenge": [
+        "Designing the colony loop",
+        "The player needs to understand which resources are available, which buildings are producing and what can be built next while staying on the colony map."
+      ],
+      "method": [
+        "How the interface supports play",
+        "A resource bar tracks the colony’s supplies. The build menu and building cards sit alongside the map, and a contextual tutorial guides the player to the next production action."
+      ],
+      "result": [
+        "What the gameplay capture shows",
+        "A working colony is visible on the game map. A tutorial prompt tells the player to open a building and collect its finished production, which frees the building’s buffer for the next cycle."
+      ],
+      "caption": "Gameplay capture from Terra Return showing the colony, resource bar and production tutorial.",
+      "alt": "Terra Return colony map with buildings, a resource bar, the Build menu and a tutorial prompt.",
+      "cta": "Discuss a browser game project",
+      "card": "View on Freelancehunt"
+    },
+    "ru": {
+      "title": "Terra Return — браузерная стратегия на Unity",
+      "summary": "Terra Return — научно-фантастическая стратегия. Игрок строит колонию, распоряжается ресурсами и забирает готовую продукцию из зданий.",
+      "tags": [
+        "Unity",
+        "Браузерная игра",
+        "Стратегия"
+      ],
+      "challenge": [
+        "Задача игрового интерфейса",
+        "Игроку нужно понимать, какие ресурсы у него есть, что производят здания и что можно построить дальше. Эта информация нужна прямо во время работы с картой колонии."
+      ],
+      "method": [
+        "Как устроен игровой цикл",
+        "На карте видны здания колонии. Панель ресурсов, меню строительства и карточки зданий позволяют выбирать следующее действие. Обучение подсказывает его в подходящий момент."
+      ],
+      "result": [
+        "Что видно на игровом кадре",
+        "В колонии уже построено несколько зданий. Обучение предлагает открыть карточку здания и забрать готовую продукцию, чтобы использовать её и освободить место для следующего цикла."
+      ],
+      "caption": "Кадр из Terra Return с колонией, панелью ресурсов и подсказкой по производству.",
+      "alt": "Карта колонии Terra Return со зданиями, ресурсами, меню строительства и подсказкой игроку.",
+      "cta": "Обсудить разработку браузерной игры",
+      "card": "Посмотреть работу на Freelancehunt"
+    },
+    "ro": {
+      "title": "Terra Return: joc de strategie în browser, dezvoltat în Unity",
+      "summary": "Terra Return este un joc de strategie science-fiction. Jucătorul construiește o colonie, gestionează resurse și colectează producția clădirilor.",
+      "tags": [
+        "Unity",
+        "Joc în browser",
+        "Strategie"
+      ],
+      "challenge": [
+        "Ce trebuie să vadă jucătorul",
+        "În timpul jocului, jucătorul trebuie să înțeleagă ce resurse are, ce produc clădirile și ce poate construi în continuare, direct de pe harta coloniei."
+      ],
+      "method": [
+        "Cum funcționează interfața",
+        "Bara de resurse, meniul de construcție și fișele clădirilor sunt accesibile de pe hartă. Tutorialul oferă indicații legate de următorul pas din ciclul de producție."
+      ],
+      "result": [
+        "Ce arată captura de joc",
+        "Colonia are clădiri funcționale. Tutorialul sugerează deschiderea fișei unei clădiri și colectarea producției finite pentru următorul ciclu."
+      ],
+      "caption": "Captură Terra Return cu harta coloniei, resursele și indicația de colectare a producției.",
+      "alt": "Harta coloniei Terra Return cu clădiri, resurse, meniul de construcție și tutorialul.",
+      "cta": "Discută despre dezvoltarea unui joc în browser",
+      "card": "Vezi proiectul pe Freelancehunt"
+    }
+  },
+  "/cases/public-platforms/reper-real-estate-website/": {
+    "image": "/images/cases/reper-website.jpg",
+    "portfolio": "https://freelancehunt.com/showcase/work/sayt-dlya-nedvizhimosti-reper/2111704.html",
+    "product": "https://reper.alfarank.com/",
+    "related": "/cases/workflow-systems/real-estate-crm/",
+    "en": {
+      "title": "Reper: a real estate agency website with property search",
+      "summary": "Reper’s public website puts the buy-or-rent search on the home page and leads visitors into a filtered property catalogue.",
+      "tags": [
+        "Real estate website",
+        "Web design",
+        "Property catalogue"
+      ],
+      "challenge": [
+        "Start looking from the home page",
+        "A visitor knows their budget, area or type of property and needs to go straight to a relevant selection."
+      ],
+      "method": [
+        "How the search is organized",
+        "The home page combines search by address or area with filters for district, property type and budget. Visitors select buying or renting before opening the results."
+      ],
+      "result": [
+        "What visitors can use",
+        "The website offers a path from the home page to the matching properties and then to individual listings. The public website and the agency’s CRM use distinct interfaces."
+      ],
+      "caption": "Reper’s home page with the buy and rent selector and property filters.",
+      "alt": "Reper website home page showing property search, location, type and budget filters.",
+      "cta": "Discuss a real estate website",
+      "card": "View on Freelancehunt",
+      "open": "Open Reper",
+      "relatedLabel": "See the Reper CRM case"
+    },
+    "ru": {
+      "title": "Reper — сайт агентства недвижимости с каталогом и фильтрами",
+      "summary": "На сайте Reper посетитель выбирает покупку или аренду на главной и переходит к подходящим объектам по выбранным фильтрам.",
+      "tags": [
+        "Дизайн сайта",
+        "Недвижимость",
+        "Каталог объектов"
+      ],
+      "challenge": [
+        "Задача сайта",
+        "Посетитель обычно приходит с известным бюджетом, районом или типом недвижимости. Поиск должен быть доступен сразу на главной странице."
+      ],
+      "method": [
+        "Как организован поиск",
+        "На главной можно переключить покупку и аренду, искать по названию или адресу и поставить фильтры по району, типу объекта и бюджету."
+      ],
+      "result": [
+        "Что может сделать посетитель",
+        "Сайт ведёт от первого экрана к результатам поиска и отдельным карточкам объектов. Для сотрудников агентства предусмотрен самостоятельный интерфейс CRM."
+      ],
+      "caption": "Главная Reper. На первом экране можно выбрать покупку или аренду, район, тип объекта и бюджет.",
+      "alt": "Сайт Reper с поиском недвижимости и фильтрами по району, типу и бюджету.",
+      "cta": "Обсудить сайт для агентства недвижимости",
+      "card": "Посмотреть работу на Freelancehunt",
+      "open": "Открыть сайт Reper",
+      "relatedLabel": "Посмотреть кейс CRM Reper"
+    },
+    "ro": {
+      "title": "Reper: site imobiliar cu catalog și filtre pentru proprietăți",
+      "summary": "Site-ul public Reper permite alegerea între cumpărare și chirie și afișează proprietăți în funcție de filtrele selectate.",
+      "tags": [
+        "Site imobiliar",
+        "Design web",
+        "Catalog de proprietăți"
+      ],
+      "challenge": [
+        "Ce are nevoie să găsească vizitatorul",
+        "Un vizitator poate ști deja zona, bugetul sau tipul proprietății. Căutarea trebuie să fie disponibilă chiar de pe pagina principală."
+      ],
+      "method": [
+        "Cum este organizată căutarea",
+        "Vizitatorul poate alege între cumpărare și închiriere, căuta după adresă sau denumire și selecta zona, tipul proprietății și bugetul."
+      ],
+      "result": [
+        "Ce poate face vizitatorul",
+        "Site-ul oferă un traseu de la pagina principală la rezultatele filtrate și apoi la fișa proprietății. Agenția folosește o interfață CRM separată."
+      ],
+      "caption": "Pagina principală Reper, cu opțiunile de cumpărare și închiriere și filtrele pentru proprietăți.",
+      "alt": "Site-ul Reper cu căutare imobiliară și filtre de zonă, tip și buget.",
+      "cta": "Discută despre un site pentru o agenție imobiliară",
+      "card": "Vezi proiectul pe Freelancehunt",
+      "open": "Deschide site-ul Reper",
+      "relatedLabel": "Vezi studiul de caz CRM Reper"
+    }
+  },
+  "/cases/commerce-systems/mobila-moldova/": {
+    "image": "/images/cases/mobila-moldova-product.jpg",
+    "portfolio": "https://freelancehunt.com/showcase/work/mobilamoldova-md-mebelnyiy-internet-magazin/2111688.html",
+    "product": "https://mobilamoldova.md/",
+    "en": {
+      "title": "Mobila Moldova: bilingual furniture ecommerce catalogue",
+      "summary": "Mobila Moldova is a furniture store with Romanian and Russian navigation, product pages and a cart for sending an order request.",
+      "tags": [
+        "Ecommerce",
+        "Furniture catalogue",
+        "Bilingual website"
+      ],
+      "challenge": [
+        "Presenting furniture clearly online",
+        "The store needs to make product categories, photos, availability and delivery information easy to find before a shopper sends an order request."
+      ],
+      "method": [
+        "From category to product page",
+        "The catalogue groups items by furniture type. The product page presents the photo, price and availability, and explains what happens after the shopper adds the item to the cart."
+      ],
+      "result": [
+        "Ordering flow shown in the case",
+        "A shopper can add an item and send a request. The website explains that a manager confirms availability, delivery and the total before payment."
+      ],
+      "caption": "A Mobila Moldova product page with the photo, price, availability and add-to-cart button.",
+      "alt": "Mobila Moldova wardrobe page showing category navigation, the product photo and order information.",
+      "cta": "Discuss an ecommerce catalogue",
+      "card": "View on Freelancehunt",
+      "open": "Open Mobila Moldova"
+    },
+    "ru": {
+      "title": "Mobila Moldova — двуязычный интернет-магазин мебели",
+      "summary": "Магазин Mobila Moldova показывает каталог, карточки товаров и корзину для заявки на русском и румынском языках.",
+      "tags": [
+        "Интернет-магазин",
+        "Каталог товаров",
+        "Двуязычный сайт"
+      ],
+      "challenge": [
+        "Что важно покупателю мебели",
+        "Перед заявкой покупатель хочет увидеть фотографию, цену, наличие и условия доставки. Магазину нужен короткий путь от категории к этим сведениям."
+      ],
+      "method": [
+        "От каталога к карточке товара",
+        "Каталог разделён по типам мебели. В карточке рядом с фото размещены цена, статус наличия и пояснение о том, что произойдёт после добавления в корзину."
+      ],
+      "result": [
+        "Как оформляется заявка",
+        "Покупатель добавляет товар и передаёт заявку. На сайте указано, что менеджер подтверждает наличие, доставку и итоговую сумму перед оплатой."
+      ],
+      "caption": "Карточка товара Mobila Moldova с фотографией, ценой, наличием и кнопкой добавления в корзину.",
+      "alt": "Карточка шкафа на сайте Mobila Moldova с навигацией каталога и условиями заявки.",
+      "cta": "Обсудить сайт интернет-магазина",
+      "card": "Посмотреть работу на Freelancehunt",
+      "open": "Открыть Mobila Moldova"
+    },
+    "ro": {
+      "title": "Mobila Moldova: magazin online bilingv de mobilă",
+      "summary": "Mobila Moldova oferă catalog, fișe de produse și coș pentru trimiterea cererilor în română și rusă.",
+      "tags": [
+        "Magazin online",
+        "Catalog de produse",
+        "Site bilingv"
+      ],
+      "challenge": [
+        "Ce trebuie să vadă cumpărătorul",
+        "Înainte de a trimite o cerere, cumpărătorul are nevoie de fotografii, preț, disponibilitate și informații despre livrare. Aceste detalii trebuie să fie ușor de găsit din catalog."
+      ],
+      "method": [
+        "De la categorie la fișa produsului",
+        "Catalogul grupează produsele după tipul de mobilier. Fișa include imaginea, prețul, starea stocului și explicația pentru pasul următor după adăugarea în coș."
+      ],
+      "result": [
+        "Cum se trimite cererea",
+        "Cumpărătorul adaugă produsul în coș și trimite o cerere. Site-ul precizează că un reprezentant confirmă disponibilitatea, livrarea și suma totală înainte de plată."
+      ],
+      "caption": "Fișa unui produs Mobila Moldova, cu imaginea, prețul, disponibilitatea și butonul de adăugare în coș.",
+      "alt": "Fișa unui dulap din Mobila Moldova cu navigarea pe categorii și informațiile de comandă.",
+      "cta": "Discută despre un magazin online",
+      "card": "Vezi proiectul pe Freelancehunt",
+      "open": "Deschide Mobila Moldova"
     }
   }
 }
