@@ -905,5 +905,175 @@
       "open": "Deschide LANG",
       "card": "Vezi proiectul pe Freelancehunt"
     }
+  },
+  "/cases/workflow-systems/sales-tracker/": {
+    "image": "/images/cases/sales-tracker-client-workspace.jpg",
+    "imageWidth": 1500,
+    "imageHeight": 950,
+    "portfolio": "https://freelancehunt.com/showcase/work/sales-tracker-crm-klientov/2111743.html",
+    "related": "/cases/workflow-systems/real-estate-crm/",
+    "ru": {
+      "title": "Sales Tracker — CRM для клиентов и следующих действий",
+      "summary": "Sales Tracker собирает клиентские карточки, стадии работы и даты следующих контактов в одном рабочем списке менеджера.",
+      "tags": [
+        "CRM",
+        "Продажи",
+        "Клиентская база"
+      ],
+      "challenge": [
+        "Задача отдела продаж",
+        "После разговора с клиентом менеджеру нужно зафиксировать договорённость, назначить следующий контакт и вовремя увидеть просроченную задачу."
+      ],
+      "method": [
+        "Клиенты и действия связаны",
+        "У компании есть стадия, ответственный, источник и ближайшее действие с датой. Список фильтруется по статусу и сегменту. Отдельный раздел показывает действия и вложения по ним."
+      ],
+      "result": [
+        "Что видно в рабочем списке",
+        "С менеджерского экрана можно сравнить стадии и сроки по нескольким клиентам и открыть карточку для уточнения. На кадре интерфейс запущен локально с вымышленными записями."
+      ],
+      "caption": "Рабочий экран клиентов Sales Tracker с тестовыми записями.",
+      "alt": "CRM Sales Tracker с таблицей клиентов, стадиями и датами следующих действий.",
+      "cta": "Обсудить CRM для отдела продаж",
+      "card": "Посмотреть работу на Freelancehunt",
+      "relatedLabel": "Кейс специализированной CRM Reper"
+    },
+    "en": {
+      "title": "Sales Tracker: CRM for client records and follow-ups",
+      "summary": "A sales workspace that puts client records, deal stages and dates for the next contact in one list.",
+      "tags": [
+        "CRM",
+        "Sales operations",
+        "Follow-ups"
+      ],
+      "challenge": [
+        "Keeping track after a conversation",
+        "After speaking to a client, a sales manager needs to record the agreement, set the next step and spot overdue work."
+      ],
+      "method": [
+        "Connecting clients to actions",
+        "Each company has a stage, owner, source and next action with a date. The list can be filtered by status and segment. The actions area keeps follow-ups and related files together."
+      ],
+      "result": [
+        "What the workspace shows",
+        "A manager can compare stages and due dates across several clients and open the relevant record. The capture shows the local interface with fictional records."
+      ],
+      "caption": "Sales Tracker client workspace with test records.",
+      "alt": "Sales Tracker CRM table with clients, stages and upcoming tasks.",
+      "cta": "Discuss a sales CRM",
+      "card": "View on Freelancehunt",
+      "relatedLabel": "See the industry-specific Reper CRM"
+    },
+    "ro": {
+      "title": "Sales Tracker: CRM pentru clienți și acțiuni de urmărire",
+      "summary": "Un spațiu de lucru pentru vânzări cu fișele clienților, stadiile și datele următoarelor contacte într-o singură listă.",
+      "tags": [
+        "CRM",
+        "Vânzări",
+        "Monitorizarea clienților"
+      ],
+      "challenge": [
+        "Ce rămâne după o discuție",
+        "Managerul consemnează înțelegerea cu clientul, fixează următorul pas și urmărește acțiunile restante."
+      ],
+      "method": [
+        "Clienții și acțiunile sunt legate",
+        "Fiecare companie are o etapă, un responsabil, o sursă și o acțiune cu termen. Lista poate fi filtrată după stare și segment. Secțiunea de acțiuni include și documentele asociate."
+      ],
+      "result": [
+        "Ce se vede în lista de lucru",
+        "Managerul poate compara etapele și termenele mai multor clienți și poate deschide fișa relevantă. Captura prezintă interfața locală cu înregistrări fictive."
+      ],
+      "caption": "Lista de clienți din Sales Tracker cu date de test.",
+      "alt": "Tabel Sales Tracker cu clienți, etape și termene pentru următoarele acțiuni.",
+      "cta": "Discută despre un CRM pentru vânzări",
+      "card": "Vezi proiectul pe Freelancehunt",
+      "relatedLabel": "Vezi cazul CRM Reper"
+    }
+  },
+  "/cases/content-systems/moldstud-editorial-release/": {
+    "image": "/images/cases/moldstud-editorial-preview.png",
+    "imageWidth": 1700,
+    "imageHeight": 1100,
+    "portfolio": "https://freelancehunt.com/showcase/work/moldstud-redaktsionnyiy-protsess-vyipusk/2111714.html",
+    "related": "/cases/content-systems/bella-desktop/",
+    "ru": {
+      "title": "MoldStud — подготовка и проверка технических статей",
+      "summary": "Редакционный процесс для технических материалов: сборка статьи, предпросмотр в стиле сайта и проверка макета для компьютера и телефона.",
+      "tags": [
+        "Редакционный процесс",
+        "Выпуск статей",
+        "Проверка вёрстки"
+      ],
+      "challenge": [
+        "Согласовать статью перед выпуском",
+        "Текст, обложка и структурные блоки должны выглядеть как одна страница после сборки. Редактору нужно проверить получившуюся статью до передачи на сайт."
+      ],
+      "method": [
+        "Как устроена редакционная проверка",
+        "Материал открывается в предпросмотре с оформлением сайта. Редактор переключает десктопную и мобильную ширину, сверяет заголовок, обложку и блоки, после чего может принять версию и сохранить пакет."
+      ],
+      "result": [
+        "Пример редакционного выпуска",
+        "В рабочем интерфейсе показана проверка примера статьи о совместной работе: справа предпросмотр, слева статус приёмки и команды для сохранения результата или дальнейшей правки."
+      ],
+      "caption": "Предпросмотр примера статьи MoldStud в рабочем редакторе перед выпуском.",
+      "alt": "Редакционный экран MoldStud с предпросмотром статьи и проверкой на двух ширинах.",
+      "cta": "Обсудить редакционный процесс сайта",
+      "card": "Посмотреть работу на Freelancehunt",
+      "relatedLabel": "Кейс редактора Белла Desktop"
+    },
+    "en": {
+      "title": "MoldStud: preparing and reviewing technical articles",
+      "summary": "An editorial workflow for assembling technical articles, previewing them with the site’s styling and reviewing desktop and mobile layouts.",
+      "tags": [
+        "Editorial workflow",
+        "Technical publishing",
+        "Layout QA"
+      ],
+      "challenge": [
+        "Reviewing an article before release",
+        "Text, cover imagery and content blocks need to form one page after assembly. The editor must be able to review the result before handing it to the site."
+      ],
+      "method": [
+        "How editorial review works",
+        "The editor previews the article with the site’s styling, switches between desktop and mobile widths and checks headings, cover and blocks. The reviewed package can then be saved for release."
+      ],
+      "result": [
+        "A release example",
+        "The workspace shows an example article about collaboration software. The article preview sits next to the review state and controls to revise or save the package."
+      ],
+      "caption": "A pre-release preview of a MoldStud sample article in the editorial workspace.",
+      "alt": "MoldStud editorial workspace with an article preview and desktop and mobile checks.",
+      "cta": "Discuss an editorial workflow",
+      "card": "View on Freelancehunt",
+      "relatedLabel": "See the Bella Desktop editor"
+    },
+    "ro": {
+      "title": "MoldStud: pregătirea și verificarea articolelor tehnice",
+      "summary": "Flux editorial pentru asamblarea articolelor tehnice, previzualizarea în stilul site-ului și verificarea pe desktop și mobil.",
+      "tags": [
+        "Flux editorial",
+        "Publicare tehnică",
+        "Verificare vizuală"
+      ],
+      "challenge": [
+        "Verificarea articolului înainte de publicare",
+        "Textul, imaginea de copertă și blocurile trebuie să arate ca o singură pagină. Editorul verifică rezultatul înainte de predare."
+      ],
+      "method": [
+        "Cum se verifică pagina",
+        "Editorul afișează pagina în stilul site-ului, comută între desktop și mobil și verifică titlul, coperta și blocurile. Versiunea verificată poate fi salvată pentru publicare."
+      ],
+      "result": [
+        "Un exemplu de pregătire",
+        "Spațiul de lucru afișează previzualizarea unui articol demonstrativ despre colaborare. Alături sunt starea revizuirii și comenzile de editare și salvare."
+      ],
+      "caption": "Previzualizarea unui articol demonstrativ MoldStud înainte de publicare.",
+      "alt": "Spațiul editorial MoldStud cu previzualizarea articolului și verificarea pe desktop și mobil.",
+      "cta": "Discută despre un flux editorial",
+      "card": "Vezi proiectul pe Freelancehunt",
+      "relatedLabel": "Vezi editorul Bella Desktop"
+    }
   }
 }

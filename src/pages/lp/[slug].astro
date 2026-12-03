@@ -35,7 +35,12 @@ const isCommerceOffer = offer.slug === "ecommerce-feed-system";
 const isWordPressOffer = offer.slug === "wordpress-crm-integration";
 const editorCase = "/cases/wp-plugins/checontai-content-checker/";
 const localizationCase = "/cases/content-systems/lang-localization/";
-const linkedCaseRoutes: (keyof typeof indexableCases)[] = isWordPressOffer ? [editorCase] : isContentOffer ? [editorCase, localizationCase] : [];
+const casesByOffer: Partial<Record<string, (keyof typeof indexableCases)[]>> = {
+  "wordpress-crm-integration": [editorCase],
+  "ai-content-workflow": ["/cases/content-systems/moldstud-editorial-release/", editorCase, localizationCase],
+  "automate-lead-processing": ["/cases/workflow-systems/sales-tracker/"]
+};
+const linkedCaseRoutes = casesByOffer[offer.slug] ?? [];
 const caseSectionTitle = { en: "Project examples", ro: "Exemple de proiecte", ru: "Примеры проектов" }[locale];
 const [beforeSignal, afterSignal, measurableSignal] = offer.proofSignals;
 const offerLowerTitle = offer.title.toLowerCase();

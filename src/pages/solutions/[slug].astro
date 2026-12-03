@@ -22,6 +22,7 @@ export function getStaticPaths() {
 
 const { item, locale = "en" } = Astro.props as Props;
 const caseRoutes: Partial<Record<string, (keyof typeof indexableCases)[]>> = {
+  "automate-lead-processing": ["/cases/workflow-systems/sales-tracker/"],
   "build-internal-tools": [
     "/cases/workflow-systems/real-estate-crm/",
     "/cases/content-systems/pdfka-document-studio/",

@@ -3685,6 +3685,7 @@ const workflowSystems: CaseDirection = {
   summary:
     "Здесь живут CRM/ops-системы, orchestration layers, broker workflows, внутренние панели и маршруты принятия решений.",
   examples: [
+    portfolioCase("sales-tracker"),
     portfolioCase("real-estate-crm"),
     {
       slug: "travel-air-broker-crm",
@@ -3759,6 +3760,7 @@ const contentSystems: CaseDirection = {
   summary:
     "Сюда входят Rewritegen, Bela, NOVA, массовые публикации, новостные материалы и генераторы структурированных документов.",
   examples: [
+    portfolioCase("moldstud-editorial-release"),
     portfolioCase("lang-localization"),
     portfolioCase("bella-desktop"),
     portfolioCase("pdfka-document-studio"),
