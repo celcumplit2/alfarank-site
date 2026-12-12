@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+
 const args = process.argv.slice(2);
 
 function argValue(name, fallback = "") {
@@ -91,9 +93,17 @@ for (const pathname of [
   const response = await fetchCritical("/sitemap.xml");
   const xml = await response.text();
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  const caseDetailUrls = urls.filter((url) => /\/cases\/[^/]+\/[^/]+\/$/.test(new URL(url).pathname.replace(/^\/(ro|ru)/, "")));
-  check("Sitemap stays within the curated crawl set", urls.length <= 200, `Sitemap advertises ${urls.length} URLs.`);
-  check("Sitemap excludes detailed case inventory", caseDetailUrls.length === 0, `Sitemap advertises detailed cases: ${caseDetailUrls.join(", ")}.`);
+  const approvedCases = JSON.parse(await readFile(new URL("../src/data/indexable-cases.json", import.meta.url), "utf8"));
+  const approvedCasePaths = new Set(Object.keys(approvedCases).flatMap((route) => [route, "/ro" + route, "/ru" + route]));
+  const paths = urls.map((url) => new URL(url).pathname);
+  const caseDetailPaths = paths.filter((route) => /^\/cases\/[^/]+\/[^/]+\/$/.test(route.replace(/^\/(ro|ru)/, "")));
+  const unapprovedCases = caseDetailPaths.filter((route) => !approvedCasePaths.has(route));
+  const missingCases = [...approvedCasePaths].filter((route) => !caseDetailPaths.includes(route));
+  const nonCaseCount = paths.length - caseDetailPaths.length;
+  check("Sitemap stays within the curated crawl set", nonCaseCount <= 200, `Sitemap advertises ${nonCaseCount} non-case URLs.`);
+  check("Sitemap excludes unapproved detailed cases", unapprovedCases.length === 0, `Sitemap advertises unapproved detailed cases: ${unapprovedCases.join(", ")}.`);
+  check("Sitemap includes approved detailed cases", missingCases.length === 0, `Sitemap omits approved detailed cases: ${missingCases.join(", ")}.`);
+  check("Sitemap has no duplicate paths", new Set(paths).size === paths.length, "Sitemap contains duplicate paths.");
   check("Sitemap does not fake last-modified dates", !xml.includes("<lastmod>"), "Sitemap contains blanket lastmod values.");
 }
 
