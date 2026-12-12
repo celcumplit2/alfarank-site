@@ -27,6 +27,7 @@ type Props = {
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
   bodyClass?: string;
   fullWidth?: boolean;
+  headerTheme?: "dark" | "light";
 };
 
 const {
@@ -39,7 +40,8 @@ const {
   ogType = "website",
   structuredData: pageStructuredData = [],
   bodyClass,
-  fullWidth = false
+  fullWidth = false,
+  headerTheme = "dark"
 } = Astro.props;
 
 const siteUrl = Astro.site ?? new URL("https://alfarank.com");
@@ -154,7 +156,7 @@ const structuredData = JSON.stringify([
     {!fullWidth && <LiquidBackground />}
     <div class:list={["site-shell", fullWidth && "site-shell--full-width"]}>
       <slot name="header">
-        <SiteHeader locale={locale} alternateLocales={activeAlternateLocales} />
+        <SiteHeader locale={locale} alternateLocales={activeAlternateLocales} theme={headerTheme} />
       </slot>
       <main id={fullWidth ? "main" : undefined}>
         <slot />

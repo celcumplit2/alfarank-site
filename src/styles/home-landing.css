@@ -31,37 +31,6 @@
   border: 0;
   border-bottom: 1px solid #d8e6f3;
   border-radius: 0;
-  background: #f8fbfef7;
-  box-shadow: none;
-}
-
-.home-landing .site-header .brand-logo {
-  --brand-logo-rank: #236bcb;
-  color: var(--home-ink);
-}
-
-.home-landing .site-header .brand-logo__wordmark {
-  color: var(--home-ink);
-  text-shadow: none;
-}
-
-.home-landing .site-header :is(.site-nav > a, .site-nav-group > summary, .language-switcher > summary, .mobile-menu > summary) {
-  color: #284968;
-  border-color: transparent;
-  background: transparent;
-  box-shadow: none;
-  text-shadow: none;
-  font-weight: 680;
-}
-
-.home-landing .site-header :is(.site-nav > a, .site-nav-group > summary, .language-switcher > summary, .mobile-menu > summary):is(:hover, :focus-visible) {
-  border-color: #cfdfef;
-  color: var(--home-blue);
-  background: #eaf4ff;
-}
-
-.home-landing .site-header .mobile-nav .language-switcher > summary {
-  color: #e6f4ff;
 }
 
 .home-landing :is(.header-cta, .button.primary) {

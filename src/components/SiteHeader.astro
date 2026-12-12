@@ -6,9 +6,10 @@ import type { Locale } from "@/data/i18n";
 type Props = {
   locale?: Locale;
   alternateLocales?: Locale[];
+  theme?: "dark" | "light";
 };
 
-const { locale = "en", alternateLocales = [...locales] } = Astro.props;
+const { locale = "en", alternateLocales = [...locales], theme = "dark" } = Astro.props;
 const newsLabel = locale === "ru" ? "Новости" : locale === "ro" ? "Stiri" : "News";
 
 type NavItem = {
@@ -62,13 +63,13 @@ const languageNames: Record<Locale, string> = {
 };
 ---
 
-<header class="site-header">
+<header class="site-header" data-header-theme={theme}>
   <a class="brand" href={homeHref} aria-label={t(locale, "homeAria")}>
     <BrandLogo />
   </a>
   <nav class="site-nav desktop-nav" aria-label={t(locale, "primaryNavigation")}>
     {navGroups.map((group) => (
-      <details class="site-nav-group">
+      <details class="site-nav-group" name="desktop-header-menu" data-header-dropdown>
         <summary>
           <span>{group.label}</span>
           <span class="site-nav-group__chevron" aria-hidden="true">▾</span>
@@ -90,7 +91,7 @@ const languageNames: Record<Locale, string> = {
     ))}
   </nav>
   <div class="header-actions">
-    <details class="language-switcher" data-no-translate>
+    <details class="language-switcher" name="desktop-header-menu" data-header-dropdown data-no-translate>
       <summary aria-label={t(locale, "language")}>
         <span>{localeLabels[locale]}</span>
         <span class="language-switcher__chevron" aria-hidden="true">▾</span>
@@ -143,3 +144,28 @@ const languageNames: Record<Locale, string> = {
     </nav>
   </details>
 </header>
+
+<script>
+  for (const dropdown of document.querySelectorAll<HTMLDetailsElement>("[data-header-dropdown]")) {
+    const trigger = dropdown.querySelector("summary");
+
+    dropdown.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "mouse" && !dropdown.querySelector(":focus-visible")) {
+        dropdown.open = false;
+      }
+    });
+
+    dropdown.addEventListener("focusout", (event) => {
+      if (!(event.relatedTarget instanceof Node) || !dropdown.contains(event.relatedTarget)) {
+        dropdown.open = false;
+      }
+    });
+
+    dropdown.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !dropdown.open) return;
+      event.preventDefault();
+      dropdown.open = false;
+      trigger?.focus();
+    });
+  }
+</script>
