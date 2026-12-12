@@ -1,0 +1,237 @@
+---
+import { Image } from "astro:assets";
+import DecisionOrbit from "@/components/DecisionOrbit.astro";
+import ProductHero from "@/components/ProductHero.astro";
+import ProductLeadForm from "@/components/ProductLeadForm.astro";
+import ProductMedia from "@/components/ProductMedia.astro";
+import SystemMap from "@/components/SystemMap.astro";
+import Layout from "@/layouts/Layout.astro";
+import heroImage from "@/assets/products/reper/reper-core-cutout.png";
+import layersImage from "@/assets/products/reper/reper-layers.png";
+import "@/styles/product-landing.css";
+
+const requestLabel = "Запросить условия подключения";
+const tourUrl = (import.meta.env.PUBLIC_REPER_TOUR_URL || "").trim();
+const mapCore = {
+  icon: "product",
+  title: "Reper",
+  description: "Единое досье",
+  status: "Ядро системы",
+  href: "#strength"
+};
+const mapModules = [
+  { key: "data", icon: "data", title: "Досье", meta: "Источник и срок", state: "Данные", href: "#reper-evidence" },
+  { key: "ai", icon: "tools", title: "Оценка", meta: "Метод и права", state: "Модели", href: "#reper-models" },
+  { key: "content", icon: "web", title: "Каталог", meta: "Витрина объектов", state: "Публикация", href: "https://reper.alfarank.com/", external: true },
+  { key: "crm", icon: "lead", title: "CRM", meta: "Ведение дел", state: "Дело", href: "#reper-access" },
+  { key: "apis", icon: "content", title: "Документы", meta: "Образцы и оригиналы", state: "Доступ", href: "#reper-access" },
+  { key: "reports", icon: "product", title: "Подборки", meta: "Ссылки клиенту", state: "Клиент", href: "#reper-access" }
+];
+const mapLinks = [
+  { label: "Демонстрация", value: "Reper в работе", href: "#demo" },
+  { label: "Платформа", value: "Расширение", href: "#scale" },
+  { label: "Контакт", value: "Условия подключения", href: "#contact" }
+];
+const orbitCore = {
+  label: "Основа платформы",
+  accessibleTitle: "Ядро Reper и продукты",
+  from: "Ядро",
+  to: "Продукты",
+  description: "Общие данные. Разные отраслевые задачи."
+};
+const orbitRoutes = [
+  { icon: "web", title: "Каталог сети", description: "Каталог агентств" },
+  { icon: "product", title: "Девелопмент", description: "Проекты и лоты" },
+  { icon: "tools", title: "Оценка", description: "Методы и отчёты" },
+  { icon: "data", title: "Инвестиции", description: "Расчёты и условия" },
+  { icon: "content", title: "Документы", description: "Роли и согласование" },
+  { icon: "api", title: "Интеграции", description: "Обмен данными" }
+].map((route) => ({ ...route, href: "#contact", topic: route.title }));
+---
+
+<Layout
+  title="Reper — платформа для агентств недвижимости и девелоперов | AlfaRank"
+  description="Объекты, подборки, проверяемое досье и рабочие дела в CRM Reper. Возможности платформы и условия подключения."
+  locale="ru"
+  alternateLocales={["ru"]}
+  robots="noindex, follow"
+  bodyClass="product-page"
+  fullWidth
+>
+  <Fragment slot="header">
+    <a class="product-skip" href="#main">К содержанию</a>
+    <header class="product-header" data-no-translate>
+      <div class="product-shell product-header-inner">
+        <a class="product-brand" href="#main" aria-label="AlfaRank, начало страницы">
+          <img src="/favicon.svg" width="36" height="36" alt="" /><span>Alfa<b>Rank</b></span>
+        </a>
+        <nav aria-label="Разделы страницы">
+          <a href="#platform">Платформа</a>
+          <a href="#demo">Демонстрация</a>
+          <a href="#market">Сравнить решения</a>
+        </nav>
+        <a class="product-button product-button-small" href="#contact">{requestLabel} ↗</a>
+      </div>
+    </header>
+  </Fragment>
+
+  <div data-no-translate>
+    <ProductHero
+      eyebrow="Reper / Для агентств и девелоперов"
+      headline="От витрины"
+      headlineEnd="до сделки"
+      description="Публикуйте объекты, отправляйте клиентам подборки и ведите сделки в CRM. Каталог и рабочее дело Reper опираются на одно досье с источниками, проверками и документами."
+      image={heroImage}
+      imageAlt="Архитектурная модель рядом с документами, проверкой и рабочим местом агента"
+      primary={{ href: "#contact", label: requestLabel }}
+      secondary={{ href: "#platform", label: "Устройство платформы" }}
+    />
+
+    <section class="product-band product-white product-strength" id="strength" aria-labelledby="reper-strength-title">
+      <div class="product-shell product-strength-layout">
+        <Image
+          class="product-strength-image"
+          src={layersImage}
+          format="webp"
+          widths={[420, 760, 1152, 1536]}
+          sizes="(max-width: 720px) 100vw, (max-width: 1280px) 60vw, 820px"
+          alt="Три уровня досье от публичных материалов до проверки и закрытых оригиналов"
+          loading="lazy"
+          decoding="async"
+        />
+        <div>
+          <p class="product-eyebrow">Почему Reper</p>
+          <h2 id="reper-strength-title">У объекта есть досье, которым можно пользоваться</h2>
+          <dl class="product-strength-list">
+            <div id="reper-evidence"><dt>Проверки с источниками и сроками</dt><dd>Агент видит, откуда пришли сведения, что уже подтверждено и что нужно проверить перед сделкой.</dd></div>
+            <div id="reper-models"><dt>Оценка с понятным методом</dt><dd>Сравнение цен, профессиональный отчёт и инвестиционный расчёт оформляются по разным правилам. Видны исходные данные и допущения.</dd></div>
+            <div id="reper-access"><dt>Своё представление для каждой роли</dt><dd>Клиент получает обновляемую подборку и публичные документы. Оригиналы и история действий доступны команде в CRM.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="product-band product-dark" id="platform" aria-labelledby="reper-platform-title">
+      <div class="product-shell">
+        <div class="product-head"><div><p class="product-eyebrow">Архитектура Reper</p><h2 id="reper-platform-title">Один объект проходит через всю систему</h2></div><p class="product-lead">Каталог, подборка и досье показывают один объект на разных этапах сделки. В CRM остаются версии документов, права доступа и действия команды.</p></div>
+        <SystemMap
+          label="Карта платформы Reper"
+          statusLabel="Reper"
+          statusDetail="Карта платформы"
+          core={mapCore}
+          modules={mapModules}
+          telemetry={mapLinks}
+        />
+      </div>
+    </section>
+
+    <section class="product-band product-dark product-media-band" id="demo" aria-labelledby="reper-media-title">
+      <div class="product-shell">
+        <div class="product-head"><div><p class="product-eyebrow">Демонстрация продукта</p><h2 id="reper-media-title">Reper в работе</h2></div><a class="product-link" href="https://reper.alfarank.com/" target="_blank" rel="noopener">Открыть сайт Reper ↗</a></div>
+        <ProductMedia
+          kind="video"
+          title="Видеотур по Reper"
+          src={tourUrl}
+          unavailable="Оригинальный видеотур ожидает подключения."
+          openLabel="Открыть видеотур"
+        />
+      </div>
+    </section>
+
+    <section class="product-band product-ice" id="markets" aria-labelledby="reper-markets-title">
+      <div class="product-shell">
+        <div class="product-head"><div><p class="product-eyebrow">Публикация на разных рынках</p><h2 id="reper-markets-title">Досье сохраняет контекст при смене формата</h2></div><p class="product-lead">На стенде Reper показаны демонстрационные пакеты EU и US. Они дают представить, как одно ядро обслуживает разные требования к полям и документам.</p></div>
+        <div class="product-publish">
+          <article><span>EU</span><div><h3>Европейский пакет</h3><p>Состав данных и готовность к публикации.</p></div></article>
+          <article><span>US</span><div><h3>Американский пакет</h3><p>Представление объекта в другом профиле данных.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="product-band product-dark product-orbit-band" id="scale" aria-labelledby="reper-scale-title">
+      <div class="product-shell">
+        <DecisionOrbit
+          headingId="reper-scale-title"
+          eyebrow="Развитие платформы"
+          heading="Что строится на базе Reper"
+          description="Одно ядро для витрин, оценки и сделок. Новые источники, интеграции и правила согласуются при внедрении."
+          core={orbitCore}
+          routes={orbitRoutes}
+        />
+      </div>
+    </section>
+
+    <section class="product-band product-ice product-market-band" id="market" aria-labelledby="reper-market-title">
+      <div class="product-shell">
+        <div class="product-head"><div><p class="product-eyebrow">Сравнение решений</p><h2 id="reper-market-title">Четыре подхода к работе со сделкой</h2></div><p class="product-lead">От витрины и входящих до документов и оценки. В Reper объект, его досье и действия команды связаны в одном деле.</p></div>
+        <label class="product-compare-picker" for="reper-compare-with">Сравнить Reper с
+          <select id="reper-compare-with"><option value="samolet">Самолёт Плюс</option><option value="followup">Follow Up Boss</option><option value="dotloop">Dotloop</option></select>
+        </label>
+        <div class="product-compare-wrap">
+          <table class="product-compare" id="reper-compare" data-compare="samolet">
+            <caption class="product-visually-hidden">Возможности Reper, Самолёт Плюс с TOPNLAB, Follow Up Boss и Dotloop</caption>
+            <thead><tr>
+              <th scope="col" class="product-criteria">Задача</th>
+              <th scope="col" data-platform="reper"><strong>Reper</strong><span>Досье объекта и сделка</span></th>
+              <th scope="col" data-platform="samolet"><a href="https://samoletplus.ru/business/" target="_blank" rel="noopener">Самолёт Плюс&nbsp;↗</a><span>Сеть услуг и TOPNLAB</span></th>
+              <th scope="col" data-platform="followup"><a href="https://www.followupboss.com/features/overview" target="_blank" rel="noopener">Follow Up Boss&nbsp;↗</a><span>Заявки и работа команды</span></th>
+              <th scope="col" data-platform="dotloop"><a href="https://www.dotloop.com/brokers/" target="_blank" rel="noopener">Dotloop&nbsp;↗</a><span>Документы и контроль сделки</span></th>
+            </tr></thead>
+            <tbody>
+              <tr><th scope="row">Витрина и объекты</th><td data-platform="reper">Публичный каталог, карточки и подборки по ссылке</td><td data-platform="samolet">Портал, платформа новостроек и общая база объектов</td><td data-platform="followup">Подключение сайтов и источников заявок</td><td data-platform="dotloop">Лицензированные формы MLS с автозаполнением</td></tr>
+              <tr><th scope="row">Работа команды</th><td data-platform="reper">Клиентские дела, ответственные, задачи и показы</td><td data-platform="samolet">CRM, приложение агента и рабочие процессы офиса</td><td data-platform="followup">Распределение заявок, общие входящие, звонки и SMS</td><td data-platform="dotloop">Чек-листы, назначение задач и согласование сделок</td></tr>
+              <tr><th scope="row">Документы</th><td data-platform="reper">Публичные образцы и исходники с доступом по ролям</td><td data-platform="samolet">Юридическая проверка, шаблоны и обмен документами</td><td data-platform="followup">Интеграции с сервисами управления сделками</td><td data-platform="dotloop">Редактор форм, электронная подпись и журнал действий</td></tr>
+              <tr><th scope="row">Проверки и оценка</th><td data-platform="reper">Источники, статус и срок проверок, модели оценки и доходности</td><td data-platform="samolet">Оценка объекта и юридическая проверка участников</td><td data-platform="followup">Отчёты по источникам заявок и результатам агентов</td><td data-platform="dotloop">Статусы согласования и отчётность по сделкам</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="product-market-source">Сводка по публичным материалам продуктов. <a href="https://login.topnlab.ru/" target="_blank" rel="noopener">Возможности TOPNLAB ↗</a></p>
+      </div>
+    </section>
+
+    <section class="product-band product-ice product-contact-band" id="contact" aria-labelledby="reper-contact-title">
+      <div class="product-shell product-contact-layout">
+        <div>
+          <p class="product-eyebrow">Подключение Reper</p>
+          <h2 id="reper-contact-title">Запросить условия подключения</h2>
+          <p class="product-lead">Оставьте рабочий контакт. Команда AlfaRank свяжется с вами, чтобы обсудить состав платформы, перенос данных и порядок запуска.</p>
+        </div>
+        <ProductLeadForm
+          offer="reper"
+          product="Reper"
+          projectType="Каталог и CRM для недвижимости"
+          submitLabel={requestLabel}
+          locale="ru"
+        />
+      </div>
+    </section>
+  </div>
+
+  <Fragment slot="footer">
+    <footer class="product-footer" data-no-translate>
+      <div class="product-shell">
+        <a class="product-brand" href="#main" aria-label="AlfaRank, начало страницы">
+          <img src="/favicon.svg" width="34" height="34" alt="" /><span>Alfa<b>Rank</b></span>
+        </a>
+        <a href="#main">К началу ↑</a>
+      </div>
+    </footer>
+  </Fragment>
+</Layout>
+
+<script>
+  const picker = document.getElementById("reper-compare-with");
+  const comparison = document.querySelector<HTMLTableElement>("#reper-compare");
+  if (picker instanceof HTMLSelectElement && comparison) {
+    picker.addEventListener("change", () => {
+      comparison.dataset.compare = picker.value;
+    });
+  }
+
+  const comment = document.querySelector<HTMLTextAreaElement>("[data-product-intake] textarea");
+  for (const module of document.querySelectorAll<HTMLAnchorElement>("[data-product-topic]")) {
+    module.addEventListener("click", () => {
+      if (comment) comment.placeholder = "Например, что нужно подключить в направлении «" + module.dataset.productTopic + "»";
+    });
+  }
+</script>

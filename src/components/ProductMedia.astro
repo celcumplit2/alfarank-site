@@ -1,0 +1,64 @@
+---
+import "@/styles/product-media.css";
+
+type Props = {
+  kind: "video" | "game";
+  title: string;
+  src?: string;
+  poster?: string;
+  autoplay?: boolean;
+  unavailable: string;
+  openLabel: string;
+};
+
+const { kind, title, src, poster, autoplay = true, unavailable, openLabel } = Astro.props;
+---
+
+<div class="product-media" data-product-media data-src={src || undefined} data-state={src ? "ready" : "waiting"}>
+  <div class="product-media-surface">
+    {src && kind === "video" && (
+      <video controls playsinline muted autoplay={autoplay} preload="none" poster={poster} aria-label={title}></video>
+    )}
+    {src && kind === "game" && (
+      <iframe title={title} allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
+    )}
+  </div>
+  <p class="product-media-status" role="status" hidden={Boolean(src)}>{unavailable}</p>
+  {src && (
+    <a class="product-media-open" href={src} target="_blank" rel="noopener noreferrer">{openLabel} ↗</a>
+  )}
+</div>
+
+<script>
+  for (const media of document.querySelectorAll<HTMLElement>("[data-product-media][data-src]")) {
+    const source = media.dataset.src;
+    const content = media.querySelector("video, iframe");
+    if (!source || !content) continue;
+
+    const load = () => {
+      const status = media.querySelector<HTMLElement>(".product-media-status");
+      content.addEventListener("error", () => {
+        media.dataset.state = "waiting";
+        content.setAttribute("hidden", "");
+        if (status) status.hidden = false;
+      }, { once: true });
+
+      if (content instanceof HTMLVideoElement) content.muted = true;
+      content.setAttribute("src", source);
+      media.dataset.state = "active";
+    };
+
+    if (!("IntersectionObserver" in window)) {
+      load();
+      continue;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      load();
+    }, { threshold: 0.12 });
+
+    observer.observe(media);
+  }
+</script>

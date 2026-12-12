@@ -1,0 +1,115 @@
+---
+import TurnstileField from "@/components/TurnstileField.astro";
+import { localizePath } from "@/data/i18n";
+import type { Locale } from "@/data/i18n";
+
+type Props = {
+  offer: string;
+  locale: Locale;
+  product: string;
+  projectType: string;
+  submitLabel: string;
+};
+
+const { offer, locale, product, projectType, submitLabel } = Astro.props;
+const route = Astro.url.pathname;
+const formVariant = "product:" + offer;
+
+const copy = {
+  en: {
+    name: "Name", company: "Company", email: "Work email", comment: "Comment", optional: "Optional",
+    placeholder: "For example, which data or systems need to be connected",
+    consent: "I agree to the processing of my details to respond to this request.",
+    privacy: "Privacy policy", honeypot: "Company website", sending: "Sending…",
+    pending: "Sending your request…", invalid: "Check the highlighted field and try again.",
+    request: "Request for connection terms"
+  },
+  ro: {
+    name: "Nume", company: "Companie", email: "E-mail de serviciu", comment: "Comentariu", optional: "Opțional",
+    placeholder: "De exemplu, ce date sau sisteme trebuie conectate",
+    consent: "Sunt de acord cu prelucrarea datelor pentru a primi un răspuns la cerere.",
+    privacy: "Politica de confidențialitate", honeypot: "Site-ul companiei", sending: "Se trimite…",
+    pending: "Cererea este în curs de trimitere…", invalid: "Verificați câmpul evidențiat și încercați din nou.",
+    request: "Cerere pentru condițiile de conectare"
+  },
+  ru: {
+    name: "Имя", company: "Компания", email: "Рабочая почта", comment: "Комментарий", optional: "По желанию",
+    placeholder: "Например, какие данные или системы нужно подключить",
+    consent: "Согласен на обработку данных для ответа на обращение.",
+    privacy: "Политика конфиденциальности", honeypot: "Сайт компании", sending: "Отправляем…",
+    pending: "Отправляем обращение…", invalid: "Проверьте выделенное поле и попробуйте ещё раз.",
+    request: "Запрос условий подключения"
+  }
+}[locale];
+---
+
+<form
+  class="product-form"
+  method="post"
+  action="/api/start-project"
+  data-product-intake
+  data-conversion-form={formVariant}
+  data-sending-label={copy.sending}
+  data-sending-status={copy.pending}
+  data-validation-status={copy.invalid}
+>
+  <input type="hidden" name="source_path" value={route} />
+  <input type="hidden" name="landing_page" value={route} />
+  <input type="hidden" name="landing_offer" value={offer} />
+  <input type="hidden" name="form_variant" value={formVariant} />
+  <input type="hidden" name="locale" value={locale} />
+  <input type="hidden" name="project_type" value={projectType} />
+  <input type="hidden" name="business_problem" value={copy.request + " " + product} />
+  <input type="hidden" name="desired_result" value={copy.request + " " + product} />
+  <input type="hidden" name="desired_output" value={product} />
+  <input type="hidden" name="referrer" />
+  <input type="hidden" name="lead_channel" />
+  <input type="hidden" name="partner_ref" />
+  {["source", "medium", "campaign", "term", "content"].map((field) => (
+    <input type="hidden" name={"utm_" + field} />
+  ))}
+  <div class="spam-field" aria-hidden="true">
+    <label for={offer + "-website"}>{copy.honeypot}</label>
+    <input id={offer + "-website"} name="company_website" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="product-form-grid">
+    <label>{copy.name}<input name="name" autocomplete="name" maxlength="150" required /></label>
+    <label>{copy.company}<input name="company" autocomplete="organization" maxlength="200" required /></label>
+  </div>
+  <label>{copy.email}<input type="email" name="email" autocomplete="email" maxlength="254" required /></label>
+  <label>{copy.comment} <small>{copy.optional}</small><textarea name="contact_details" rows="3" maxlength="1500" placeholder={copy.placeholder}></textarea></label>
+  <label class="product-consent">
+    <input name="consent" type="checkbox" required />
+    <span>{copy.consent} <a href={localizePath("/privacy-policy/", locale)} target="_blank" rel="noopener">{copy.privacy}</a></span>
+  </label>
+  <TurnstileField theme="light" />
+  <button type="submit" class="product-button">{submitLabel} <span aria-hidden="true">↗</span></button>
+  <p class="product-form-note" data-form-status role="status"></p>
+</form>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>("[data-product-intake]")) {
+    const params = new URLSearchParams(window.location.search);
+
+    for (const input of form.querySelectorAll<HTMLInputElement>('input[type="hidden"][name^="utm_"]')) {
+      input.value = params.get(input.name) || "";
+    }
+
+    for (const [name, value] of [
+      ["referrer", document.referrer],
+      ["lead_channel", params.get("lead_channel") || ""],
+      ["partner_ref", params.get("partner_ref") || params.get("ref") || ""]
+    ]) {
+      const input = form.elements.namedItem(name);
+      if (input instanceof HTMLInputElement) input.value = value;
+    }
+
+    form.addEventListener("formdata", (event) => {
+      const comment = event.formData.get("contact_details");
+      if (typeof comment === "string" && comment.trim()) {
+        event.formData.set("business_problem", comment.trim());
+      }
+    });
+  }
+</script>

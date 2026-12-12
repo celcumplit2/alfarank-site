@@ -1,4 +1,5 @@
 ---
+const { theme = "dark" } = Astro.props as { theme?: "dark" | "light" };
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
 
@@ -9,7 +10,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
         <div
           class="cf-turnstile"
           data-sitekey={siteKey}
-          data-theme="dark"
+          data-theme={theme}
           data-size="flexible"
           data-appearance="interaction-only"
         ></div>
