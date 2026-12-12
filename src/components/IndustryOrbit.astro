@@ -1,0 +1,232 @@
+---
+import BrandLogo from "@/components/BrandLogo.astro";
+import SystemIcon from "@/components/SystemIcon.astro";
+
+type Props = {
+  planets: { href: string; icon?: string; title: string; text: string }[];
+};
+
+const { planets } = Astro.props;
+---
+
+<div class="market-trajectory industry-orbit" id="industry-orbit" data-home-motion="industries">
+  <div class="market-trajectory__line" aria-hidden="true"></div>
+  <svg class="industry-orbit__track" aria-hidden="true" focusable="false">
+    <path class="industry-orbit__far-arc" />
+    <path class="industry-orbit__near-arc" />
+  </svg>
+  <div class="industry-orbit__center" aria-hidden="true">
+    <BrandLogo class="industry-orbit__mark" markOnly />
+  </div>
+
+  {planets.map((planet, index) => (
+    <a class:list={["market-node", "market-node--" + (index + 1)]} href={planet.href}>
+      <SystemIcon name={planet.icon} />
+      <h3>{planet.title}</h3>
+      <p>{planet.text}</p>
+    </a>
+  ))}
+</div>
+
+<style>
+  .industry-orbit {
+    scroll-margin-top: 80px;
+  }
+
+  .industry-orbit__track {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: none;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .industry-orbit[data-orbit-ready] {
+    display: block;
+    min-height: clamp(590px, 54vw, 740px);
+  }
+
+  .industry-orbit[data-orbit-ready] .industry-orbit__track {
+    display: block;
+  }
+
+  .industry-orbit[data-orbit-ready] .market-trajectory__line {
+    display: none;
+  }
+
+  .industry-orbit__track path {
+    fill: none;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .industry-orbit__far-arc {
+    stroke: #3d7bb4a8;
+    stroke-width: 1.5;
+    stroke-dasharray: 6 6;
+  }
+
+  .industry-orbit__near-arc {
+    stroke: #306caac4;
+    stroke-width: 2;
+  }
+
+  .industry-orbit__center {
+    position: absolute;
+    z-index: 1;
+    top: 48%;
+    left: 50%;
+    display: none;
+    width: clamp(142px, 18%, 214px);
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px dashed #275e985e;
+    border-radius: 50%;
+    background: radial-gradient(circle, #f5faff96, #e7f2fc3d 55%, transparent 74%);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .industry-orbit__center::before,
+  .industry-orbit__center::after {
+    position: absolute;
+    border: 1px solid #275e9847;
+    border-radius: 50%;
+    content: "";
+  }
+
+  .industry-orbit__center::before {
+    inset: 11%;
+    box-shadow: 0 0 18px #e7f2fc9c, inset 0 0 18px #e7f2fc9c;
+  }
+
+  .industry-orbit__center::after {
+    inset: 23%;
+    border-color: #275e9829;
+  }
+
+  .industry-orbit__center :global(.industry-orbit__mark) {
+    --brand-logo-mark-size: clamp(53px, 5.2vw, 74px);
+    z-index: 1;
+  }
+
+  @media (width >= 920px) {
+    .industry-orbit[data-orbit-ready] .industry-orbit__center {
+      display: grid;
+    }
+  }
+
+  .industry-orbit[data-orbit-ready] .market-node {
+    position: absolute;
+    inset: 0 auto auto 0;
+    z-index: var(--orbit-layer, 2);
+    width: var(--orbit-diameter);
+    color: #f5faff;
+    padding: clamp(15px, 2vw, 27px);
+    transform: translate3d(var(--orbit-x), var(--orbit-y), 0) translate(-50%, -50%) scale(var(--orbit-scale, 1));
+    filter: brightness(var(--orbit-brightness, 1));
+    transition: border-color 180ms, box-shadow 180ms;
+  }
+
+  .industry-orbit[data-orbit-ready] .market-node :is(h3, p) {
+    max-width: 100%;
+  }
+
+  .industry-orbit[data-orbit-ready] .market-node h3 {
+    font-size: clamp(14px, 1.28vw, 19px);
+  }
+
+  .industry-orbit[data-orbit-ready] .market-node p {
+    font-size: clamp(11px, 1vw, 13px);
+  }
+
+  .industry-orbit[data-orbit-ready] .market-node:is(:hover, :focus-visible) {
+    z-index: 250;
+  }
+
+  .industry-orbit[data-orbit-ready] .market-node :global(.system-icon) {
+    opacity: .22;
+    transform: translate(-50%, -50%) rotate(calc(var(--market-icon-tilt) + var(--orbit-spin, 0deg)));
+    transition: opacity 180ms;
+  }
+
+  .industry-orbit .market-node:focus-visible {
+    outline: 2px solid #1a60aa;
+    outline-offset: 4px;
+  }
+
+  @media (width < 920px) {
+    .industry-orbit,
+    .industry-orbit[data-orbit-ready] {
+      min-height: clamp(690px, 170vw, 905px);
+    }
+
+    .industry-orbit:not([data-orbit-ready]) {
+      --planet-gap: clamp(12px, 3vw, 22px);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 150px));
+      align-content: center;
+      justify-content: center;
+      gap: var(--planet-gap);
+      padding: 22px clamp(12px, 3vw, 22px);
+    }
+
+    .industry-orbit .market-trajectory__line {
+      display: none;
+    }
+
+    .industry-orbit:not([data-orbit-ready]) .market-node,
+    .industry-orbit:not([data-orbit-ready]) .market-node:is(:hover, :focus-visible, :active) {
+      position: relative;
+      inset: auto;
+      z-index: 2;
+      width: 100%;
+      min-width: 0;
+      transform: none;
+      filter: none;
+      transition: border-color 180ms, box-shadow 180ms;
+    }
+
+    .industry-orbit:not([data-orbit-ready]) .market-node:last-of-type:nth-of-type(odd) {
+      grid-column: 1 / -1;
+      width: calc((100% - var(--planet-gap)) / 2);
+    }
+
+    .industry-orbit .market-node,
+    .industry-orbit[data-orbit-ready] .market-node {
+      gap: 4px;
+      padding: clamp(7px, 2vw, 13px);
+    }
+
+    .industry-orbit[data-orbit-ready] .market-node {
+      transform: translate3d(var(--orbit-x), var(--orbit-y), 0) translate(-50%, -50%);
+      filter: none;
+    }
+
+    .industry-orbit[data-orbit-ready] .market-node :global(.system-icon) {
+      transform: translate(-50%, -50%) rotate(var(--market-icon-tilt));
+    }
+
+    .industry-orbit .market-node :is(h3, p) {
+      max-width: 100%;
+    }
+
+    .industry-orbit .market-node h3,
+    .industry-orbit[data-orbit-ready] .market-node h3 {
+      font-size: clamp(13px, 3.3vw, 16px);
+    }
+
+    .industry-orbit .market-node p,
+    .industry-orbit[data-orbit-ready] .market-node p {
+      font-size: clamp(10px, 2.8vw, 12px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .industry-orbit .market-node,
+    .industry-orbit .market-node :global(.system-icon) {
+      transition: none;
+    }
+  }
+</style>

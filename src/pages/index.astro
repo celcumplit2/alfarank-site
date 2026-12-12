@@ -1,7 +1,16 @@
 ---
+import { getImage, Image } from "astro:assets";
+import DecisionOrbit from "@/components/DecisionOrbit.astro";
+import IndustryOrbit from "@/components/IndustryOrbit.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
 import SystemHero from "@/components/SystemHero.astro";
 import SystemIcon from "@/components/SystemIcon.astro";
 import Layout from "@/layouts/Layout.astro";
+import industryImage from "@/assets/home/industry-system.png";
+import technologyBackdrop from "@/assets/home/technology-backdrop.png";
+import workflowImage from "@/assets/home/workflow-system.png";
+import "@/styles/home-landing.css";
+import "@/styles/home-motion.css";
 import { getLocalizedCollections, localizePath, translateCopy } from "@/data/i18n";
 import type { Locale } from "@/data/i18n";
 
@@ -10,6 +19,7 @@ type Props = {
 };
 
 const { locale = "en" } = Astro.props;
+const technologyImage = await getImage({ src: technologyBackdrop, width: 1440, format: "webp", quality: 81 });
 const { capabilities, home, industries, solutions, systems, technologies } = getLocalizedCollections(locale);
 
 const industryRouteCopy: Record<Locale, Record<string, { title: string; text: string }>> = {
@@ -270,6 +280,7 @@ const routeEngine = [
   }
 ];
 
+const blueprintStepSeconds = 5;
 const blueprintStations = [
   { title: "Input", text: "Lead, content, catalog, or source data enters one controlled model.", stat: "12 sources", icon: "data" },
   { title: "Rules + AI", text: "Automation classifies, enriches, routes, drafts, and checks work.", stat: "logic layer", icon: "ai" },
@@ -278,7 +289,7 @@ const blueprintStations = [
 ];
 ---
 
-<Layout locale={locale}>
+<Layout locale={locale} bodyClass="home-landing" fullWidth>
   <SystemHero
     eyebrow="Digital systems company"
     title={home.heroTitle}
@@ -290,8 +301,8 @@ const blueprintStations = [
     locale={locale}
   />
 
-  <section class="section home-decision" aria-labelledby="decision-title">
-    <div class="decision-orbit-router">
+  <div class="home-band home-band--orbits home-light" data-home-band="orbits">
+    <section class="section home-decision" aria-labelledby="decision-title">
       <header class="decision-orbit-router__header">
         <div>
           <p class="eyebrow">{translateCopy(locale, "From business problem")}</p>
@@ -300,265 +311,293 @@ const blueprintStations = [
         <p>{translateCopy(locale, "Choose the pressure point. Follow the route to solutions and system.")}</p>
       </header>
 
-      <div class="decision-orbit-router__field" aria-hidden="true">
-        <svg class="decision-orbit-router__orbits" viewBox="0 0 1000 620" preserveAspectRatio="none" role="presentation">
-          <ellipse class="decision-orbit-router__path decision-orbit-router__path--outer" cx="500" cy="352" rx="452" ry="188"></ellipse>
-          <ellipse class="decision-orbit-router__path decision-orbit-router__path--middle" cx="535" cy="344" rx="366" ry="150"></ellipse>
-          <ellipse class="decision-orbit-router__path decision-orbit-router__path--inner" cx="270" cy="302" rx="155" ry="155"></ellipse>
-          <path class="decision-orbit-router__axis decision-orbit-router__axis--1" d="M362 260 C460 185 558 162 738 176"></path>
-          <path class="decision-orbit-router__axis decision-orbit-router__axis--2" d="M370 304 C520 268 640 256 828 276"></path>
-          <path class="decision-orbit-router__axis decision-orbit-router__axis--3" d="M370 336 C506 362 594 374 744 356"></path>
-          <path class="decision-orbit-router__axis decision-orbit-router__axis--4" d="M350 382 C468 448 570 474 748 434"></path>
-          <path class="decision-orbit-router__axis decision-orbit-router__axis--5" d="M286 462 C380 548 580 532 772 446"></path>
-          <path class="decision-orbit-router__axis decision-orbit-router__axis--6" d="M140 438 C194 520 298 526 430 456"></path>
-        </svg>
-        <span class="decision-orbit-router__beacon decision-orbit-router__beacon--1"></span>
-        <span class="decision-orbit-router__beacon decision-orbit-router__beacon--2"></span>
-        <span class="decision-orbit-router__beacon decision-orbit-router__beacon--3"></span>
-        <span class="decision-orbit-router__beacon decision-orbit-router__beacon--4"></span>
-      </div>
+      <DecisionOrbit
+        id="decision-orbit"
+        animate
+        core={{
+          label: translateCopy(locale, "Pressure point"),
+          accessibleTitle: translateCopy(locale, "Need -> System"),
+          from: translateCopy(locale, "Need"),
+          to: translateCopy(locale, "System"),
+          description: translateCopy(locale, "A business need becomes a working system with measurable output.")
+        }}
+        routes={decisionRoutes.map((route) => ({
+          icon: route.icon,
+          title: translateCopy(locale, route.orbitLabel),
+          description: translateCopy(locale, "Open route"),
+          href: localizePath(route.primaryHref, locale)
+        }))}
+        benefits={[
+          { icon: "target", title: "Clear routes", description: "From problem to solution" },
+          { icon: "shield", title: "Proven solutions", description: "Ready modules and practices" },
+          { icon: "ranking", title: "Measurable result", description: "Transparency and control" },
+          { icon: "lock", title: "Secure and scalable", description: "Reliable platform for growth" }
+        ].map((benefit) => ({
+          ...benefit,
+          title: translateCopy(locale, benefit.title),
+          description: translateCopy(locale, benefit.description)
+        }))}
+      />
 
-      <div class="decision-orbit-core">
-        <div class="decision-orbit-core__rings" aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
+      <nav class="home-flow" id="home-route-triangles" aria-label="Homepage system routes">
+        {systemPath.map((step, index) => (
+          <a href={localizePath(step.href, locale)}>
+            <div class="home-flow__front">
+              <span>{index + 1}</span>
+              <div class="home-flow__copy">
+                <strong>{translateCopy(locale, step.title)}</strong>
+                <small>{translateCopy(locale, step.text)}</small>
+              </div>
+            </div>
+          </a>
+        ))}
+      </nav>
+    </section>
+  </div>
+
+  <div class="home-band home-band--capabilities home-light" data-home-band="capabilities">
+    <section class="section home-spectrum" aria-labelledby="capability-spectrum-title">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">{translateCopy(locale, "Capabilities")}</p>
+          <h2 id="capability-spectrum-title">{translateCopy(locale, "What AlfaRank builds")}</h2>
         </div>
-        <span class="decision-orbit-core__label">{translateCopy(locale, "Pressure point")}</span>
-        <strong class="decision-orbit-core__title" aria-label={translateCopy(locale, "Need -> System")}>
-          <span>{translateCopy(locale, "Need")}</span>
-          <span class="decision-orbit-core__transfer" aria-hidden="true">
-            <i></i>
-            <i></i>
-          </span>
-          <span>{translateCopy(locale, "System")}</span>
-        </strong>
-        <p>{translateCopy(locale, "A business need becomes a working system with measurable output.")}</p>
+        <p>{home.buildText}</p>
       </div>
 
-      <div class="decision-orbit-modules">
-        {decisionRoutes.map((route, index) => (
-          <a class:list={["decision-orbit-module", `decision-orbit-module--${index + 1}`]} href={localizePath(route.primaryHref, locale)}>
-            <span class="decision-orbit-module__icon" aria-hidden="true">
-              <SystemIcon name={route.icon} />
+      <div class="command-field">
+        <div class="command-field__paths" aria-hidden="true"></div>
+        <div class="command-core">
+          <SystemIcon name="tools" />
+          <span>{translateCopy(locale, "ALFARANK CORE")}</span>
+          <strong>{translateCopy(locale, `${capabilities.length} connected directions`)}</strong>
+          <p>{translateCopy(locale, "Capabilities are not a menu of services. They are a set of technical forces that can be combined into one operating system.")}</p>
+        </div>
+        {commandFieldNodes.map((item) => item.source && (
+          <a class:list={["command-node", `command-node--${item.slot}`]} href={localizePath(`/capabilities/${item.slug}/`, locale)}>
+            <SystemIcon name={item.source.icon} />
+            <span>{translateCopy(locale, item.state)}</span>
+            <h3>{translateCopy(locale, item.title)}</h3>
+            <p>{translateCopy(locale, item.detail)}</p>
+            <small style={`--command-level: ${item.metric};`}></small>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <div class="home-band home-band--solutions home-light" data-home-band="solutions">
+    <section class="section home-solution-field" id="solution-routes" aria-labelledby="home-solution-title">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">{translateCopy(locale, "Solutions")}</p>
+          <h2 id="home-solution-title">{translateCopy(locale, "Business problems mapped to systems")}</h2>
+        </div>
+        <p>{home.solutionsText}</p>
+      </div>
+
+      <div class="route-engine" data-home-motion="solutions">
+        <div class="route-engine__links" aria-hidden="true">
+          {routeEngine.map((_, index) => (
+            <span class:list={["route-engine__link", `route-engine__link--${index + 1}`]} style={{ "--scene-delay": `${index * 2.4}s` }}></span>
+          ))}
+        </div>
+        <div class="route-engine__column">
+          <span class="route-engine__label">{translateCopy(locale, "Business pressure")}</span>
+          {routeEngine.map((item, index) => (
+            <a class="route-pulse" data-route-pair={index + 1} href={localizePath(item.inputHref, locale)} style={{ "--scene-delay": `${index * 2.4}s` }}>
+              <SystemIcon name={item.icon} />
+              <strong>{translateCopy(locale, item.input)}</strong>
+            </a>
+          ))}
+        </div>
+        <div class="route-engine__core">
+          <SystemIcon name="flow" />
+          <span>{translateCopy(locale, "Route engine")}</span>
+          <strong class="route-engine__conversion" aria-label={translateCopy(locale, "Problem to system")}>
+            <span>{translateCopy(locale, "Problem")}</span>
+            <span class="route-engine__chevrons" aria-hidden="true">
+              <i></i>
+              <i></i>
+              <i></i>
             </span>
-            <span class="decision-orbit-module__copy">
-              <small>{String(index + 1).padStart(2, "0")}</small>
-              <strong>{translateCopy(locale, route.orbitLabel)}</strong>
-              <em>{translateCopy(locale, "Open route")}</em>
-            </span>
-            <span class="decision-orbit-module__arrow" aria-hidden="true"></span>
-          </a>
-        ))}
+            <span>{translateCopy(locale, "System")}</span>
+          </strong>
+          <p>{translateCopy(locale, "Inputs are converted into scoped implementation paths, then into measurable business outputs.")}</p>
+          <a class="button secondary" href={localizePath("/solutions/", locale)}>{translateCopy(locale, "View solution routes")}</a>
+        </div>
+        <div class="route-engine__column route-engine__column--output">
+          <span class="route-engine__label">{translateCopy(locale, "System output")}</span>
+          {routeEngine.map((item, index) => (
+            <a class="route-output" data-route-pair={index + 1} href={localizePath(item.outputHref, locale)} style={{ "--scene-delay": `${index * 2.4 + 0.65}s` }}>
+              <strong>{translateCopy(locale, item.output)}</strong>
+              <small>{translateCopy(locale, "Open route")}</small>
+            </a>
+          ))}
+        </div>
       </div>
+    </section>
+  </div>
 
-      <div class="decision-orbit-benefits">
-        <span>
-          <SystemIcon name="target" />
-          <strong>{translateCopy(locale, "Clear routes")}</strong>
-          <small>{translateCopy(locale, "From problem to solution")}</small>
-        </span>
-        <span>
-          <SystemIcon name="shield" />
-          <strong>{translateCopy(locale, "Proven solutions")}</strong>
-          <small>{translateCopy(locale, "Ready modules and practices")}</small>
-        </span>
-        <span>
-          <SystemIcon name="ranking" />
-          <strong>{translateCopy(locale, "Measurable result")}</strong>
-          <small>{translateCopy(locale, "Transparency and control")}</small>
-        </span>
-        <span>
-          <SystemIcon name="lock" />
-          <strong>{translateCopy(locale, "Secure and scalable")}</strong>
-          <small>{translateCopy(locale, "Reliable platform for growth")}</small>
-        </span>
-      </div>
-    </div>
-
-    <nav class="home-flow" aria-label="Homepage system routes">
-      {systemPath.map((step, index) => (
-        <a href={localizePath(step.href, locale)}>
-          <span>{index + 1}</span>
-          <strong>{translateCopy(locale, step.title)}</strong>
-          <small>{translateCopy(locale, step.text)}</small>
-        </a>
-      ))}
-    </nav>
-  </section>
-
-  <section class="section home-spectrum" aria-labelledby="capability-spectrum-title">
-    <div class="section-header">
-      <div>
-        <p class="eyebrow">{translateCopy(locale, "Capabilities")}</p>
-        <h2 id="capability-spectrum-title">{translateCopy(locale, "What AlfaRank builds")}</h2>
-      </div>
-      <p>{home.buildText}</p>
-    </div>
-
-    <div class="command-field">
-      <div class="command-field__paths" aria-hidden="true"></div>
-      <div class="command-core">
-        <SystemIcon name="tools" />
-        <span>{translateCopy(locale, "ALFARANK CORE")}</span>
-        <strong>{translateCopy(locale, `${capabilities.length} connected directions`)}</strong>
-        <p>{translateCopy(locale, "Capabilities are not a menu of services. They are a set of technical forces that can be combined into one operating system.")}</p>
-      </div>
-      {commandFieldNodes.map((item) => item.source && (
-        <a class:list={["command-node", `command-node--${item.slot}`]} href={localizePath(`/capabilities/${item.slug}/`, locale)}>
-          <SystemIcon name={item.source.icon} />
-          <span>{translateCopy(locale, item.state)}</span>
-          <h3>{translateCopy(locale, item.title)}</h3>
-          <p>{translateCopy(locale, item.detail)}</p>
-          <small style={`--command-level: ${item.metric};`}></small>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <section class="section home-solution-field" id="solution-routes" aria-labelledby="home-solution-title">
-    <div class="section-header">
-      <div>
-        <p class="eyebrow">{translateCopy(locale, "Solutions")}</p>
-        <h2 id="home-solution-title">{translateCopy(locale, "Business problems mapped to systems")}</h2>
-      </div>
-      <p>{home.solutionsText}</p>
-    </div>
-
-    <div class="route-engine">
-      <div class="route-engine__links" aria-hidden="true">
-        {routeEngine.map((_, index) => (
-          <span class:list={["route-engine__link", `route-engine__link--${index + 1}`]}></span>
-        ))}
-      </div>
-      <div class="route-engine__column">
-        <span class="route-engine__label">{translateCopy(locale, "Business pressure")}</span>
-        {routeEngine.map((item, index) => (
-          <a class="route-pulse" data-route-pair={index + 1} href={localizePath(item.inputHref, locale)}>
-            <SystemIcon name={item.icon} />
-            <strong>{translateCopy(locale, item.input)}</strong>
-          </a>
-        ))}
-      </div>
-      <div class="route-engine__core">
-        <SystemIcon name="flow" />
-        <span>{translateCopy(locale, "Route engine")}</span>
-        <strong class="route-engine__conversion" aria-label={translateCopy(locale, "Problem to system")}>
-          <span>{translateCopy(locale, "Problem")}</span>
-          <span class="route-engine__chevrons" aria-hidden="true">
-            <i></i>
-            <i></i>
-            <i></i>
-          </span>
-          <span>{translateCopy(locale, "System")}</span>
-        </strong>
-        <p>{translateCopy(locale, "Inputs are converted into scoped implementation paths, then into measurable business outputs.")}</p>
-        <a class="button secondary" href={localizePath("/solutions/", locale)}>{translateCopy(locale, "View solution routes")}</a>
-      </div>
-      <div class="route-engine__column route-engine__column--output">
-        <span class="route-engine__label">{translateCopy(locale, "System output")}</span>
-        {routeEngine.map((item, index) => (
-          <a class="route-output" data-route-pair={index + 1} href={localizePath(item.outputHref, locale)}>
-            <strong>{translateCopy(locale, item.output)}</strong>
-            <small>{translateCopy(locale, "Open route")}</small>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="home-blueprint-title">
-    <div class="section-header">
-      <div>
-        <p class="eyebrow">{translateCopy(locale, "System blueprint")}</p>
-        <h2 id="home-blueprint-title">{translateCopy(locale, "From client workflow to operating system")}</h2>
-      </div>
-      <p>{home.systemsText}</p>
-    </div>
-    <div class="client-blueprint">
-      <div class="client-blueprint__track" aria-hidden="true"></div>
-      {blueprintStations.map((station, index) => (
-        <article class:list={["client-blueprint__stage", `client-blueprint__stage--${index + 1}`]}>
-          <div class="client-blueprint__platform">
-            <SystemIcon name={station.icon} />
+  <div class="home-band home-band--blueprint home-light" data-home-band="blueprint">
+    <section class="section" aria-labelledby="home-blueprint-title">
+      <div class="home-editorial">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">{translateCopy(locale, "System blueprint")}</p>
+            <h2 id="home-blueprint-title">{translateCopy(locale, "From client workflow to operating system")}</h2>
           </div>
-          <span>{String(index + 1).padStart(2, "0")}</span>
-          <h3>{translateCopy(locale, station.title)}</h3>
-          <p>{translateCopy(locale, station.text)}</p>
-          <small>{translateCopy(locale, station.stat)}</small>
-          {index < blueprintStations.length - 1 && (
-            <span class="client-blueprint__connector" aria-hidden="true">
-              <i></i>
-              <i></i>
-              <i></i>
-            </span>
-          )}
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <section class="section tech-radar-showcase" aria-labelledby="home-tech-title">
-    <div class="tech-radar-copy">
-      <p class="eyebrow">{translateCopy(locale, "Technology layer")}</p>
-      <h2 id="home-tech-title">{translateCopy(locale, "Built with practical, integration-ready technology.")}</h2>
-      <p>{translateCopy(locale, "AlfaRank uses established web, automation, AI, data, and CMS technologies to create systems that can be launched, reviewed, integrated, and improved without locking the business into a fragile stack.")}</p>
-      <div class="section-actions">
-        <a class="button secondary" href={localizePath("/technologies/", locale)}>{translateCopy(locale, "View Technologies")}</a>
+          <p>{home.systemsText}</p>
+        </div>
+        <Image
+          class="home-illustration"
+          src={workflowImage}
+          alt=""
+          widths={[420, 760, 1152, 1440]}
+          sizes="(max-width: 760px) calc(100vw - 36px), 60vw"
+          format="webp"
+          quality={91}
+          loading="lazy"
+          decoding="async"
+        />
       </div>
-    </div>
-    <div class="tech-radar" aria-label="Technology radar">
-      <div class="tech-radar__ring tech-radar__ring--outer"></div>
-      <div class="tech-radar__ring tech-radar__ring--inner"></div>
-      <div class="tech-radar__core">
-        <SystemIcon name="api" />
-        <strong>{translateCopy(locale, "Stack logic")}</strong>
-        <span>{translateCopy(locale, "CMS / AI / Data / APIs / Deploy")}</span>
+      <div class="client-blueprint" id="home-blueprint-diagram" data-home-motion="blueprint" data-motion-continue-on-hover style={{ "--blueprint-cycle": `${blueprintStations.length * blueprintStepSeconds}s` }}>
+        <div class="client-blueprint__track" aria-hidden="true"></div>
+        {blueprintStations.map((station, index) => (
+          <article class:list={["client-blueprint__stage", `client-blueprint__stage--${index + 1}`]} style={{ "--scene-delay": `${index * blueprintStepSeconds}s` }}>
+            <div class="client-blueprint__platform">
+              <SystemIcon name={station.icon} />
+            </div>
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <h3>{translateCopy(locale, station.title)}</h3>
+            <p>{translateCopy(locale, station.text)}</p>
+            <small>{translateCopy(locale, station.stat)}</small>
+            {index < blueprintStations.length - 1 && (
+              <span class="client-blueprint__connector" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+              </span>
+            )}
+          </article>
+        ))}
       </div>
-      {technologyRadar.map((item) => (
-        <a class:list={["tech-radar__chip", `tech-radar__chip--${item.slot}`]} href={localizePath(item.href, locale)}>
-          <SystemIcon name={item.icon} />
-          <span>{item.tech}</span>
-        </a>
-      ))}
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <section class="section industry-trajectory" aria-labelledby="industry-trajectory-title">
-    <div class="section-header">
-      <div>
-        <p class="eyebrow">{translateCopy(locale, "Industries")}</p>
-        <h2 id="industry-trajectory-title">{translateCopy(locale, "Where the systems apply")}</h2>
+  <div class="home-band home-band--tech" style={{ "--home-radar-image": `url(${technologyImage.src})` }} data-home-band="tech">
+    <section class="section tech-radar-showcase" aria-labelledby="home-tech-title">
+      <div class="tech-radar-copy">
+        <p class="eyebrow">{translateCopy(locale, "Technology layer")}</p>
+        <h2 id="home-tech-title">{translateCopy(locale, "Built with practical, integration-ready technology.")}</h2>
+        <p>{translateCopy(locale, "AlfaRank uses established web, automation, AI, data, and CMS technologies to create systems that can be launched, reviewed, integrated, and improved without locking the business into a fragile stack.")}</p>
+        <div class="section-actions">
+          <a class="button secondary" href={localizePath("/technologies/", locale)}>{translateCopy(locale, "View Technologies")}</a>
+        </div>
       </div>
-      <p>{translateCopy(locale, "The same system approach works across service businesses, e-commerce, media, travel, local businesses, SaaS, and data-heavy operations.")}</p>
-    </div>
-
-    <div class="market-trajectory">
-      <div class="market-trajectory__line"></div>
-      {industryTrajectoryItems.map((item, index) => (
-        <a class:list={["market-node", `market-node--${index + 1}`]} href={localizePath(`/industries/${item.slug}/`, locale)}>
-          <SystemIcon name={item.icon} />
-          <h3>{item.routeCopy.title}</h3>
-          <p>{item.routeCopy.text}</p>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <section class="section split-panel">
-    <div class="glass-panel">
-      <p class="eyebrow">{translateCopy(locale, "Project flow")}</p>
-      <h2>{translateCopy(locale, "How projects start")}</h2>
-      <p>{translateCopy(locale, "Every project begins with a concrete operational problem. The first goal is to define the system that should exist, not to force the business into a predefined service package.")}</p>
-      <div class="section-actions">
-        <a class="button primary" href={localizePath("/start-project/", locale)}>{translateCopy(locale, "Start a Project")}</a>
+      <div class="tech-radar" aria-label="Technology radar" data-home-motion="radar">
+        <div class="home-radar-sweep" aria-hidden="true"></div>
+        <div class="tech-radar__ring tech-radar__ring--outer"></div>
+        <div class="tech-radar__ring tech-radar__ring--inner"></div>
+        <div class="tech-radar__core">
+          <SystemIcon name="api" />
+          <strong>{translateCopy(locale, "Stack logic")}</strong>
+          <span>{translateCopy(locale, "CMS / AI / Data / APIs / Deploy")}</span>
+        </div>
+        {technologyRadar.map((item) => (
+          <a class:list={["tech-radar__chip", `tech-radar__chip--${item.slot}`]} href={localizePath(item.href, locale)}>
+            <SystemIcon name={item.icon} />
+            <span>{item.tech}</span>
+          </a>
+        ))}
       </div>
-    </div>
-    <div class="glass-panel">
-      <ul class="feature-list">
-        {home.process.map((step) => <li>{step}</li>)}
-      </ul>
-    </div>
-  </section>
+    </section>
+  </div>
+
+  <div class="home-band home-band--industries home-light" data-home-band="industries">
+    <section class="section industry-trajectory" aria-labelledby="industry-trajectory-title">
+      <div class="home-editorial">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">{translateCopy(locale, "Industries")}</p>
+            <h2 id="industry-trajectory-title">{translateCopy(locale, "Where the systems apply")}</h2>
+          </div>
+          <p>{translateCopy(locale, "The same system approach works across service businesses, e-commerce, media, travel, local businesses, SaaS, and data-heavy operations.")}</p>
+        </div>
+
+        <Image
+          class="home-illustration"
+          src={industryImage}
+          alt=""
+          widths={[420, 760, 1152, 1440]}
+          sizes="(max-width: 760px) calc(100vw - 36px), 60vw"
+          format="webp"
+          quality={91}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <IndustryOrbit
+        planets={industryTrajectoryItems.map((item) => ({
+          ...item.routeCopy,
+          href: localizePath(`/industries/${item.slug}/`, locale),
+          icon: item.icon
+        }))}
+      />
+    </section>
+  </div>
+
+  <div class="home-band home-band--start home-light" data-home-band="start">
+    <section class="section split-panel">
+      <div class="glass-panel">
+        <p class="eyebrow">{translateCopy(locale, "Project flow")}</p>
+        <h2>{translateCopy(locale, "How projects start")}</h2>
+        <p>{translateCopy(locale, "Every project begins with a concrete operational problem. The first goal is to define the system that should exist, not to force the business into a predefined service package.")}</p>
+        <div class="section-actions">
+          <a class="button primary" href={localizePath("/start-project/", locale)}>{translateCopy(locale, "Start a Project")}</a>
+        </div>
+      </div>
+      <div class="glass-panel">
+        <ul class="feature-list">
+          {home.process.map((step) => <li>{step}</li>)}
+        </ul>
+      </div>
+    </section>
+  </div>
+  <div slot="footer" class="home-footer" data-home-band="footer">
+    <SiteFooter locale={locale} />
+  </div>
 </Layout>
+
+<script>
+  import { connectSectionMotion } from "@/scripts/section-motion";
+
+  const scenes = document.querySelectorAll<HTMLElement>("[data-home-motion]");
+  const activate = (scene: HTMLElement) => {
+    if (scene.dataset.homeMotion === "industries") {
+      import("@/scripts/industry-orbit")
+        .then(({ initIndustryOrbit }) => initIndustryOrbit(scene))
+        .catch(() => { /* Static links stay available. */ });
+      return;
+    }
+    if (scene.dataset.homeMotion === "map") {
+      import("@/scripts/system-map-routing")
+        .then(({ connectSystemMapRoutes }) => connectSystemMapRoutes(scene))
+        .catch(() => { /* Static links stay available. */ });
+    }
+    connectSectionMotion(scene);
+  };
+
+  if ("IntersectionObserver" in window) {
+    const preload = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting || !(entry.target instanceof HTMLElement)) continue;
+        preload.unobserve(entry.target);
+        activate(entry.target);
+      }
+    }, { rootMargin: "240px 0px" });
+    scenes.forEach((scene) => preload.observe(scene));
+  } else {
+    scenes.forEach(activate);
+  }
+</script>

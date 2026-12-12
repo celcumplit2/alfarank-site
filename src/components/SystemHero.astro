@@ -1,7 +1,10 @@
 ---
-import SystemIcon from "@/components/SystemIcon.astro";
+import { getImage, Image } from "astro:assets";
+import SystemMap from "@/components/SystemMap.astro";
 import { localizePath, translateCopy } from "@/data/i18n";
 import type { Locale } from "@/data/i18n";
+import heroImage from "@/assets/home/alfarank-system-core.png";
+import mapBackdrop from "@/assets/home/mission-control-backdrop.png";
 
 type Props = {
   eyebrow?: string;
@@ -30,11 +33,17 @@ const localizedTitle = translateCopy(locale, title);
 const localizedText = translateCopy(locale, text);
 const localizedPrimaryLabel = primaryLabel ? translateCopy(locale, primaryLabel) : primaryLabel;
 const localizedSecondaryLabel = secondaryLabel ? translateCopy(locale, secondaryLabel) : secondaryLabel;
-const [titleLead, titleTail] = localizedTitle.includes(" connected, ")
-  ? localizedTitle.split(" connected, ")
-  : [localizedTitle, ""];
-
-const accentTitle = titleTail ? `connected, ${titleTail}` : "";
+const titlePrefix = {
+  en: "Digital systems",
+  ro: "Sisteme digitale",
+  ru: "Цифровые системы"
+}[locale];
+const titleTail = localizedTitle.startsWith(`${titlePrefix} `)
+  ? localizedTitle.slice(titlePrefix.length + 1)
+  : "";
+const titleLead = titleTail ? titlePrefix : localizedTitle;
+const lastWordStart = titleTail.lastIndexOf(" ") + 1;
+const mapImage = await getImage({ src: mapBackdrop, width: 1440, format: "webp", quality: 81 });
 
 const modules = [
   { key: "data", title: "Data", state: "Syncing", meta: "Signals", icon: "data", href: "/capabilities/data-systems-scraping/" },
@@ -63,72 +72,52 @@ const telemetry = [
 }));
 ---
 
-<section class="system-hero" aria-labelledby="system-hero-title">
-  <div class="system-hero__copy">
-    {localizedEyebrow && <p class="eyebrow">{localizedEyebrow}</p>}
-    <h1 id="system-hero-title">
-      <span class="system-hero__line">{titleLead}</span>
-      {accentTitle && <span class="system-hero__accent">{accentTitle}</span>}
-    </h1>
-    <p class="hero-text">{localizedText}</p>
-    {(primaryHref || secondaryHref) && (
-      <div class="hero-actions">
-        {primaryHref && <a class="button primary" href={localizePath(primaryHref, locale)}>{localizedPrimaryLabel}</a>}
-        {secondaryHref && <a class="button secondary" href={localizePath(secondaryHref, locale)}>{localizedSecondaryLabel}</a>}
-      </div>
-    )}
-  </div>
-
-  <div class="system-map" aria-label="AlfaRank operational system map">
-    <div class="system-map__status">
-      <span><i></i>{translateCopy(locale, "Mission control")}</span>
-      <small>{translateCopy(locale, "Client system map / live routing")}</small>
-    </div>
-
-    <svg class="system-map__routes" viewBox="0 0 760 560" preserveAspectRatio="none" aria-hidden="true">
-      <path class="route route--dash" d="M170 220H330c24 0 24 44 48 44h42" />
-      <path class="route route--dash" d="M590 220H430c-24 0-24 44-48 44h-42" />
-      <path class="route route--dash" d="M278 94v88c0 20 24 20 24 40v42" />
-      <path class="route route--dash" d="M486 94v88c0 20-24 20-24 40v42" />
-      <path class="route route--dash" d="M300 486v-86c0-24 34-24 34-48v-58" />
-      <path class="route route--dash" d="M486 486v-86c0-24-34-24-34-48v-58" />
-      <path class="route route--solid" d="M160 284h154c30 0 30-48 60-48h76c28 0 28 48 56 48h94" />
-      <path class="route route--solid" d="M380 112v330" />
-      <path class="route route--solid" d="M334 430h92" />
-      <circle class="route-dot route-dot--one" cx="314" cy="284" r="5" />
-      <circle class="route-dot route-dot--two" cx="380" cy="236" r="5" />
-      <circle class="route-dot route-dot--three" cx="506" cy="284" r="5" />
-      <circle class="route-dot route-dot--four" cx="380" cy="430" r="5" />
-    </svg>
-
-    <a class="system-map__core" href={localizePath("/systems/", locale)}>
-      <SystemIcon name="product" />
-      <strong>{translateCopy(locale, "AlfaRank core")}</strong>
-      <span>{translateCopy(locale, "Orchestrate. Automate. Scale.")}</span>
-      <small><i></i>{translateCopy(locale, "System online")}</small>
-    </a>
-
-    {modules.map((module) => (
-      <a class={`system-node system-node--${module.key}`} href={module.href}>
-        <SystemIcon name={module.icon} />
-        <div>
-          <strong>{module.title}</strong>
-          <em>{module.meta}</em>
-          <span></span>
-          <span></span>
-          <span></span>
+<section class="home-band--hero home-light" aria-labelledby="system-hero-title" data-home-band="hero">
+  <div class="home-hero-inner">
+    <div class="system-hero__copy">
+      {localizedEyebrow && <p class="eyebrow">{localizedEyebrow}</p>}
+      <h1 id="system-hero-title">
+        <span class="system-hero__line">{titleLead}{titleTail && (
+          <>{" "}<span class="home-hero-accent">{titleTail.slice(0, lastWordStart)}<span class="home-hero-word">{titleTail.slice(lastWordStart)}</span></span></>
+        )}</span>
+      </h1>
+      <p class="hero-text">{localizedText}</p>
+      {(primaryHref || secondaryHref) && (
+        <div class="hero-actions">
+          {primaryHref && <a class="button primary" href={localizePath(primaryHref, locale)}>{localizedPrimaryLabel}</a>}
+          {secondaryHref && <a class="button secondary" href={localizePath(secondaryHref, locale)}>{localizedSecondaryLabel}</a>}
         </div>
-        <small><i></i>{module.state}</small>
-      </a>
-    ))}
-
-    <div class="system-map__dock">
-      {telemetry.map((item) => (
-        <a href={item.href}>
-          <span>{item.label}</span>
-          <strong>{item.value}</strong>
-        </a>
-      ))}
+      )}
     </div>
+    <Image
+      class="home-hero-image"
+      src={heroImage}
+      alt=""
+      widths={[420, 760, 1152, 1536]}
+      sizes="(max-width: 760px) calc(100vw - 44px), 52vw"
+      format="webp"
+      quality={90}
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
   </div>
 </section>
+
+<div class="home-band home-band--map" style={{ "--home-map-image": `url(${mapImage.src})` }} data-home-band="map">
+  <SystemMap
+    signals
+    label="AlfaRank operational system map"
+    statusLabel={translateCopy(locale, "Mission control")}
+    statusDetail={translateCopy(locale, "Client system map / live routing")}
+    core={{
+      icon: "product",
+      title: translateCopy(locale, "AlfaRank core"),
+      description: translateCopy(locale, "Orchestrate. Automate. Scale."),
+      status: translateCopy(locale, "System online"),
+      href: localizePath("/systems/", locale)
+    }}
+    modules={modules}
+    telemetry={telemetry}
+  />
+</div>

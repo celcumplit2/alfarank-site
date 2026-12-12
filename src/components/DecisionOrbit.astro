@@ -1,0 +1,106 @@
+---
+import SystemIcon from "@/components/SystemIcon.astro";
+
+type Props = {
+  id?: string;
+  animate?: boolean;
+  headingId?: string;
+  eyebrow?: string;
+  heading?: string;
+  description?: string;
+  core: { label: string; accessibleTitle: string; from: string; to: string; description: string };
+  routes: { icon: string; title: string; description: string; href: string; topic?: string }[];
+  benefits?: { icon: string; title: string; description: string }[];
+};
+
+const { id, animate = false, headingId, eyebrow, heading, description, core, routes, benefits = [] } = Astro.props;
+const tracks = [
+  { name: "outer", cx: 500, cy: 352, rx: 452, ry: 188 },
+  { name: "middle", cx: 535, cy: 344, rx: 366, ry: 150 }
+];
+---
+<div
+  class="decision-orbit-router"
+  id={id}
+  data-home-motion={animate ? "decision" : undefined}
+  data-motion-continue-on-hover={animate ? "" : undefined}
+>
+  {heading && (
+    <header class="decision-orbit-router__header">
+      <div>
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <h2 id={headingId}>{heading}</h2>
+      </div>
+      {description && <p>{description}</p>}
+    </header>
+  )}
+
+  <div class="decision-orbit-router__field" aria-hidden="true">
+    <svg class="decision-orbit-router__orbits" viewBox="0 0 1000 620" preserveAspectRatio="none" role="presentation">
+      {tracks.map(({ name, ...geometry }) => (
+        <ellipse class:list={["decision-orbit-router__path", `decision-orbit-router__path--${name}`]} {...geometry}></ellipse>
+      ))}
+      <ellipse class="decision-orbit-router__path decision-orbit-router__path--inner" cx="270" cy="302" rx="155" ry="155"></ellipse>
+      <path class="decision-orbit-router__axis decision-orbit-router__axis--1" d="M362 260 C460 185 558 162 738 176"></path>
+      <path class="decision-orbit-router__axis decision-orbit-router__axis--2" d="M370 304 C520 268 640 256 828 276"></path>
+      <path class="decision-orbit-router__axis decision-orbit-router__axis--3" d="M370 336 C506 362 594 374 744 356"></path>
+      <path class="decision-orbit-router__axis decision-orbit-router__axis--4" d="M350 382 C468 448 570 474 748 434"></path>
+      <path class="decision-orbit-router__axis decision-orbit-router__axis--5" d="M286 462 C380 548 580 532 772 446"></path>
+      <path class="decision-orbit-router__axis decision-orbit-router__axis--6" d="M140 438 C194 520 298 526 430 456"></path>
+      {animate && tracks.map(({ name, ...geometry }) => (
+        <ellipse class:list={["decision-orbit-router__signal", `decision-orbit-router__signal--${name}`]} {...geometry} pathLength="100" fill="none"></ellipse>
+      ))}
+    </svg>
+    <span class="decision-orbit-router__beacon decision-orbit-router__beacon--1"></span>
+    <span class="decision-orbit-router__beacon decision-orbit-router__beacon--2"></span>
+    <span class="decision-orbit-router__beacon decision-orbit-router__beacon--3"></span>
+    <span class="decision-orbit-router__beacon decision-orbit-router__beacon--4"></span>
+  </div>
+
+  <div class="decision-orbit-core">
+    <div class="decision-orbit-core__rings" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <span class="decision-orbit-core__label">{core.label}</span>
+    <strong class="decision-orbit-core__title" aria-label={core.accessibleTitle}>
+      <span>{core.from}</span>
+      <span class="decision-orbit-core__transfer" aria-hidden="true">
+        <i></i>
+        <i></i>
+      </span>
+      <span>{core.to}</span>
+    </strong>
+    <p>{core.description}</p>
+  </div>
+
+  <div class="decision-orbit-modules">
+    {routes.map((route, index) => (
+      <a class:list={["decision-orbit-module", `decision-orbit-module--${index + 1}`]} href={route.href} data-product-topic={route.topic}>
+        <span class="decision-orbit-module__icon" aria-hidden="true">
+          <SystemIcon name={route.icon} />
+        </span>
+        <span class="decision-orbit-module__copy">
+          <small>{String(index + 1).padStart(2, "0")}</small>
+          <strong>{route.title}</strong>
+          <em>{route.description}</em>
+        </span>
+        <span class="decision-orbit-module__arrow" aria-hidden="true"></span>
+      </a>
+    ))}
+  </div>
+
+  {benefits.length > 0 && (
+    <div class="decision-orbit-benefits">
+      {benefits.map((benefit) => (
+        <span>
+          <SystemIcon name={benefit.icon} />
+          <strong>{benefit.title}</strong>
+          <small>{benefit.description}</small>
+        </span>
+      ))}
+    </div>
+  )}
+</div>

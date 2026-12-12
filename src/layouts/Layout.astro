@@ -25,6 +25,8 @@ type Props = {
   robots?: string;
   ogType?: "website" | "article";
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
+  bodyClass?: string;
+  fullWidth?: boolean;
 };
 
 const {
@@ -35,7 +37,9 @@ const {
   alternateLocales = [...locales],
   robots = "index, follow",
   ogType = "website",
-  structuredData: pageStructuredData = []
+  structuredData: pageStructuredData = [],
+  bodyClass,
+  fullWidth = false
 } = Astro.props;
 
 const siteUrl = Astro.site ?? new URL("https://alfarank.com");
@@ -136,7 +140,7 @@ const structuredData = JSON.stringify([
     {turnstileSiteKey && <script is:inline async defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>}
     <title>{pageTitle}</title>
   </head>
-  <body>
+  <body class={bodyClass}>
     {useGtm && (
       <noscript>
         <iframe
@@ -147,13 +151,17 @@ const structuredData = JSON.stringify([
         ></iframe>
       </noscript>
     )}
-    <LiquidBackground />
-    <div class="site-shell">
-      <SiteHeader locale={locale} alternateLocales={activeAlternateLocales} />
-      <main>
+    {!fullWidth && <LiquidBackground />}
+    <div class:list={["site-shell", fullWidth && "site-shell--full-width"]}>
+      <slot name="header">
+        <SiteHeader locale={locale} alternateLocales={activeAlternateLocales} />
+      </slot>
+      <main id={fullWidth ? "main" : undefined}>
         <slot />
       </main>
-      <SiteFooter locale={locale} />
+      <slot name="footer">
+        <SiteFooter locale={locale} />
+      </slot>
     </div>
     <script is:inline>
       (() => {

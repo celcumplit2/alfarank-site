@@ -1,0 +1,228 @@
+[data-home-motion] {
+  --scene-state: paused;
+}
+
+[data-home-motion][data-motion-playing] {
+  --scene-state: running;
+}
+
+[data-home-motion="decision"] {
+  scroll-margin-top: 80px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-home-motion="decision"] .decision-orbit-router__beacon {
+    display: none;
+  }
+
+  [data-home-motion="decision"] .decision-orbit-router__signal {
+    stroke: #c8f5ff;
+    stroke-width: 4.5;
+    stroke-linecap: round;
+    stroke-dasharray: .32 49.68;
+    vector-effect: non-scaling-stroke;
+    filter: drop-shadow(0 0 5px #66e1ff);
+    animation: home-decision-signal 21s linear -8s infinite var(--scene-state);
+  }
+
+  [data-home-motion="decision"] .decision-orbit-router__signal--middle {
+    stroke: #8edcff;
+    stroke-width: 3.5;
+    animation-duration: 26s;
+    animation-delay: -11s;
+    animation-direction: reverse;
+  }
+
+  [data-home-motion="decision"] .decision-orbit-core::before {
+    animation: home-decision-spin 32s linear infinite var(--scene-state);
+  }
+}
+
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  [data-home-motion="decision"] .decision-orbit-module__icon::before {
+    animation: home-decision-spin 18s linear infinite reverse var(--scene-state);
+  }
+}
+
+@keyframes home-decision-signal {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -50; }
+}
+
+@keyframes home-decision-spin {
+  to { transform: rotate(1turn); }
+}
+
+[data-home-motion="map"] {
+  scroll-margin-top: 80px;
+}
+
+[data-home-motion="map"] .system-map__routes {
+  display: block;
+  pointer-events: none;
+}
+
+@media (min-width: 561px) and (max-width: 1260px) {
+  .home-landing .home-band--map > [data-home-motion="map"] {
+    display: grid;
+    min-height: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .home-landing .home-band--map > [data-home-motion="map"] > :is(.system-map__status, .system-map__core, .system-node, .system-map__dock) {
+    position: relative;
+    inset: auto;
+    width: auto;
+    min-height: 0;
+    transform: none;
+  }
+
+  [data-home-motion="map"] > :is(.system-map__status, .system-map__core, .system-map__dock) {
+    grid-column: 1 / -1;
+  }
+}
+
+[data-home-motion="map"] .home-map-signal {
+  fill: none;
+  stroke: #a9e5ff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 9 105;
+  opacity: 0;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 4px #56c8ff);
+  animation: home-map-signal var(--map-cycle) var(--scene-delay) linear infinite var(--scene-state);
+}
+
+[data-home-motion="map"] .system-node::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid #bcf1ff;
+  border-radius: inherit;
+  box-shadow: 0 0 14px #5bd8ffba, inset 0 0 8px #5bd8ff73;
+  opacity: 0;
+  pointer-events: none;
+  animation: home-map-node var(--map-cycle) var(--scene-delay) linear infinite var(--scene-state);
+}
+
+[data-home-motion="solutions"] :is(.route-pulse, .route-output) {
+  animation: home-route-card 12s var(--scene-delay) ease-in-out infinite var(--scene-state);
+}
+
+[data-home-motion="solutions"] .route-engine__link::before {
+  animation: home-route-line 12s var(--scene-delay) ease-in-out infinite var(--scene-state);
+}
+
+[data-home-motion="blueprint"] {
+  perspective: 1100px;
+  scroll-margin-top: 80px;
+}
+
+[data-home-motion="blueprint"] .client-blueprint__stage {
+  --blueprint-turn: 8deg;
+  animation: home-blueprint-turn var(--blueprint-cycle) var(--scene-delay) ease-in-out infinite var(--scene-state);
+}
+
+[data-home-motion="blueprint"] .client-blueprint__stage::after {
+  content: "";
+  position: absolute;
+  inset: -18px -14px -24px;
+  z-index: 1;
+  clip-path: var(--blueprint-stage-shape);
+  background:
+    linear-gradient(112deg, #62ceff62, transparent 33% 64%, #2b97ed50),
+    radial-gradient(ellipse at 39% 23%, #56cfff35, transparent 62%);
+  opacity: 0;
+  pointer-events: none;
+  animation: home-blueprint-glow var(--blueprint-cycle) var(--scene-delay) ease-in-out infinite var(--scene-state);
+}
+
+[data-home-motion="blueprint"] .client-blueprint__platform .system-icon {
+  animation: home-blueprint-icon var(--blueprint-cycle) var(--scene-delay) ease-in-out infinite var(--scene-state);
+}
+
+[data-home-motion="blueprint"] .client-blueprint__connector i {
+  animation: home-blueprint-transfer var(--blueprint-cycle) calc(var(--scene-delay) + var(--blueprint-cycle) * .15) ease-in-out infinite var(--scene-state);
+}
+
+[data-home-motion="radar"] .home-radar-sweep {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: min(90%, 590px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(transparent 0 299deg, #4fa4fa14 320deg, #8be7ff59 357deg, transparent 360deg);
+  opacity: .78;
+  pointer-events: none;
+  animation: home-radar-sweep 28s linear infinite var(--scene-state);
+}
+
+@keyframes home-map-signal {
+  0% { opacity: 0; stroke-dashoffset: 9; }
+  1%, 8% { opacity: 1; }
+  8% { stroke-dashoffset: -91; }
+  9%, 100% { opacity: 0; stroke-dashoffset: -100; }
+}
+
+@keyframes home-map-node {
+  0%, 7.5%, 16%, 100% { opacity: 0; }
+  8.5%, 10% { opacity: 1; }
+}
+
+@keyframes home-route-card {
+  0%, 19%, 100% { filter: none; }
+  7%, 13% { filter: drop-shadow(0 0 10px #4f9cf18a); }
+}
+
+@keyframes home-route-line {
+  0%, 18%, 100% { opacity: .6; }
+  6%, 12% { opacity: 1; filter: drop-shadow(0 0 5px #44a2fb); }
+}
+
+@keyframes home-blueprint-turn {
+  0%, 25%, 100% { rotate: y 0deg; }
+  7%, 9% { rotate: y calc(0deg - var(--blueprint-turn)); }
+  17%, 18% { rotate: y var(--blueprint-turn); }
+}
+
+@keyframes home-blueprint-glow {
+  0%, 25%, 100% { opacity: 0; }
+  7%, 18% { opacity: 1; }
+}
+
+@keyframes home-blueprint-icon {
+  0%, 25%, 100% { opacity: .36; }
+  7%, 18% { opacity: .92; }
+}
+
+@keyframes home-blueprint-transfer {
+  0%, 10%, 100% { filter: drop-shadow(0 0 7px #d8fbff3c); }
+  3%, 7% { filter: brightness(1.5) drop-shadow(0 0 8px #92deff); }
+}
+
+@keyframes home-radar-sweep {
+  from { transform: translate(-50%, -50%) rotate(-90deg); }
+  to { transform: translate(-50%, -50%) rotate(270deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-home-motion="map"] .home-map-signal,
+  [data-home-motion="radar"] .home-radar-sweep {
+    display: none;
+  }
+
+  [data-home-motion="map"] .system-node::after,
+  [data-home-motion="solutions"] :is(.route-pulse, .route-output, .route-engine__link)::before,
+  [data-home-motion="solutions"] :is(.route-pulse, .route-output),
+  [data-home-motion="blueprint"] .client-blueprint__stage,
+  [data-home-motion="blueprint"] .client-blueprint__stage::after,
+  [data-home-motion="blueprint"] .client-blueprint__platform .system-icon,
+  [data-home-motion="blueprint"] .client-blueprint__connector i {
+    animation: none;
+  }
+}
