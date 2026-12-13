@@ -117,6 +117,37 @@ for (const pathname of [
   check("Sales Tracker keeps custom dates", html.includes("sales-date-picker") && !html.includes('type="date"'), "Production Sales Tracker has lost the custom calendar contract.");
 }
 
+for (const prefix of ["", "/ro", "/ru"]) {
+  const pathname = `${prefix}/projects/`;
+  const response = await fetch(`${baseUrl}${pathname}`, {
+    redirect: "manual",
+    headers: { "cache-control": "no-cache", "user-agent": "AlfaRank-Production-QA/1.0" }
+  });
+  const target = response.headers.get("location");
+  const destination = target ? new URL(target, baseUrl) : null;
+  check(
+    `${pathname} requires authentication`,
+    response.status === 302 && destination?.origin === new URL(baseUrl).origin
+      && destination.pathname === `${prefix}/access/` && destination.searchParams.get("next") === pathname,
+    `${pathname} returned HTTP ${response.status}; expected redirect to the localized access form.`
+  );
+  await response.body?.cancel();
+}
+
+{
+  const pathname = "/api/start-project";
+  const response = await fetch(`${baseUrl}${pathname}`, {
+    redirect: "manual",
+    headers: { "cache-control": "no-cache", "user-agent": "AlfaRank-Production-QA/1.0" }
+  });
+  check(
+    `${pathname} rejects GET through the application`,
+    response.status === 405,
+    `${pathname} returned HTTP ${response.status}; expected the live handler to refuse GET with 405.`
+  );
+  await response.body?.cancel();
+}
+
 if (failures.length > 0) {
   console.error("Critical production QA failed:");
   failures.forEach((failure) => console.error(`- ${failure}`));
