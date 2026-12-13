@@ -1,6 +1,7 @@
 import { allBaseRoutes, alternatePaths, allLocalizedRoutes } from "@/data/i18n";
 
 import indexableCases from "@/data/indexable-cases.json";
+import noindexCaseDirections from "@/data/noindex-case-directions.json";
 
 const indexableCaseRoutes = new Set(Object.keys(indexableCases));
 const baseUrl = "https://alfarank.com";
@@ -12,6 +13,7 @@ const excludedSitemapRoutes = new Set([
 
 const isCuratedPublicRoute = (route: string) => {
   const baseRoute = route.replace(/^\/(ro|ru)(?=\/)/, "");
+  if (noindexCaseDirections.includes(baseRoute)) return false;
   return indexableCaseRoutes.has(baseRoute) || !/^\/cases\/[^/]+\/[^/]+\/$/.test(baseRoute);
 };
 

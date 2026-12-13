@@ -2,7 +2,7 @@
 import PageHero from "@/components/PageHero.astro";
 import SystemIcon from "@/components/SystemIcon.astro";
 import Layout from "@/layouts/Layout.astro";
-import { getPriorityServiceSeo } from "@/data/priority-service-seo";
+import { getServiceIntent } from "@/data/service-intent";
 import { getServiceCaseRoutes, serviceProjectHeading } from "@/data/service-cases";
 import indexableCases from "@/data/indexable-cases.json";
 import { capabilities } from "@/data/site";
@@ -23,7 +23,7 @@ export function getStaticPaths() {
 }
 
 const { item, locale = "en" } = Astro.props as Props;
-const serviceSeo = getPriorityServiceSeo(item.slug, locale);
+const serviceSeo = getServiceIntent(item.slug, locale);
 const projectRoutes = getServiceCaseRoutes(item.slug);
 const isDataCapability = item.slug === "data-systems-scraping";
 const isAutomationCapability = item.slug === "ai-automation";

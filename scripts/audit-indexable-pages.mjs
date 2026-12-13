@@ -5,7 +5,9 @@ const distDir = path.resolve("dist");
 const indexedCases = JSON.parse(await readFile(new URL("../src/data/indexable-cases.json", import.meta.url), "utf8"));
 const indexedCaseRoutes = new Set(Object.keys(indexedCases).flatMap((route) => [route, "/ro" + route, "/ru" + route]));
 const studioRoutes = ["", "/ru", "/ro"].flatMap(prefix => [prefix + "/3d/", prefix + "/3d/furniture/"]);
-const expectedIndexablePages = 192 + studioRoutes.length + indexedCaseRoutes.size;
+const noindexCaseDirections = JSON.parse(await readFile(new URL("../src/data/noindex-case-directions.json", import.meta.url), "utf8"));
+const noindexDirectionRoutes = noindexCaseDirections.flatMap((route) => [route, "/ro" + route, "/ru" + route]);
+const expectedIndexablePages = 192 + studioRoutes.length + indexedCaseRoutes.size - noindexDirectionRoutes.length;
 
 async function listHtmlFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -107,6 +109,11 @@ for (const route of requiredIndexable) {
   const page = pages.find((candidate) => candidate.route === route);
   if (!page) failures.push(`Missing required page: ${route}`);
   else if (page.robots.includes("noindex")) failures.push(`Required page is noindex: ${route}`);
+}
+
+for (const route of noindexDirectionRoutes) {
+  const page = pages.find((candidate) => candidate.route === route);
+  if (!page || !page.robots.includes("noindex")) failures.push(`Expected accessible noindex case direction: ${route}`);
 }
 
 for (const pattern of requiredNoindexPatterns) {
