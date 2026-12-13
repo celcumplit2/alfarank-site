@@ -2,6 +2,7 @@ import { alternatePaths, localesForBaseRoute, localizePath } from "@/data/i18n";
 import { caseDirections } from "@/data/case-examples";
 import { landingOffers } from "@/data/landing";
 import indexableCases from "@/data/indexable-cases.json";
+import noindexCaseDirections from "@/data/noindex-case-directions.json";
 import { capabilities, industries, solutions, systems } from "@/data/site";
 
 const baseUrl = "https://alfarank.com";
@@ -18,7 +19,9 @@ const priorityBaseRoutes = [
   ...industries.map((item) => `/industries/${item.slug}/`),
   ...landingOffers.map((item) => `/lp/${item.slug}/`),
   "/cases/",
-  ...caseDirections.map((direction) => `/cases/${direction.slug}/`),
+  ...caseDirections
+    .map((direction) => `/cases/${direction.slug}/`)
+    .filter((route) => !noindexCaseDirections.includes(route)),
   ...Object.keys(indexableCases),
   "/about/",
   "/contact/",

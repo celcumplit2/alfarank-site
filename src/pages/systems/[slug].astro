@@ -2,6 +2,7 @@
 import PageHero from "@/components/PageHero.astro";
 import SystemIcon from "@/components/SystemIcon.astro";
 import Layout from "@/layouts/Layout.astro";
+import { getProfileCopy } from "@/data/profile-seo";
 import { systems } from "@/data/site";
 import { itemHeroVisual } from "@/data/hero";
 import { getCapabilities, getSolutions, localizePath } from "@/data/i18n";
@@ -20,6 +21,7 @@ export function getStaticPaths() {
 }
 
 const { item, locale = "en" } = Astro.props as Props;
+const profileCopy = getProfileCopy(item.slug, locale);
 const localizedCapabilities = getCapabilities(locale);
 const localizedSolutions = getSolutions(locale);
 
@@ -196,11 +198,11 @@ const blueprintLayers = [
 ];
 ---
 
-<Layout title={`${item.title} | AlfaRank`} description={item.summary} locale={locale}>
+<Layout title={`${profileCopy?.heading ?? item.title} | AlfaRank`} description={profileCopy?.description ?? item.summary} locale={locale}>
   <PageHero
     eyebrow="System profile"
-    title={item.title}
-    text={item.summary}
+    title={profileCopy?.heading ?? item.title}
+    text={profileCopy?.description ?? item.summary}
     primaryHref={systemIntakeHref}
     primaryLabel="Start a Project"
     secondaryHref="/systems/"

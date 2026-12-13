@@ -1,3 +1,5 @@
+import { leadChannels } from "../../src/lib/lead-search-attribution";
+
 type Env = {
   DB: D1Database;
   LEAD_REPORT_TOKEN?: string;
@@ -175,7 +177,7 @@ async function exportRows(env: Env, request: Request): Promise<LeadExportRow[]> 
     "spam",
     "archived"
   ]);
-  const channel = safeFilter(url.searchParams.get("channel"), ["direct", "referral", "campaign", "paid", "partner"]);
+  const channel = safeFilter(url.searchParams.get("channel"), leadChannels);
   const locale = safeFilter(url.searchParams.get("locale"), ["en", "ru", "ro"]);
   const priority = safeFilter(url.searchParams.get("priority"), ["low", "medium", "high"]);
   const bucket = url.searchParams.get("bucket")?.trim().slice(0, 80) || null;

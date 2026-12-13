@@ -19,6 +19,17 @@ type Props = {
 };
 
 const { locale = "en" } = Astro.props;
+const homeSeo = {
+  en: {},
+  ro: {
+    title: "AlfaRank | Sisteme digitale pentru companii din Moldova",
+    description: "AlfaRank dezvoltă site-uri, magazine online și sisteme de automatizare pentru companii din Moldova. Vezi serviciile și proiectele realizate."
+  },
+  ru: {
+    title: "AlfaRank | Цифровые системы для бизнеса в Молдове",
+    description: "AlfaRank разрабатывает сайты, интернет-магазины и системы автоматизации для бизнеса в Молдове. Посмотрите услуги и реализованные проекты."
+  }
+} satisfies Record<Locale, { title?: string; description?: string }>;
 const technologyImage = await getImage({ src: technologyBackdrop, width: 1440, format: "webp", quality: 81 });
 const { capabilities, home, industries, solutions, systems, technologies } = getLocalizedCollections(locale);
 
@@ -289,7 +300,7 @@ const blueprintStations = [
 ];
 ---
 
-<Layout locale={locale} bodyClass="home-landing" fullWidth headerTheme="light">
+<Layout locale={locale} {...homeSeo[locale]} bodyClass="home-landing" fullWidth headerTheme="light">
   <SystemHero
     eyebrow="Digital systems company"
     title={home.heroTitle}

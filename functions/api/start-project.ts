@@ -1,3 +1,5 @@
+import { classifyLeadChannel } from "../../src/lib/lead-search-attribution";
+
 type Env = {
   DB: D1Database;
   LEAD_WEBHOOK_URL?: string;
@@ -169,23 +171,6 @@ function localeFromPath(path: string): string {
   return path.match(/^\/(ru|ro)(?=\/|$)/)?.[1] || "en";
 }
 
-function normalizeLeadChannel(value: string): string {
-  return ["direct", "referral", "campaign", "paid", "partner"].includes(value) ? value : "";
-}
-
-function leadChannel(payload: Pick<ProjectRequest, "lead_channel" | "partner_ref" | "landing_offer" | "utm_source" | "utm_medium" | "referrer">): string {
-  const channel = normalizeLeadChannel(payload.lead_channel);
-  if (channel) return channel;
-  if (payload.partner_ref || payload.landing_offer === "partner-program") return "partner";
-
-  const medium = payload.utm_medium.toLowerCase();
-  if (["cpc", "ppc", "paid", "paid-search", "paid-social", "display"].includes(medium)) return "paid";
-  if (payload.utm_source) return "campaign";
-  if (payload.referrer) return "referral";
-
-  return "direct";
-}
-
 function normalizeFormVariant(value: string): string {
   return value
     .trim()
@@ -234,7 +219,7 @@ function leadRouting(payload: ProjectRequest): LeadRouting {
   if (payload.lead_channel === "partner") score += 22;
   if (payload.lead_channel === "paid") score += 18;
   if (payload.lead_channel === "campaign") score += 12;
-  if (payload.lead_channel === "referral") score += 8;
+  if (["referral", "organic"].includes(payload.lead_channel)) score += 8;
   if (payload.landing_offer && payload.landing_offer !== "quick-intake") score += 10;
   if (payload.company) score += 8;
   if (payload.current_system) score += 8;
@@ -381,7 +366,9 @@ function salesLeadSource(payload: ProjectRequest, requestUrl: string): string {
   const referrer = urlHost(payload.referrer);
   let mainSource = "Сайт";
 
-  if (utmSource || utmMedium || utmCampaign) {
+  if (payload.lead_channel === "organic") {
+    mainSource = referrer ? `Органический поиск: ${referrer}` : "Органический поиск";
+  } else if (utmSource || utmMedium || utmCampaign) {
     mainSource = `Реклама: ${[utmSource, utmMedium, utmCampaign || "кампания не указана"].filter(Boolean).join(" / ")}`;
   } else if (payload.partner_ref) {
     mainSource = `Партнер: ${payload.partner_ref}`;
@@ -865,7 +852,7 @@ async function parseRequest(request: Request): Promise<ProjectRequest & { honeyp
     utm_medium: utmMedium,
     lead_channel: clean(form.get("lead_channel"))
   };
-  const normalizedLeadChannel = leadChannel(basePayload);
+  const normalizedLeadChannel = classifyLeadChannel(basePayload);
   const formVariant = inferFormVariant(clean(form.get("form_variant")), {
     source_path: sourcePath,
     landing_page: landingPage,

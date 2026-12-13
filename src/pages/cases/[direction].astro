@@ -15,6 +15,7 @@ import {
 import { localizePath } from "@/data/i18n";
 import type { Locale } from "@/data/i18n";
 import Layout from "@/layouts/Layout.astro";
+import noindexCaseDirections from "@/data/noindex-case-directions.json";
 
 type Props = {
   locale?: Locale;
@@ -108,6 +109,7 @@ const pageCopy = {
   description={publicDirectionSummary}
   locale={locale}
   alternateLocales={caseAlternateLocales}
+  robots={noindexCaseDirections.includes(`/cases/${direction.slug}/`) ? "noindex, follow" : undefined}
 >
   <div class="case-library-page" data-no-translate>
     <section class="section case-library-hero case-library-hero--direction">

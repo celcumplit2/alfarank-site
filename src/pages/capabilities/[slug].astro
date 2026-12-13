@@ -2,6 +2,9 @@
 import PageHero from "@/components/PageHero.astro";
 import SystemIcon from "@/components/SystemIcon.astro";
 import Layout from "@/layouts/Layout.astro";
+import { getServiceIntent } from "@/data/service-intent";
+import { getServiceCaseRoutes, serviceProjectHeading } from "@/data/service-cases";
+import indexableCases from "@/data/indexable-cases.json";
 import { capabilities } from "@/data/site";
 import { itemHeroVisual } from "@/data/hero";
 import { localizePath, translateCopy } from "@/data/i18n";
@@ -20,6 +23,8 @@ export function getStaticPaths() {
 }
 
 const { item, locale = "en" } = Astro.props as Props;
+const serviceSeo = getServiceIntent(item.slug, locale);
+const projectRoutes = getServiceCaseRoutes(item.slug);
 const isDataCapability = item.slug === "data-systems-scraping";
 const isAutomationCapability = item.slug === "ai-automation";
 const isMediaCapability = item.slug === "video-media-automation";
@@ -94,11 +99,16 @@ const capabilityCopy = {
 };
 ---
 
-<Layout title={`${item.title} | AlfaRank`} description={item.summary} locale={locale}>
+<Layout
+  title={`${serviceSeo?.title ?? item.title} | AlfaRank`}
+  description={serviceSeo?.description ?? item.summary}
+  locale={locale}
+  structuredData={serviceSeo?.structuredData}
+>
   <PageHero
     eyebrow="Capability"
-    title={item.title}
-    text={item.summary}
+    title={serviceSeo?.heading ?? item.title}
+    text={serviceSeo?.summary ?? item.summary}
     primaryHref={capabilityIntakeHref}
     primaryLabel={translateCopy(locale, "Start a Project")}
     secondaryHref={localizePath("/solutions/", locale)}
@@ -110,7 +120,7 @@ const capabilityCopy = {
   <section class="section split-panel">
     <div class="glass-panel">
       <h2>{translateCopy(locale, "What this covers")}</h2>
-      {item.intro && <p>{item.intro}</p>}
+      {(serviceSeo?.intro ?? item.intro) && <p>{serviceSeo?.intro ?? item.intro}</p>}
       <ul class="feature-list">
         {(item.details ?? []).map((detail) => <li>{detail}</li>)}
       </ul>
@@ -130,6 +140,17 @@ const capabilityCopy = {
       )}
     </div>
   </section>
+
+  {projectRoutes.length > 0 && (
+    <section class="section">
+      <div class="section-header"><h2>{serviceProjectHeading[locale]}</h2></div>
+      <ul class="feature-list">
+        {projectRoutes.map((route) => (
+          <li><a class="text-link" href={localizePath(route, locale)}>{indexableCases[route][locale].title}</a></li>
+        ))}
+      </ul>
+    </section>
+  )}
 
   {item.modules && (
     <section class="section" id="capability-modules">

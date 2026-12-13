@@ -5,7 +5,9 @@ const distDir = path.resolve("dist");
 const indexedCases = JSON.parse(await readFile(new URL("../src/data/indexable-cases.json", import.meta.url), "utf8"));
 const indexedCaseRoutes = new Set(Object.keys(indexedCases).flatMap((route) => [route, "/ro" + route, "/ru" + route]));
 const studioRoutes = ["", "/ru", "/ro"].flatMap(prefix => [prefix + "/3d/", prefix + "/3d/furniture/"]);
-const expectedIndexablePages = 192 + studioRoutes.length + indexedCaseRoutes.size;
+const noindexCaseDirections = JSON.parse(await readFile(new URL("../src/data/noindex-case-directions.json", import.meta.url), "utf8"));
+const noindexDirectionRoutes = noindexCaseDirections.flatMap((route) => [route, "/ro" + route, "/ru" + route]);
+const expectedIndexablePages = 192 + studioRoutes.length + indexedCaseRoutes.size - noindexDirectionRoutes.length;
 
 async function listHtmlFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -41,6 +43,20 @@ function attributeContent(html, elementPattern, attribute) {
   return element.match(new RegExp(`${attribute}=["']([^"']*)["']`, "i"))?.[1]?.trim() ?? "";
 }
 
+function hreflangLinks(markup, tagName) {
+  const tags = markup.match(new RegExp(`<${tagName}\\s+[^>]*>`, "gi")) ?? [];
+  return tags.flatMap((tag) => {
+    if (!/\brel=["']alternate["']/.test(tag)) return [];
+    const locale = tag.match(/\bhreflang=["']([^"']+)["']/)?.[1];
+    const href = tag.match(/\bhref=["']([^"']+)["']/)?.[1];
+    return locale && href ? [[locale, href.replaceAll("&amp;", "&")]] : [];
+  });
+}
+
+function alternateSignature(links) {
+  return JSON.stringify([...links].sort(([a], [b]) => a.localeCompare(b)));
+}
+
 function duplicateValues(pages, field) {
   const values = new Map();
   for (const page of pages) {
@@ -66,10 +82,11 @@ const pages = await Promise.all(files.map(async (file) => {
     description: attributeContent(html, /<meta\s+[^>]*name=["']description["'][^>]*>/i, "content"),
     canonical: attributeContent(html, /<link\s+[^>]*rel=["']canonical["'][^>]*>/i, "href"),
     h1Count: html.match(/<h1\b/gi)?.length ?? 0,
-    alternateCount: html.match(/<link\s+[^>]*rel=["']alternate["'][^>]*hreflang=/gi)?.length ?? 0
+    alternates: hreflangLinks(html, "link")
   };
 }));
 const indexable = pages.filter((page) => !page.robots.includes("noindex"));
+const pagesByUrl = new Map(indexable.map((page) => [`https://alfarank.com${page.route}`, page]));
 
 const requiredIndexable = ["/", "/cases/", "/news/", "/ru/alfa-pulse/", ...studioRoutes, ...indexedCaseRoutes];
 const newsHubRoutes = new Set([
@@ -94,6 +111,11 @@ for (const route of requiredIndexable) {
   else if (page.robots.includes("noindex")) failures.push(`Required page is noindex: ${route}`);
 }
 
+for (const route of noindexDirectionRoutes) {
+  const page = pages.find((candidate) => candidate.route === route);
+  if (!page || !page.robots.includes("noindex")) failures.push(`Expected accessible noindex case direction: ${route}`);
+}
+
 for (const pattern of requiredNoindexPatterns) {
   const matching = pages.filter((page) => pattern.test(page.route) && !newsHubRoutes.has(page.route) && !indexedCaseRoutes.has(page.route));
   if (matching.length === 0) failures.push(`No pages matched expected noindex pattern: ${pattern}`);
@@ -115,8 +137,40 @@ for (const page of indexable) {
     failures.push(`Invalid canonical on ${page.route}: ${page.canonical || "(missing)"}`);
   }
   if (page.h1Count !== 1) failures.push(`Expected one H1 on ${page.route}; found ${page.h1Count}`);
-  if (page.alternateCount !== 4) {
-    failures.push(`Expected three locales plus x-default on ${page.route}; found ${page.alternateCount}`);
+  const relative = page.route.replace(/^\/(ro|ru)(?=\/)/, "");
+  const base = `https://alfarank.com${relative}`;
+  const expectedAlternates = [
+    ["en", base],
+    ["ro", `https://alfarank.com/ro${relative}`],
+    ["ru", `https://alfarank.com/ru${relative}`],
+    ["x-default", base]
+  ];
+  if (alternateSignature(page.alternates) !== alternateSignature(expectedAlternates)) {
+    failures.push(`Invalid HTML hreflang set on ${page.route}`);
+  }
+  for (const [, href] of page.alternates) {
+    if (!pagesByUrl.has(href)) failures.push(`HTML hreflang on ${page.route} points outside the indexable pages: ${href}`);
+  }
+}
+
+for (const filename of ["sitemap.xml", "priority-sitemap.xml"]) {
+  const xml = await readFile(path.join(distDir, filename), "utf8");
+  const seen = new Set();
+  for (const [, entry] of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const url = elementContent(entry, /<loc>([^<]*)<\/loc>/).replaceAll("&amp;", "&");
+    if (seen.has(url)) failures.push(`Duplicate URL in ${filename}: ${url}`);
+    seen.add(url);
+    const page = pagesByUrl.get(url);
+    if (!page) failures.push(`${filename} contains a non-indexable or missing URL: ${url}`);
+    else if (alternateSignature(hreflangLinks(entry, "xhtml:link")) !== alternateSignature(page.alternates)) {
+      failures.push(`${filename} and HTML hreflang differ for ${url}`);
+    }
+  }
+  if (!seen.size) failures.push(`No URLs in ${filename}`);
+  if (filename === "sitemap.xml") {
+    for (const url of pagesByUrl.keys()) {
+      if (!seen.has(url)) failures.push(`Indexable URL missing from ${filename}: ${url}`);
+    }
   }
 }
 

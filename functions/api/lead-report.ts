@@ -1,3 +1,5 @@
+import { leadChannels } from "../../src/lib/lead-search-attribution";
+
 type Env = {
   DB: D1Database;
   LEAD_REPORT_TOKEN?: string;
@@ -178,7 +180,7 @@ function reportFilters(request: Request): LeadReportFilters {
       "spam",
       "archived"
     ]),
-    channel: safeFilter(url.searchParams.get("channel"), ["direct", "referral", "campaign", "paid", "partner"]),
+    channel: safeFilter(url.searchParams.get("channel"), leadChannels),
     locale: safeFilter(url.searchParams.get("locale"), ["en", "ru", "ro"]),
     priority: safeFilter(url.searchParams.get("priority"), ["low", "medium", "high"]),
     bucket: url.searchParams.get("bucket")?.trim().slice(0, 80) || null,
@@ -328,6 +330,7 @@ function performanceRows(
     `SELECT
       source_value AS ${aliasName},
       COUNT(*) AS total,
+      COUNT(conversion_recorded_at) AS verified_conversion_count,
       SUM(CASE WHEN COALESCE(status, 'new') IN ('new', 'reviewed', 'contacted', 'qualified', 'proposal') THEN 1 ELSE 0 END) AS active_count,
       SUM(CASE WHEN COALESCE(status, 'new') = 'contacted' THEN 1 ELSE 0 END) AS contacted_count,
       SUM(CASE WHEN COALESCE(status, 'new') IN ('qualified', 'proposal', 'won') THEN 1 ELSE 0 END) AS qualified_or_better_count,
@@ -341,6 +344,7 @@ function performanceRows(
         COALESCE(NULLIF(${columnName}, ''), 'unknown') AS source_value,
         status,
         lead_score,
+        conversion_recorded_at,
         created_at
       FROM project_requests
       ${filter.sql}
