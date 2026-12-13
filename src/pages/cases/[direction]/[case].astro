@@ -23,6 +23,7 @@ import { localizePath } from "@/data/i18n";
 import type { Locale } from "@/data/i18n";
 import Layout from "@/layouts/Layout.astro";
 import indexableCases from "@/data/indexable-cases.json";
+import { getCaseService } from "@/data/service-cases";
 
 type Direction = NonNullable<ReturnType<typeof getCaseDirection>>;
 type Example = NonNullable<ReturnType<typeof getCaseExample>>;
@@ -47,6 +48,7 @@ const caseUi = getCaseUi(locale);
 const baseRoute = `/cases/${direction.slug}/${example.slug}/`;
 const indexed = indexableCases[baseRoute as keyof typeof indexableCases];
 const caseCopy = indexed?.[locale];
+const service = getCaseService(baseRoute, locale);
 const requestQuery = new URLSearchParams({ landing_page: localizePath(baseRoute, locale) });
 const requestHref = localizePath("/start-project/", locale) + "?" + requestQuery.toString();
 const caseAlternateLocales: Locale[] = ["en", "ro", "ru"];
@@ -137,6 +139,7 @@ const pageCopy = {
           {"product" in indexed && "open" in caseCopy && (
             <a class="button secondary" href={indexed.product} target={"playable" in indexed ? "_blank" : undefined} rel={"playable" in indexed ? "noopener" : undefined}>{caseCopy.open}</a>
           )}
+          {service && <a class="case-back-link" href={service.href}>{service.label}</a>}
           {"related" in indexed && "relatedLabel" in caseCopy && (
             <a class="case-back-link" href={localizePath(indexed.related, locale)}>{caseCopy.relatedLabel}</a>
           )}
