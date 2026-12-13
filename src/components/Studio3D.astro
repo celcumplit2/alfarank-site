@@ -4,17 +4,25 @@ import ProductLeadForm from "@/components/ProductLeadForm.astro";
 import SiteFooterBand from "@/components/SiteFooterBand.astro";
 import { localizePath, type Locale } from "@/data/i18n";
 import { studio } from "@/data/studio";
+import { getServiceCaseRoutes } from "@/data/service-cases";
 import "@/styles/product-landing.css";
 import "@/styles/portfolio.css";
 interface Props { locale: Locale; furniture: boolean }
 const {locale,furniture}=Astro.props;
 const c=studio[locale], [title,headline,end,description,cta]=c.pages[Number(furniture)];
 const path=(route:string)=>localizePath(route,locale);
-const projects=["banki","port07","terra-return"];
+const projects = getServiceCaseRoutes("3d");
 const images=["banki","port07","terra-guest-colony"];
 const scope=furniture?c.furniture:c.offers;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: title,
+  description,
+  provider: { "@type": "Organization", name: "AlfaRank", url: "https://alfarank.com/" }
+};
 ---
-<Layout title={title+" | AlfaRank"} description={description} locale={locale} bodyClass="product-page" fullWidth headerTheme="light">
+<Layout title={title+" | AlfaRank"} description={description} locale={locale} structuredData={structuredData} bodyClass="product-page" fullWidth headerTheme="light">
   <div class="studio" data-no-translate>
     <nav class="product-shell work-path">
       <a href={path("/cases/")}>{c.nav[0]}</a>
@@ -61,7 +69,7 @@ const scope=furniture?c.furniture:c.offers;
       <div class="product-shell">
         <h2>{c.casesTitle}</h2>
         <div class="items">{c.cases.map(([name,text],i)=>(
-          <a class="project" href={path("/cases/public-platforms/"+projects[i]+"/")}>
+          <a class="project" href={path(projects[i])}>
             <img src={"/images/cases/portfolio/"+images[i]+".jpg"} alt="" loading="lazy" />
             <h3>{name} ↗</h3><p>{text}</p>
           </a>

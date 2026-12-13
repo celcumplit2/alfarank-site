@@ -25,11 +25,7 @@ export function getStaticPaths() {
 const { item, locale = "en" } = Astro.props as Props;
 const serviceSeo = getPriorityServiceSeo(item.slug, locale);
 const caseRoutes: Partial<Record<string, (keyof typeof indexableCases)[]>> = {
-  "build-internal-tools": [
-    "/cases/workflow-systems/real-estate-crm/",
-    "/cases/content-systems/pdfka-document-studio/",
-    "/cases/content-systems/bella-desktop/"
-  ],
+  "build-internal-tools": ["/cases/workflow-systems/real-estate-crm/"],
   "launch-digital-product": [
     "/cases/public-platforms/terra-return/",
     "/cases/commerce-systems/mobila-moldova/"
@@ -37,10 +33,9 @@ const caseRoutes: Partial<Record<string, (keyof typeof indexableCases)[]>> = {
   "upgrade-existing-website": [
     "/cases/figma-design/fido/",
     "/cases/public-platforms/reper-real-estate-website/"
-  ],
-  "build-data-monitoring-system": ["/cases/data-to-page/anomaly-ticket/", "/cases/data-to-page/expired-domains-monitor/"]
+  ]
 };
-const relatedCases = caseRoutes[item.slug] ?? getServiceCaseRoutes(item.slug);
+const relatedCases = [...getServiceCaseRoutes(item.slug), ...(caseRoutes[item.slug] ?? [])];
 const localizedCapabilities = getCapabilities(locale);
 const localizedSystems = getSystems(locale);
 
