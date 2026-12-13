@@ -1,0 +1,143 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import ProductLeadForm from "@/components/ProductLeadForm.astro";
+import SiteFooterBand from "@/components/SiteFooterBand.astro";
+import { localizePath, type Locale } from "@/data/i18n";
+import { studio } from "@/data/studio";
+import "@/styles/product-landing.css";
+import "@/styles/portfolio.css";
+interface Props { locale: Locale; furniture: boolean }
+const {locale,furniture}=Astro.props;
+const c=studio[locale], [title,headline,end,description,cta]=c.pages[Number(furniture)];
+const path=(route:string)=>localizePath(route,locale);
+const projects=["banki","port07","terra-return"];
+const images=["banki","port07","terra-guest-colony"];
+const scope=furniture?c.furniture:c.offers;
+---
+<Layout title={title+" | AlfaRank"} description={description} locale={locale} bodyClass="product-page" fullWidth headerTheme="light">
+  <div class="studio" data-no-translate>
+    <nav class="product-shell work-path">
+      <a href={path("/cases/")}>{c.nav[0]}</a>
+      {furniture && <><span>/</span><a href={path("/3d/")}>{c.nav[1]}</a></>}
+    </nav>
+    <section class="product-band product-ice opening">
+      <div class="product-shell grid">
+        <div>
+          <p class="product-eyebrow">AlfaRank · 3D Studio</p>
+          <h1>{headline} <span>{end}</span></h1>
+          <p class="product-lead">{description}</p>
+          <div class="product-actions">
+            <a class="product-button" href="#contact">{cta} ↗</a>
+            <a class="product-link" href="#services">{c.nav[2]} ↓</a>
+          </div>
+        </div>
+        <div class="viewer" data-studio data-initial="0" data-labels={JSON.stringify(c.labels)} id="demo">
+          {!furniture && <div class="tabs" role="group" aria-label={c.nav[3]}>{c.tabs.map((label,i)=><button type="button" data-kind aria-pressed={i===0?"true":"false"}>{label}</button>)}</div>}
+          <div data-view>
+            <canvas tabindex="0" aria-label={c.nav[4]}></canvas>
+            <button type="button" data-reset-view aria-label={c.nav[5]} title={c.nav[5]}>↺</button>
+            <p class="fallback" hidden>{c.nav[8]}</p>
+          </div>
+          <p class="hint">{c.nav[4]}</p>
+          <div class="variants">{c.labels[0].slice(0,3).map(label=><button type="button" data-variant>{label}</button>)}<button type="button" data-extra>{c.nav[6]}</button></div>
+          <output></output>
+          <small>{furniture?c.furnitureNote:c.nav[7]}</small>
+        </div>
+      </div>
+    </section>
+    <section class="product-band product-white" id="services">
+      <div class="product-shell">
+        <p class="product-eyebrow">{c.links[0]}</p>
+        <h2>{furniture?c.furnitureTitle:c.offerTitle}</h2>
+        <div class="items">{scope.map(([name,text],i)=>(
+          <article><b>0{i+1}</b><h3>{name}</h3><p>{text}</p>
+            {i===0 && !furniture && <a class="product-link" href={path("/3d/furniture/")}>{c.furnitureLink} ↗</a>}
+          </article>
+        ))}</div>
+        {furniture && <a class="product-button product-button-outline" href={path("/3d/")}>{c.more} ↗</a>}
+      </div>
+    </section>
+    {!furniture && <section class="product-band product-dark">
+      <div class="product-shell">
+        <h2>{c.casesTitle}</h2>
+        <div class="items">{c.cases.map(([name,text],i)=>(
+          <a class="project" href={path("/cases/public-platforms/"+projects[i]+"/")}>
+            <img src={"/images/cases/portfolio/"+images[i]+".jpg"} alt="" loading="lazy" />
+            <h3>{name} ↗</h3><p>{text}</p>
+          </a>
+        ))}</div>
+      </div>
+    </section>}
+    <section class:list={["product-band",furniture?"product-dark":"product-white"]}>
+      <div class="product-shell">
+        <h2>{c.processTitle}</h2>
+        <div class="items steps">{c.steps.map(([name,text],i)=><article><b>0{i+1}</b><h3>{name}</h3><p>{text}</p></article>)}</div>
+      </div>
+    </section>
+    <section class="product-band product-ice product-contact-band" id="contact">
+      <div class="product-shell product-contact-layout">
+        <div><h2>{c.contact[furniture?2:0]}</h2><p class="product-lead">{c.contact[furniture?3:1]}</p></div>
+        <ProductLeadForm offer={furniture?"3d-furniture":"3d-studio"} product={title} projectType={title} submitLabel={c.contact[4]} requestTitle={c.contact[6]} commentPlaceholder={c.contact[5]} locale={locale} />
+      </div>
+    </section>
+  </div>
+  <SiteFooterBand slot="footer" {locale}/>
+</Layout>
+<script>
+  const root=document.querySelector<HTMLElement>("[data-studio]");
+  if(root) {
+    import("@/scripts/studio.js").then(({mount})=>mount(root)).catch(()=>{
+      root.querySelector<HTMLElement>(".fallback")!.hidden=false;
+      root.querySelectorAll<HTMLElement>("canvas,button,.hint").forEach(el=>el.hidden=true);
+    });
+  }
+</script>
+<style>
+  .opening { background:linear-gradient(115deg,#f5fbff,#d5eaff); padding-block:clamp(30px,4vw,60px) }
+  .grid { display:grid; grid-template-columns: .84fr 1.16fr; gap:4%; align-items:center }
+  .studio h1 { font-size:clamp(36px,4.6vw,70px); overflow-wrap:anywhere }
+  .studio h1 span { color:#164dc3 }
+  .studio h2 { max-width:25ch }
+  .product-actions { margin-top:24px; gap:18px }
+  .viewer { min-width:0; text-align:center; padding:16px; background:#ffffff87; border:1px solid white; border-radius:24px; box-shadow:0 25px 50px #285c9414 }
+  [data-view] { position:relative; height:clamp(260px,30vw,420px); display:grid; place-items:center }
+  canvas { position:absolute; inset:0; width:100%; height:100%; cursor:grab; touch-action:pan-y }
+  canvas:active { cursor:grabbing }
+  .tabs,.variants { display:flex; flex-wrap:wrap; justify-content:center; gap:6px }
+  .viewer button { display:inline-flex; align-items:center; justify-content:center; padding:8px 12px; min-height:42px; background:white; border:1px solid #c7dbed; border-radius:10px; font-size:14px; font-weight:650; color:#17385f; cursor:pointer }
+  .viewer button:hover { border-color:#164dc3 }
+  .viewer button[aria-pressed=true] { color:white; background:#164dc3; border-color:#164dc3 }
+  .viewer [data-reset-view] { position:absolute; right:0; top:12px; font-size:24px; line-height:1 }
+  .viewer[data-scene="0"] [data-variant]::before { content:""; width:13px; height:13px; border:1px solid #fffd; border-radius:50%; margin-right:6px; background:#087d80 }
+  .viewer[data-scene="0"] [data-variant]:nth-child(2)::before { background:#d56035 }
+  .viewer[data-scene="0"] [data-variant]:nth-child(3)::before { background:#3d57bc }
+  .studio .hint,.viewer small { display:block; color:#49647e; font-size:13px; line-height:1.45 }
+  .studio .hint { margin-bottom:12px }
+  output { display:block; margin:12px 0 4px; font-weight:700; font-size:15px }
+  .items { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:34px; margin-top:35px }
+  .steps { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  article { border-top:1px solid #b6cde1; padding-top:16px }
+  .items b { color:#164dc3; font-size:14px; font-variant-numeric:tabular-nums }
+  .items h3 { margin:12px 0 }
+  .items p { font-size:17px; line-height:1.55; color:#45617e }
+  .items .product-link { display:inline-block; margin-top:15px }
+  .items + a { margin-top:32px }
+  .project { text-decoration:none }
+  .project img { width:100%; aspect-ratio:1.5; object-fit:cover; border-radius:15px }
+  .product-dark .items :is(p,b) { color:#c7def3 }
+  .project:hover h3 { text-decoration:underline }
+  @media(max-width:980px){
+    .grid { grid-template-columns:1fr; gap:26px }
+    .items { grid-template-columns:repeat(2,minmax(0,1fr)) }
+    [data-view] { height:clamp(230px,60vw,410px) }
+  }
+  @media(max-width:660px){
+    .studio h1 { font-size:clamp(32px,9.4vw,48px) }
+    .items { grid-template-columns:1fr; gap:24px }
+    .viewer { padding:10px }
+    .viewer button { padding:8px; font-size:13px }
+    .tabs { display:grid; grid-template-columns:1fr 1fr }
+    .viewer [data-reset-view] { font-size:20px; width:42px; top:4px }
+    .product-actions { gap:12px }
+  }
+</style>

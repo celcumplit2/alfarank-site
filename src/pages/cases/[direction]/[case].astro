@@ -1,4 +1,7 @@
 ---
+import GameServices from "@/components/GameServices.astro";
+import GameBusiness from "@/components/GameBusiness.astro";
+import PlayableCase from "@/components/PlayableCase.astro";
 import CaseHeroVisual from "@/components/CaseHeroVisual.astro";
 import {
   caseDirections,
@@ -110,12 +113,16 @@ const pageCopy = {
           </div>
         </div>
         <figure class="indexed-case-proof">
-          <a href={indexed.image}>
+          {"playable" in indexed ? (
+            <PlayableCase locale={locale} url={indexed.product} title={caseCopy.title} poster={indexed.image} alt={caseCopy.alt} />
+          ) : <a href={indexed.image}>
             <img src={indexed.image} alt={caseCopy.alt} width={"imageWidth" in indexed ? indexed.imageWidth : 1440} height={"imageHeight" in indexed ? indexed.imageHeight : 1080} loading="lazy" decoding="async" />
-          </a>
+          </a>}
           <figcaption>{caseCopy.caption}</figcaption>
         </figure>
       </section>
+      {(example.slug === "banki" || example.slug === "port07") && <GameServices game={example.slug} locale={locale} />}
+      {(example.slug === "banki" || example.slug === "port07") && <GameBusiness game={example.slug} locale={locale} />}
       <section class="section case-presentation-lead indexed-case-summary">
         {[caseCopy.challenge, caseCopy.method, caseCopy.result].map(([title, body]) => (
           <article class="case-detail-panel">
@@ -128,7 +135,7 @@ const pageCopy = {
         <p class="indexed-case-links">
           <a class="button primary" href={requestHref}>{caseCopy.cta}</a>
           {"product" in indexed && "open" in caseCopy && (
-            <a class="button secondary" href={indexed.product}>{caseCopy.open}</a>
+            <a class="button secondary" href={indexed.product} target={"playable" in indexed ? "_blank" : undefined} rel={"playable" in indexed ? "noopener" : undefined}>{caseCopy.open}</a>
           )}
           {"related" in indexed && "relatedLabel" in caseCopy && (
             <a class="case-back-link" href={localizePath(indexed.related, locale)}>{caseCopy.relatedLabel}</a>

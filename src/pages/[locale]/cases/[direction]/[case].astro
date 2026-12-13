@@ -1,6 +1,9 @@
+
 ---
 import CasesExamplePage from "@/pages/cases/[direction]/[case].astro";
+import PortfolioProject from "@/components/PortfolioProject.astro";
 import { caseDirections } from "@/data/case-examples";
+import { getPortfolioProject } from "@/data/portfolio-projects";
 
 export function getStaticPaths() {
   return ["ro", "ru"].flatMap((locale) =>
@@ -14,6 +17,10 @@ export function getStaticPaths() {
 }
 
 const { locale, direction, example } = Astro.props;
+const project = locale === "ru"
+  ? getPortfolioProject("/cases/" + direction.slug + "/" + example.slug + "/")
+  : undefined;
 ---
-
-<CasesExamplePage locale={locale} direction={direction} example={example} />
+{project
+  ? <PortfolioProject project={project} />
+  : <CasesExamplePage locale={locale} direction={direction} example={example} />}

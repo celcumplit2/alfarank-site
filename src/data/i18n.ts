@@ -125,6 +125,8 @@ export const staticBaseRoutes = [
   "/cookie-policy/",
   "/sitemap/",
   "/alfa-pulse/",
+  "/3d/",
+  "/3d/furniture/",
   "/start-project/",
   "/partner-program/",
   "/start-project/thank-you/"

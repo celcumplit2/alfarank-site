@@ -3357,6 +3357,8 @@ const publicPlatforms: CaseDirection = {
   summary:
     "Сюда входят публичные сайты, продуктовые платформы, документация, кабинеты, лендинги, контентные структуры и витрины, готовые к публикации.",
   examples: [
+    portfolioCase("banki"),
+    portfolioCase("port07"),
     portfolioCase("terra-return"),
     portfolioCase("reper-real-estate-website"),
     {

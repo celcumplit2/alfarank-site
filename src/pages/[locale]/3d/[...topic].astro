@@ -1,0 +1,12 @@
+---
+import Studio3D from "@/components/Studio3D.astro";
+export function getStaticPaths() {
+  return ["ru","ro"].flatMap(locale =>
+    [undefined, "furniture"].map(topic => ({
+      params: { locale, topic },
+      props: { locale, furniture: topic === "furniture" }
+    }))
+  );
+}
+---
+<Studio3D {...Astro.props} />

@@ -1,0 +1,19 @@
+
+---
+type Props = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+};
+
+const { src, width, height, alt, caption } = Astro.props;
+---
+
+<figure class="product-evidence">
+  <a href={src} aria-label="Открыть скриншот в полном размере">
+    <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+  </a>
+  <figcaption>{caption}</figcaption>
+</figure>

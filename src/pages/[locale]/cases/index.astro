@@ -1,5 +1,7 @@
+
 ---
-import CasesIndexPage from "@/pages/cases/index.astro";
+import CasesPage from "@/pages/cases/index.astro";
+import PortfolioCatalog from "@/components/PortfolioCatalog.astro";
 
 export function getStaticPaths() {
   return ["ro", "ru"].map((locale) => ({ params: { locale }, props: { locale } }));
@@ -7,5 +9,4 @@ export function getStaticPaths() {
 
 const { locale } = Astro.props;
 ---
-
-<CasesIndexPage locale={locale} />
+{locale === "ru" ? <PortfolioCatalog /> : <CasesPage locale={locale} />}

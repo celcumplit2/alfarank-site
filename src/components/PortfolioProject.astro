@@ -1,0 +1,209 @@
+
+---
+import GameServices from "@/components/GameServices.astro";
+import GameBusiness from "@/components/GameBusiness.astro";
+import PlayableCase from "@/components/PlayableCase.astro";
+import Layout from "@/layouts/Layout.astro";
+import ProductHero from "@/components/ProductHero.astro";
+import ProductLeadForm from "@/components/ProductLeadForm.astro";
+import SiteFooterBand from "@/components/SiteFooterBand.astro";
+import ProductEvidence from "@/components/ProductEvidence.astro";
+import SystemMap from "@/components/SystemMap.astro";
+import SystemIcon from "@/components/SystemIcon.astro";
+import { mobilaPortfolioStudy } from "@/data/mobila-portfolio-study";
+import { localizePath } from "@/data/i18n";
+import { getPortfolioCapture, getPortfolioEvidence, getPortfolioProject, portfolioGroups, portfolioProjects } from "@/data/portfolio-projects";
+import { portfolioIllustrations } from "@/data/portfolio-visuals";
+import "@/styles/product-landing.css";
+import "@/styles/portfolio.css";
+
+type Project = NonNullable<ReturnType<typeof getPortfolioProject>>;
+const { project } = Astro.props as { project: Project };
+const study = project.art === "mobila-moldova" ? mobilaPortfolioStudy : undefined;
+const evidence = getPortfolioEvidence(project);
+const proof = evidence.ru;
+const capture = getPortfolioCapture(project);
+const illustration = portfolioIllustrations[project.art];
+const group = portfolioGroups[project.group];
+const offer = project.route.split("/").filter(Boolean).at(-1)!;
+const live = "product" in evidence && "open" in proof ? { href: evidence.product, label: proof.open } : undefined;
+const related = "related" in evidence && "relatedLabel" in proof ? { href: localizePath(evidence.related, "ru"), label: proof.relatedLabel } : undefined;
+const next = portfolioProjects.filter((entry) => entry.group === project.group && entry.route !== project.route);
+const salesModules = offer === "sales-tracker" ? [
+  { key: "data", title: "Компания", state: "Карточка", meta: "Контакты и источник", icon: "data" },
+  { key: "ai", title: "Стадия", state: "Воронка", meta: "Где клиент сейчас", icon: "flow" },
+  { key: "content", title: "Действия", state: "История", meta: "Последние контакты", icon: "content" },
+  { key: "crm", title: "Ответственный", state: "Менеджер", meta: "Кто ведёт клиента", icon: "lead" },
+  { key: "apis", title: "Вложения", state: "Материалы", meta: "Файлы по действиям", icon: "api" },
+  { key: "reports", title: "Рабочий список", state: "Фильтры", meta: "Отбор по сегменту и статусу", icon: "monitor" }
+].map((item) => ({ ...item, href: "#evidence" })) : [];
+---
+<Layout
+  title={(study?.metaTitle ?? proof.title) + " | AlfaRank"}
+  description={project.lead}
+  image={capture.src}
+  ogType="article"
+  locale="ru"
+  alternateLocales={["en", "ro", "ru"]}
+  bodyClass="product-page"
+  fullWidth
+  headerTheme="light"
+>
+  <div class="work-project" data-no-translate>
+    <div class="product-shell work-path">
+      <a href="/ru/cases/">Работы</a><span aria-hidden="true">/</span>
+      <a href={"/ru/cases/#" + project.group}>{group.title}</a>
+    </div>
+
+    <ProductHero
+      eyebrow={project.name}
+      headline={project.title[0]}
+      headlineEnd={project.title[1]}
+      description={project.lead}
+      image={illustration.image}
+      imageAlt={illustration.alt}
+      primary={{ href: "#contact", label: project.cta }}
+      secondary={{ href: "#evidence", label: "playable" in evidence ? "Попробовать игру" : study ? "Посмотреть путь покупателя" : live ? "Смотреть в работе" : "Посмотреть интерфейс" }}
+    />
+
+    <section class="product-band product-white product-strength" id="solution" aria-labelledby="solution-title">
+      <div class="product-shell product-strength-layout work-strength">
+        <div>
+          <p class="product-eyebrow">Что здесь важно</p>
+          <h2 id="solution-title">{project.angle[0]}</h2>
+          <p class="product-lead">{project.angle[1]}</p>
+          {"playable" in evidence && <a class="product-link" href="#business">Попробовать бизнес-сценарий ↓</a>}
+          <ul class="work-tags" aria-label="Темы и технологии проекта">
+            {proof.tags.map((tag) => <li>{tag}</li>)}
+          </ul>
+        </div>
+        <dl class="product-strength-list">
+          {study ? study.context.map((item) => (
+            <div><dt>{item.title}</dt><dd>{item.detail}</dd></div>
+          )) : (
+            <>
+              <div><dt>{proof.challenge[0]}</dt><dd>{proof.challenge[1]}</dd></div>
+              <div><dt>{proof.method[0]}</dt><dd>{proof.method[1]}</dd></div>
+            </>
+          )}
+        </dl>
+      </div>
+    </section>
+
+    {study && (
+      <section class="product-band product-dark" aria-labelledby="mobila-route-title">
+        <div class="product-shell">
+          <div class="product-head">
+            <div><p class="product-eyebrow">Путь покупателя</p><h2 id="mobila-route-title">{study.system.title}</h2></div>
+            <p class="product-lead">{study.system.summary}</p>
+          </div>
+          <SystemMap
+            label={study.system.label}
+            statusLabel={project.name}
+            statusDetail="Выбор и подтверждение"
+            core={study.system.core}
+            modules={study.system.modules}
+            telemetry={study.system.telemetry}
+          />
+        </div>
+      </section>
+    )}
+    {salesModules.length > 0 && (
+      <section class="product-band product-dark" aria-labelledby="workflow-title">
+        <div class="product-shell">
+          <div class="product-head">
+            <div><p class="product-eyebrow">Как устроен Sales Tracker</p><h2 id="workflow-title">От контакта к следующему действию</h2></div>
+            <p class="product-lead">Менеджер видит, что уже было сделано и какое действие запланировано. Команда может вернуться к договорённостям и материалам.</p>
+          </div>
+          <SystemMap
+            label="Карта Sales Tracker"
+            statusLabel="Sales Tracker"
+            statusDetail="Рабочая карточка"
+            core={{ title: "Следующее действие", description: "Что и когда сделать по клиенту", status: "У команды на виду", icon: "product", href: "#evidence" }}
+            modules={salesModules}
+            telemetry={[]}
+          />
+        </div>
+      </section>
+    )}
+
+    {(project.art === "banki" || project.art === "port07") && <GameServices game={project.art} locale="ru" />}
+    {(project.art === "banki" || project.art === "port07") && <GameBusiness game={project.art} locale="ru" />}
+
+    <section class="product-band product-dark product-media-band" id="evidence" aria-labelledby="evidence-title">
+      <div class="product-shell">
+        <div class="product-head">
+          <div><p class="product-eyebrow">{project.name} в работе</p><h2 id="evidence-title">{study?.demo.title ?? proof.result[0]}</h2></div>
+          <p class="product-lead">{study?.demo.summary ?? proof.result[1]}</p>
+        </div>
+        {study ? (
+          <div class="work-case-pair">
+            <section id={study.demo.productId} aria-labelledby="mobila-demo-product">
+              <h3 id="mobila-demo-product">01. Выбрать модель и проверить цену</h3>
+              <ProductEvidence {...capture} />
+            </section>
+            <section id={study.demo.checkoutId} aria-labelledby="mobila-demo-checkout">
+              <h3 id="mobila-demo-checkout">02. Посчитать доставку и сборку</h3>
+              <ProductEvidence {...study.demo.checkout} />
+            </section>
+          </div>
+        ) : "playable" in evidence ? (
+          <PlayableCase locale="ru" url={evidence.product} title={proof.title} poster={capture.src} alt={capture.alt} />
+        ) : <ProductEvidence {...capture} />}
+        <div class="product-actions work-demo-links">
+          {study ? <a class="product-button" href={study.demo.openHref} target="_blank" rel="noopener">{study.demo.openLabel} <span aria-hidden="true">↗</span></a> : live && <a class="product-button" href={live.href} target="_blank" rel="noopener">{live.label} <span aria-hidden="true">↗</span></a>}
+          {related && <a class="product-link" href={related.href}>{related.label} <span aria-hidden="true">↗</span></a>}
+        </div>
+      </div>
+    </section>
+
+    {study && (
+      <section class="product-band product-ice" id="concept" aria-labelledby="concept-title">
+        <div class="product-shell">
+          <div class="product-head">
+            <div><p class="product-eyebrow">Концепция развития</p><h2 id="concept-title">{study.concept.title}</h2></div>
+            <p class="product-lead">{study.concept.summary}</p>
+          </div>
+          <div class="product-publish work-concept">
+            {study.concept.options.map((option) => (
+              <article>
+                <SystemIcon name={option.icon} />
+                <div><h3>{option.title}</h3><p>{option.detail}</p></div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+    {next.length > 0 && (
+      <section class="product-band product-white work-related" aria-labelledby="related-title">
+        <div class="product-shell">
+          <h2 id="related-title">Ещё по этому направлению</h2>
+          <div class="product-actions">
+            {next.map((entry) => <a class="product-button product-button-outline" href={entry.landing ?? localizePath(entry.route, "ru")}>{entry.name} <span aria-hidden="true">↗</span></a>)}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="product-band product-ice product-contact-band" id="contact" aria-labelledby="contact-title">
+      <div class="product-shell product-contact-layout">
+        <div>
+          <p class="product-eyebrow">Обсудить проект с AlfaRank</p>
+          <h2 id="contact-title">{project.invitation[0]}</h2>
+          <p class="product-lead">{project.invitation[1]}</p>
+        </div>
+        <ProductLeadForm
+          offer={offer}
+          product={project.name}
+          projectType={group.title}
+          submitLabel={project.cta}
+          requestTitle="Хочу обсудить проект по примеру"
+          commentPlaceholder="Пара слов о задаче или ссылка на то, с чем вы уже работаете"
+          locale="ru"
+        />
+      </div>
+    </section>
+  </div>
+  <SiteFooterBand slot="footer" locale="ru" />
+</Layout>

@@ -23,6 +23,8 @@ const priorityBaseRoutes = [
   "/about/",
   "/contact/",
   "/alfa-pulse/",
+  "/3d/",
+  "/3d/furniture/",
   "/start-project/",
   "/partner-program/",
   "/news/",

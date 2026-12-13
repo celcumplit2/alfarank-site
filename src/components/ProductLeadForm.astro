@@ -9,9 +9,11 @@ type Props = {
   product: string;
   projectType: string;
   submitLabel: string;
+  requestTitle?: string;
+  commentPlaceholder?: string;
 };
 
-const { offer, locale, product, projectType, submitLabel } = Astro.props;
+const { offer, locale, product, projectType, submitLabel, requestTitle, commentPlaceholder } = Astro.props;
 const route = Astro.url.pathname;
 const formVariant = "product:" + offer;
 
@@ -59,8 +61,8 @@ const copy = {
   <input type="hidden" name="form_variant" value={formVariant} />
   <input type="hidden" name="locale" value={locale} />
   <input type="hidden" name="project_type" value={projectType} />
-  <input type="hidden" name="business_problem" value={copy.request + " " + product} />
-  <input type="hidden" name="desired_result" value={copy.request + " " + product} />
+  <input type="hidden" name="business_problem" value={(requestTitle ?? copy.request) + " " + product} />
+  <input type="hidden" name="desired_result" value={(requestTitle ?? copy.request) + " " + product} />
   <input type="hidden" name="desired_output" value={product} />
   <input type="hidden" name="referrer" />
   <input type="hidden" name="lead_channel" />
@@ -78,7 +80,7 @@ const copy = {
     <label>{copy.company}<input name="company" autocomplete="organization" maxlength="200" required /></label>
   </div>
   <label>{copy.email}<input type="email" name="email" autocomplete="email" maxlength="254" required /></label>
-  <label>{copy.comment} <small>{copy.optional}</small><textarea name="contact_details" rows="3" maxlength="1500" placeholder={copy.placeholder}></textarea></label>
+  <label>{copy.comment} <small>{copy.optional}</small><textarea name="contact_details" rows="3" maxlength="1500" placeholder={commentPlaceholder ?? copy.placeholder}></textarea></label>
   <label class="product-consent">
     <input name="consent" type="checkbox" required />
     <span>{copy.consent} <a href={localizePath("/privacy-policy/", locale)} target="_blank" rel="noopener">{copy.privacy}</a></span>

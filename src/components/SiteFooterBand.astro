@@ -1,0 +1,40 @@
+---
+import SiteFooter from "@/components/SiteFooter.astro";
+import type { Locale } from "@/data/i18n";
+
+type Props = {
+  locale: Locale;
+  home?: boolean;
+};
+
+const { locale, home = false } = Astro.props;
+---
+
+<div class="home-footer" data-home-band={home ? "footer" : undefined}>
+  <SiteFooter locale={locale} />
+</div>
+
+<style is:global>
+  .home-footer {
+    --home-edge: clamp(18px, 4.1vw, 74px);
+    --home-width: min(1388px, calc(100% - var(--home-edge) * 2));
+    padding-block: clamp(34px, 5vw, 72px) 24px;
+    border-top: 1px solid #264c72;
+    line-height: normal;
+    background: radial-gradient(ellipse at 30% 15%, #132f56, transparent 69%), #07172c;
+  }
+
+  .home-footer > .site-footer {
+    width: var(--home-width);
+    max-width: none;
+    margin: 0 auto;
+  }
+
+  .home-footer .footer-cta {
+    border: 1px solid #4376dc;
+    border-radius: 8px;
+    color: white;
+    background: var(--home-action, #1949c2);
+    box-shadow: none;
+  }
+</style>

@@ -1,0 +1,170 @@
+
+---
+import ProductHero from "@/components/ProductHero.astro";
+import SiteFooterBand from "@/components/SiteFooterBand.astro";
+import Layout from "@/layouts/Layout.astro";
+import { getPortfolioCapture, getPortfolioEvidence, portfolioGroups, portfolioProjects } from "@/data/portfolio-projects";
+import { portfolioIllustrations } from "@/data/portfolio-visuals";
+import type { PortfolioGroup } from "@/data/portfolio-projects";
+import { getCaseDirections, getPublicDirectionTitle } from "@/data/case-examples";
+import { localizePath } from "@/data/i18n";
+import "@/styles/product-landing.css";
+import "@/styles/portfolio.css";
+
+const groups = Object.entries(portfolioGroups) as [PortfolioGroup, (typeof portfolioGroups)[PortfolioGroup]][];
+const moreDirections = getCaseDirections("ru");
+const cover = portfolioIllustrations.catalog;
+const catalogPath = "/ru/cases/";
+const technologies = [
+  { id: "python", label: "Python" },
+  { id: "nextjs", label: "Next.js" },
+  { id: "wordpress", label: "WordPress" },
+  { id: "unity", label: "Unity" },
+  { id: "csharp", label: "C#" },
+  { id: "figma", label: "Figma" },
+  { id: "cloudflare-workers", label: "Cloudflare Workers" },
+  { id: "windows", label: "Windows" }
+];
+---
+<Layout
+  title="Наши проекты и кейсы | AlfaRank"
+  description="Сайты, магазины, CRM, редакторы, сервисы данных и игры AlfaRank. Посмотрите, как они работают, и обсудите похожий проект с командой."
+  locale="ru"
+  alternateLocales={["en", "ro", "ru"]}
+  bodyClass="product-page"
+  fullWidth
+  headerTheme="light"
+>
+  <div class="work-catalog" data-work-catalog data-no-translate>
+    <ProductHero
+      eyebrow="Работы AlfaRank"
+      headline="Наши проекты"
+      headlineEnd="в действии"
+      description="Сайты, рабочие системы, приложения и игры. В каждом кейсе можно увидеть, что сделали и почему это полезно. Выберите то, что ближе к вашей задаче."
+      image={cover.image}
+      imageAlt={cover.alt}
+      primary={{ href: "#work-projects", label: "Найти похожую работу" }}
+      secondary={{ href: "#work-contact", label: "Обсудить свой проект" }}
+    />
+
+    <section class="product-band product-white work-group-nav" id="work-projects" aria-labelledby="work-groups-title">
+      <div class="product-shell">
+        <p class="product-eyebrow">Каталог проектов</p>
+        <h2 id="work-groups-title">Что вам нужно сделать?</h2>
+        <nav aria-label="Направления работ">
+          {groups.map(([id, group]) => <a class="product-button product-button-outline" href={catalogPath + "#" + id}>{group.title}</a>)}
+        </nav>
+        <div class="work-tech" data-work-tech-nav hidden>
+          <p id="work-tech-title">По технологии или платформе</p>
+          <nav aria-labelledby="work-tech-title">
+            <a class="product-button product-button-outline" href={catalogPath + "#work-projects"} data-work-tech="">Все проекты</a>
+            {technologies.map(({ id, label }) => (
+              <a class="product-button product-button-outline" href={catalogPath + "?tech=" + id + "#work-projects"} data-work-tech={id}>{label}</a>
+            ))}
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    {groups.map(([id, group], index) => (
+      <section
+        class:list={["product-band", "work-group", ["product-dark", "product-ice", "product-white", "product-dark", "product-ice", "product-dark"][index]]}
+        data-work-group
+        id={id}
+        aria-labelledby={id + "-title"}
+      >
+        <div class="product-shell">
+          <div class="product-head">
+            <h2 id={id + "-title"}>{group.title}</h2>
+            <p class="product-lead">{group.intro}{id==="games" && <><br/><a class="studio-link" href="/ru/3d/">3D-разработка для бизнеса ↗</a></>}</p>
+          </div>
+          <div class="work-projects">
+            {portfolioProjects.filter((project) => project.group === id).map((project) => {
+              const evidence = getPortfolioCapture(project);
+              const tags = [...getPortfolioEvidence(project).ru.tags, ...project.verifiedTechnologies ?? []];
+              const projectTechnologies = technologies.filter(({ label }) => tags.includes(label)).map(({ id }) => id);
+              return (
+                <article class="work-card" data-work-stack={projectTechnologies.join(" ")}>
+                  <a class="work-card__link" href={project.landing ?? localizePath(project.route, "ru")}>
+                    <figure>
+                      <img
+                        src={evidence.src}
+                        alt={evidence.alt}
+                        width={evidence.width}
+                        height={evidence.height}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </figure>
+                    <div class="work-card__copy">
+                      <p class="product-eyebrow">{project.name}</p>
+                      <h3>{project.title.join(" ")}</h3>
+                      <p>{project.lead}</p>
+                      <span class="product-link">Открыть кейс <span aria-hidden="true">↗</span></span>
+                    </div>
+                  </a>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    ))}
+
+    <section class="product-band product-white work-related" data-work-specializations aria-labelledby="more-directions-title">
+      <div class="product-shell">
+        <details class="work-directions-more">
+          <summary id="more-directions-title">Все примеры по специализациям</summary>
+          <div class="product-actions">
+            {moreDirections.map((direction) => (
+              <a class="product-button product-button-outline" href={localizePath("/cases/" + direction.slug + "/", "ru")}>
+                {getPublicDirectionTitle(direction, "ru")}
+              </a>
+            ))}
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="product-band product-ice product-contact-band" id="work-contact" aria-labelledby="work-contact-title">
+      <div class="product-shell product-head">
+        <div>
+          <p class="product-eyebrow">Работа с AlfaRank</p>
+          <h2 id="work-contact-title">Есть похожая задача?</h2>
+          <p class="product-lead">Пришлите ссылку, пару скриншотов или просто опишите, что хотите изменить. Мы обсудим, что можно взять за основу и каким будет первый шаг.</p>
+        </div>
+        <div class="product-actions"><a class="product-button" href="/ru/start-project/?landing_page=%2Fru%2Fcases%2F">Рассказать о задаче <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+  </div>
+  <SiteFooterBand slot="footer" locale="ru" />
+</Layout>
+
+<script>
+  const catalog = document.querySelector<HTMLElement>("[data-work-catalog]");
+  const technologyNav = catalog?.querySelector<HTMLElement>("[data-work-tech-nav]");
+
+  if (catalog && technologyNav) {
+    const links = [...technologyNav.querySelectorAll<HTMLAnchorElement>("[data-work-tech]")];
+    const requested = new URLSearchParams(window.location.search).get("tech") ?? "";
+    const selected = links.find((link) => link.dataset.workTech === requested) ?? links[0];
+    const filter = selected?.dataset.workTech ?? "";
+    selected?.setAttribute("aria-current", "true");
+
+    if (filter) {
+      catalog.dataset.activeTech = filter;
+      for (const group of catalog.querySelectorAll<HTMLElement>("[data-work-group]")) {
+        const cards = [...group.querySelectorAll<HTMLElement>("[data-work-stack]")];
+        for (const card of cards) {
+          card.hidden = !card.dataset.workStack?.split(" ").includes(filter);
+        }
+        group.hidden = cards.every((card) => card.hidden);
+      }
+
+      const specializations = catalog.querySelector<HTMLElement>("[data-work-specializations]");
+      if (specializations) specializations.hidden = true;
+    }
+
+    technologyNav.hidden = false;
+  }
+</script>

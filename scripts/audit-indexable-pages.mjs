@@ -4,7 +4,8 @@ import path from "node:path";
 const distDir = path.resolve("dist");
 const indexedCases = JSON.parse(await readFile(new URL("../src/data/indexable-cases.json", import.meta.url), "utf8"));
 const indexedCaseRoutes = new Set(Object.keys(indexedCases).flatMap((route) => [route, "/ro" + route, "/ru" + route]));
-const expectedIndexablePages = 192 + indexedCaseRoutes.size;
+const studioRoutes = ["", "/ru", "/ro"].flatMap(prefix => [prefix + "/3d/", prefix + "/3d/furniture/"]);
+const expectedIndexablePages = 192 + studioRoutes.length + indexedCaseRoutes.size;
 
 async function listHtmlFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -70,7 +71,7 @@ const pages = await Promise.all(files.map(async (file) => {
 }));
 const indexable = pages.filter((page) => !page.robots.includes("noindex"));
 
-const requiredIndexable = ["/", "/cases/", "/news/", "/ru/alfa-pulse/", ...indexedCaseRoutes];
+const requiredIndexable = ["/", "/cases/", "/news/", "/ru/alfa-pulse/", ...studioRoutes, ...indexedCaseRoutes];
 const newsHubRoutes = new Set([
   "/news/about/",
   "/news/editorial-policy/",

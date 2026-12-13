@@ -1,0 +1,32 @@
+---
+import {studio} from "@/data/studio";
+import {localizePath,type Locale} from "@/data/i18n";
+interface Props {game:"banki"|"port07"; locale:Locale}
+const {game,locale}=Astro.props;
+const c=studio[locale];
+const [title,lead,...offers]=c.game[game==="banki"?0:1];
+---
+<section class="scope" aria-labelledby="scope-title" data-no-translate>
+  <div>
+    <strong>{c.links[0]}</strong>
+    <h2 id="scope-title">{title}</h2>
+    <p>{lead}</p>
+    <div class="examples">
+      {offers.map(([name,body],i)=><article><b>0{i+1}</b><h3>{name}</h3><p>{body}</p></article>)}
+    </div>
+    <a href={localizePath("/3d/",locale)}>{c.more} ↗</a>
+  </div>
+</section>
+<style>
+  .scope { background:#fff; color:#102c50; padding:clamp(42px,6vw,86px) 0; font:17px/1.55 "Segoe UI",Arial,sans-serif }
+  .scope>div { width:min(1272px,92%); margin:auto }
+  .scope strong,.scope b { color:#1f579e; letter-spacing:.09em; font-size:13px; text-transform:uppercase }
+  .scope h2 { font-size:clamp(32px,3.6vw,54px); line-height:1.07; max-width:26ch; letter-spacing:-.04em; margin:12px 0 20px; color:#102c50 }
+  .examples { display:grid; grid-template-columns:repeat(3,1fr); margin:28px 0; gap:28px }
+  .scope article { border-top:1px solid #cbddec; padding-top:16px }
+  .scope h3 { font-size:22px; margin:8px 0; color:#102c50 }
+  .scope p { color:#45617e; max-width:72ch; margin:0 }
+  .scope a { display:inline-block; background:#164dc3; color:white; border-radius:8px; padding:14px 18px; font-size:15px; font-weight:700; text-decoration:none }
+  .scope a:hover { background:#0e37a2 }
+  @media(max-width:760px){.examples{grid-template-columns:1fr}}
+</style>

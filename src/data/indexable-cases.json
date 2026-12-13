@@ -323,6 +323,170 @@
       "open": "Deschide Anomaly Ticket"
     }
   },
+  "/cases/public-platforms/banki/": {
+    "image": "/images/cases/portfolio/banki.jpg",
+    "imageWidth": 1344,
+    "imageHeight": 852,
+    "product": "https://banki.alfarank.com/",
+    "playable": true,
+    "ru": {
+      "title": "Маршрут банок — браузерная 3D-игра для промоакций",
+      "summary": "Выбейте все банки за десять ударов. На сотне карт мы показываем, как менять задачу, сохраняя простое управление.",
+      "tags": [
+        "3D",
+        "Физика столкновений",
+        "Промоигра"
+      ],
+      "challenge": [
+        "Как игрок управляет ударом",
+        "Положение фишки задаёт точку старта. Направление и длина движения пальца или мыши определяют траекторию и силу. От борта можно попасть в банку за преградой."
+      ],
+      "method": [
+        "Что можно сделать для бренда",
+        "Можем превратить вашу упаковку в игровые объекты, собрать стол в цветах кампании и связать финал партии с выдачей промокода. Для запуска с упаковки достаточно напечатать QR-код со ссылкой."
+      ],
+      "result": [
+        "Попробуйте удар от борта",
+        "Выберите точку на линии, оттяните синюю фишку назад и отпустите. Попробуйте выбить несколько банок одним ударом."
+      ],
+      "alt": "Синяя фишка на стартовой линии и банки на игровом столе",
+      "caption": "Стартовая позиция на игровом столе.",
+      "cta": "Обсудить промоигру",
+      "open": "Открыть игру в новой вкладке"
+    },
+    "en": {
+      "title": "Can Route — a 3D browser game for promotions",
+      "summary": "Clear the cans in ten shots. Across 100 boards we change the puzzle while keeping the same drag and release gesture.",
+      "tags": [
+        "3D",
+        "Collision physics",
+        "Brand games"
+      ],
+      "challenge": [
+        "One gesture, two decisions",
+        "Choose a starting point on the line. The direction and length of your drag set the angle and power. Bounce the puck off a rail to reach a hidden can."
+      ],
+      "method": [
+        "A game for your campaign",
+        "We can turn your packaging into game pieces, design boards around your products and offer a discount code after the final shot. A QR code on the pack can take customers straight to the game."
+      ],
+      "result": [
+        "Try a bank shot",
+        "Drag the blue puck back and release it. Try to clear two cans at once. The game interface is in Russian."
+      ],
+      "alt": "Blue puck and cans on a 3D board",
+      "caption": "The board before the first shot.",
+      "cta": "Discuss a promotional game",
+      "open": "Open game in a new tab"
+    },
+    "ro": {
+      "title": "Traseul dozelor — joc 3D pentru campanii promoționale",
+      "summary": "Scoate toate dozele de pe masă din zece lovituri. Am creat 100 de mese cu obstacole diferite și același gest de control.",
+      "tags": [
+        "3D",
+        "Fizica ciocnirilor",
+        "Joc promoțional"
+      ],
+      "challenge": [
+        "Un singur gest",
+        "Alegi punctul de plecare pe linie. Direcția și lungimea mișcării stabilesc unghiul și forța. Poți folosi manta mesei pentru a ajunge la o doză aflată după un obstacol."
+      ],
+      "method": [
+        "Un joc pentru campania ta",
+        "Putem transforma ambalajul în piesă de joc, crea mese în culorile mărcii și oferi un cod de reducere la final. Un cod QR pe ambalaj poate deschide direct jocul."
+      ],
+      "result": [
+        "Încearcă o lovitură cu ricoșeu",
+        "Trage discul albastru înapoi și eliberează-l. Încearcă să scoți două doze dintr-o lovitură. Interfața jocului este în rusă."
+      ],
+      "alt": "Discul albastru și dozele pe masa de joc",
+      "caption": "Masa înainte de prima lovitură.",
+      "cta": "Discută un joc promoțional",
+      "open": "Deschide jocul într-o filă nouă"
+    }
+  },
+  "/cases/public-platforms/port07/": {
+    "image": "/images/cases/portfolio/port07.jpg",
+    "imageWidth": 1120,
+    "imageHeight": 760,
+    "product": "https://port07.alfarank.com/",
+    "playable": true,
+    "ru": {
+      "title": "Порт 07 — рабочая смена в браузерной 3D-игре",
+      "summary": "Управляйте погрузкой контейнеров и следите за сохранностью груза. В конце смены видно, как ваши действия повлияли на оплату.",
+      "tags": [
+        "3D",
+        "Логистика",
+        "Игровое обучение"
+      ],
+      "challenge": [
+        "Как игра объясняет ошибку",
+        "Попробуйте переключиться с общего вида на камеру над грузом. Так легче оценить положение контейнера. Если груз повредится при посадке, в расчёте за смену появится удержание."
+      ],
+      "method": [
+        "Как применить это в обучении",
+        "Для склада или производства можем воссоздать рабочее место по вашим материалам. Вместе с мастером определим порядок операций, добавим подсказки для первой попытки и разбор ошибок для самостоятельной работы."
+      ],
+      "result": [
+        "Примите первую смену",
+        "Нажмите «Подача груза». Дождитесь, пока кран подведёт контейнер к ячейке, затем опустите и отпустите груз."
+      ],
+      "alt": "Тягач подаёт контейнер под портовый кран",
+      "caption": "Первая смена в контейнерном терминале.",
+      "cta": "Обсудить 3D-тренажёр",
+      "open": "Открыть игру в новой вкладке"
+    },
+    "en": {
+      "title": "Port 07 — a working shift in a 3D browser game",
+      "summary": "Load containers and protect the cargo. We linked crane controls, cargo damage and pay so players can see the cost of a rough landing.",
+      "tags": [
+        "3D",
+        "Logistics",
+        "Game-based learning"
+      ],
+      "challenge": [
+        "Learning to operate the crane",
+        "The crane lines up the first container for you. Switch to the overhead view to judge the landing. Over ten shifts players take control and face heavier loads, crosswinds and night work."
+      ],
+      "method": [
+        "Training for your team",
+        "We can model a workstation from your photos and plans. With your supervisor we can define each step, guide the first attempt and explain mistakes after an independent run."
+      ],
+      "result": [
+        "Start your first shift",
+        "Select “Подача груза” to call the truck. Wait for the crane to position the container, then lower and release it. The controls are in Russian."
+      ],
+      "alt": "A truck delivers a container to a dockside crane",
+      "caption": "First shift at the container terminal.",
+      "cta": "Discuss a training simulation",
+      "open": "Open game in a new tab"
+    },
+    "ro": {
+      "title": "Port 07 — o tură de lucru într-un joc 3D în browser",
+      "summary": "Încarcă containerele și protejează marfa. Am legat manevrele macaralei de starea mărfii și de plata pentru tură. Jucătorul vede cât îl costă o aterizare dură.",
+      "tags": [
+        "3D",
+        "Logistică",
+        "Învățare prin joc"
+      ],
+      "challenge": [
+        "Primele manevre",
+        "Macaraua poziționează primul container. Schimbă perspectiva pentru a vedea de sus unde va ajunge marfa. Pe parcursul celor zece ture preiei controlul și lucrezi cu sarcini grele, pe vânt lateral și noaptea."
+      ],
+      "method": [
+        "Instruirea echipei",
+        "Putem recrea postul de lucru pe baza fotografiilor și a planurilor. Împreună cu responsabilul de tură stabilim pașii, introducem indicații la prima încercare și explicăm greșelile după exercițiu."
+      ],
+      "result": [
+        "Începe prima tură",
+        "Apasă „Подача груза” pentru a chema camionul. Așteaptă ca macaraua să poziționeze containerul, apoi coboară-l și eliberează-l. Comenzile sunt în rusă."
+      ],
+      "alt": "Camionul aduce un container sub macara",
+      "caption": "Prima tură la terminalul de containere.",
+      "cta": "Discută un simulator 3D",
+      "open": "Deschide jocul într-o filă nouă"
+    }
+  },
   "/cases/public-platforms/terra-return/": {
     "image": "/images/cases/terra-return-guest-colony.jpg",
     "portfolio": "https://freelancehunt.com/showcase/work/terra-return-brauzernaya-strategiya-na/2111738.html",
