@@ -2,9 +2,9 @@
 import Layout from "@/layouts/Layout.astro";
 import SystemIcon from "@/components/SystemIcon.astro";
 import { landingOffers } from "@/data/landing";
+import { leadChannels } from "@/lib/lead-search-attribution";
 
 const statuses = ["new", "reviewed", "contacted", "qualified", "proposal", "won", "lost", "spam", "archived"];
-const channels = ["direct", "referral", "campaign", "paid", "partner"];
 const locales = ["en", "ru", "ro"];
 const priorities = ["low", "medium", "high"];
 const responseSlas = ["overdue", "due_soon", "on_track", "touched", "closed"];
@@ -91,7 +91,7 @@ const formVariants = ["quick-intake", "start-project", "partner-program", ...lan
         <span>Channel</span>
         <select name="channel" data-lead-filter-channel>
           <option value="">All channels</option>
-          {channels.map((channel) => <option value={channel}>{channel}</option>)}
+          {leadChannels.map((channel) => <option value={channel}>{channel}</option>)}
         </select>
       </label>
 
@@ -802,6 +802,7 @@ const formVariants = ["quick-intake", "start-project", "partner-program", ...lan
             ${items
               .map((row) => {
                 const total = Number(row.total || 0);
+                const verified = Number(row.verified_conversion_count || 0);
                 const active = Number(row.active_count || 0);
                 const contacted = Number(row.contacted_count || 0);
                 const qualified = Number(row.qualified_or_better_count || 0);
@@ -817,7 +818,7 @@ const formVariants = ["quick-intake", "start-project", "partner-program", ...lan
                   <div class="lead-desk__partner-source">
                     <div>
                       <strong>${escapeHtml(row[labelKey] || "unknown")}</strong>
-                      <span>${escapeHtml(total)} leads / ${escapeHtml(active)} active / ${escapeHtml(contacted)} contacted</span>
+                      <span>${escapeHtml(total)} leads / ${escapeHtml(verified)} verified / ${escapeHtml(active)} active / ${escapeHtml(contacted)} contacted</span>
                     </div>
                     <time>${compactDate(row.latest_created_at)}</time>
                     <p>${escapeHtml(qualified)} qualified+ (${escapeHtml(qualifiedRate)}) / ${escapeHtml(proposal)} proposal / ${escapeHtml(won)} won / ${escapeHtml(lost)} lost / avg ${escapeHtml(average)}</p>

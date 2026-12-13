@@ -110,6 +110,14 @@ only when `conversion_recorded_at` is still empty. Only a verified response
 pushes `verified_lead_submit` to the data layer. Missing cookies, copied URLs,
 mismatched IDs, and replays do not emit the conversion event.
 
+Known search-engine arrivals use the `organic` channel. For up to 30 minutes,
+the current browser tab can carry the search origin and original landing path
+through internal navigation. The browser stores neither the search query nor
+the referrer's full URL. Explicit paid and partner attribution take precedence.
+Lead Desk and CSV support the `organic` channel filter. The source performance
+report counts verified leads separately using D1 `conversion_recorded_at`.
+This channel does not retroactively reclassify historical referrals.
+
 Supporting funnel events:
 
 - `cta_click`

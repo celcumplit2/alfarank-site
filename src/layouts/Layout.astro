@@ -453,12 +453,19 @@ const structuredData = JSON.stringify([
           const params = new URLSearchParams(window.location.search);
           const firstParam = (keys) => keys.map((key) => params.get(key)).find(Boolean) || "";
           const partnerRef = () => firstParam(["partner_ref", "partner", "ref", "affiliate", "affiliate_id"]);
+          const organicEntry = () => {
+            const { organicLeadLanding, organicLeadReferrer, organicLeadExpires } = document.documentElement.dataset;
+            if (organicLeadLanding && organicLeadReferrer && Number(organicLeadExpires) > Date.now()) {
+              return { landing: organicLeadLanding, referrer: organicLeadReferrer };
+            }
+          };
           const inferLeadChannel = () => {
             if (params.get("lead_channel")) return params.get("lead_channel");
             if (partnerRef() || params.get("offer") === "partner-program") return "partner";
             const medium = (params.get("utm_medium") || "").toLowerCase();
             if (["cpc", "ppc", "paid", "paid-search", "paid-social", "display"].includes(medium)) return "paid";
             if (params.get("utm_source")) return "campaign";
+            if (organicEntry()) return "organic";
             if (document.referrer) return "referral";
             return "direct";
           };
@@ -470,15 +477,16 @@ const structuredData = JSON.stringify([
               params.get("form") ||
               (lpMatch ? `lp:${lpMatch[1]}` : "") ||
               (landingOffer === "quick-intake" || landingOffer === "partner-program" ? landingOffer : "");
+            const organic = inferLeadChannel() === "organic" ? organicEntry() : undefined;
             return {
               path: window.location.pathname,
               lead_id: params.get("lead_id") || "",
               source_path: params.get("source_path") || `${window.location.pathname}${window.location.search}`,
-              landing_page: params.get("landing_page") || params.get("lp") || (lpMatch ? window.location.pathname : ""),
+              landing_page: organic?.landing || params.get("landing_page") || params.get("lp") || (lpMatch ? window.location.pathname : ""),
               landing_offer: landingOffer,
               form_variant: formVariant,
               locale: params.get("locale") || pageLocale,
-              referrer: document.referrer || "",
+              referrer: organic?.referrer || document.referrer || "",
               lead_channel: inferLeadChannel(),
               partner_ref: partnerRef(),
               utm_source: params.get("utm_source") || "",
@@ -490,15 +498,21 @@ const structuredData = JSON.stringify([
           };
 
           const formValue = (form, name) => form.querySelector(`[name='${name}']`)?.value || "";
+          const organicFormEntry = (form) => {
+            if (formValue(form, "partner_ref") || formValue(form, "landing_offer") === "partner-program"
+              || formValue(form, "utm_source") || formValue(form, "utm_medium")
+              || ["paid", "partner", "campaign"].includes(formValue(form, "lead_channel"))) return;
+            return organicEntry();
+          };
           const formContext = (form) => ({
             form: form.getAttribute("data-conversion-form") || "tracked-form",
             source_path: formValue(form, "source_path") || campaignContext().source_path,
-            landing_page: formValue(form, "landing_page") || campaignContext().landing_page,
+            landing_page: organicFormEntry(form)?.landing || formValue(form, "landing_page") || campaignContext().landing_page,
             landing_offer: formValue(form, "landing_offer") || campaignContext().landing_offer,
             form_variant: formValue(form, "form_variant") || form.getAttribute("data-conversion-form") || campaignContext().form_variant,
             locale: formValue(form, "locale") || campaignContext().locale,
-            referrer: formValue(form, "referrer") || campaignContext().referrer,
-            lead_channel: formValue(form, "lead_channel") || campaignContext().lead_channel,
+            referrer: organicFormEntry(form)?.referrer || formValue(form, "referrer") || campaignContext().referrer,
+            lead_channel: organicFormEntry(form) ? "organic" : formValue(form, "lead_channel") || campaignContext().lead_channel,
             partner_ref: formValue(form, "partner_ref") || campaignContext().partner_ref,
             project_type: formValue(form, "project_type"),
             desired_output: formValue(form, "desired_output"),
@@ -2074,6 +2088,11 @@ const structuredData = JSON.stringify([
         }
 
       })();
+    </script>
+    <script>
+      import { captureOrganicLead } from "@/scripts/capture-organic-lead";
+
+      if (document.documentElement.dataset.analyticsEnabled === "true") captureOrganicLead();
     </script>
   </body>
 </html>
