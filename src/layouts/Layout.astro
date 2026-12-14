@@ -15,6 +15,7 @@ import {
 } from "@/data/i18n";
 import type { Locale } from "@/data/i18n";
 import globalStylesUrl from "@/styles/global.css?url";
+import publicLightStylesUrl from "@/styles/public-site-light.css?url";
 
 type Props = {
   title?: string;
@@ -41,11 +42,13 @@ const {
   structuredData: pageStructuredData = [],
   bodyClass,
   fullWidth = false,
-  headerTheme = "dark"
+  headerTheme
 } = Astro.props;
 
 const siteUrl = Astro.site ?? new URL("https://alfarank.com");
 const basePath = stripLocaleFromPath(Astro.url.pathname);
+const usePublicLight = !fullWidth && !/^\/(access|internal|lead-desk|projects|sales|saltedge)(?:\/|$)/.test(basePath);
+const useStudioImage = usePublicLight && /^\/(cases|news|solutions|technologies)(?:\/|$)/.test(basePath);
 const canonicalPath = localizePath(basePath, locale);
 const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
 const imageUrl = new URL(image, siteUrl).toString();
@@ -122,6 +125,7 @@ const structuredData = JSON.stringify([
     <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href={globalStylesUrl} />
+    {usePublicLight && <link rel="stylesheet" href={publicLightStylesUrl} />}
     <meta property="og:site_name" content="AlfaRank" />
     <meta property="og:locale" content={localeOg[locale]} />
     <meta property="og:type" content={ogType} />
@@ -142,7 +146,7 @@ const structuredData = JSON.stringify([
     {turnstileSiteKey && <script is:inline async defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>}
     <title>{pageTitle}</title>
   </head>
-  <body class={bodyClass}>
+  <body class:list={[bodyClass, usePublicLight && "public-site-light"]} data-public-backdrop={useStudioImage ? "studio" : undefined}>
     {useGtm && (
       <noscript>
         <iframe
@@ -153,10 +157,10 @@ const structuredData = JSON.stringify([
         ></iframe>
       </noscript>
     )}
-    {!fullWidth && <LiquidBackground />}
+    {!fullWidth && !usePublicLight && <LiquidBackground />}
     <div class:list={["site-shell", fullWidth && "site-shell--full-width"]}>
       <slot name="header">
-        <SiteHeader locale={locale} alternateLocales={activeAlternateLocales} theme={headerTheme} />
+        <SiteHeader locale={locale} alternateLocales={activeAlternateLocales} theme={headerTheme ?? (usePublicLight ? "light" : "dark")} />
       </slot>
       <main id={fullWidth ? "main" : undefined}>
         <slot />
