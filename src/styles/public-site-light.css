@@ -163,18 +163,38 @@ html:has(> .public-site-light) {
   color: var(--text);
 }
 
-.public-site-light :is(.field input, .field textarea, .field select, .ar-select__button,
-  .ar-select__menu, .ar-select__option) {
+.public-site-light :is(.field input, .field textarea, .field select, .ar-select__button, .ar-native-select__button,
+  .ar-select__menu, .ar-native-select__menu, .ar-select__option, .ar-native-select__option) {
   color: var(--text);
   border-color: var(--line-dark);
-  background-color: var(--site-control);
+  background: var(--site-control);
 }
 
 .public-site-light :is(.field input, .field textarea)::placeholder {
   color: var(--faint);
 }
 
-.public-site-light :is(.field input, .field textarea, .field select, .ar-select__button):focus-visible {
+.public-site-light :is(.ar-select__value, .ar-native-select__value) {
+  color: inherit;
+}
+
+.public-site-light :is(.ar-select__button, .ar-native-select__button)::after {
+  border-color: var(--blue);
+  filter: none;
+}
+
+.public-site-light :is(.ar-select__menu, .ar-native-select__menu) {
+  transition-property: opacity, transform;
+}
+
+.public-site-light :is(.ar-select__option, .ar-native-select__option):is(:hover, :focus-visible, .is-selected) {
+  color: var(--text);
+  border-color: var(--line-hover);
+  background: var(--pearl-soft);
+}
+
+.public-site-light :is(.field input, .field textarea, .field select, .ar-select__button, .ar-native-select__button,
+  .ar-select__option, .ar-native-select__option):focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 2px;
 }
