@@ -1,0 +1,40 @@
+Sketchfab · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+Scout — шасси XORG, корпус Predator, панели Yellow Heavy Robot, элемент крыши Walker Robot 422.
+Shooter — ходовая XORG, корпус Sci-Fi Infantry combat vehicle.
+Изменены масштаб, компоновка и окраска. Авторские права на детали сохраняются у их создателей.
+
+XORG / Sci-FiBuggy — Vijaysarathi
+https://sketchfab.com/3d-models/sci-fibuggy-1941c0860a2945719f3cf1971b54201e
+Predator LTA — Vijaysarathi
+https://sketchfab.com/3d-models/predator-lta-military-vehicle-93e430f5279e4139ab82e6aa791f2157
+Sci-Fi Infantry combat vehicle — Dim Bagautdinov
+https://sketchfab.com/3d-models/sci-fi-infantry-combat-vehicle-58054ae4535042639bbb489e1b952909
+Yellow Heavy Robot 8K — Martark (@adyatttt)
+https://sketchfab.com/3d-models/yellow-heavy-robot-8k-downloadable-8fe08c70a9e1479e8d35d47e68b15afc
+Walker Robot 422 — Dmitry Shark
+https://sketchfab.com/3d-models/walker-robot-422-637f76f7b5ea4d8aac02593c54f5532f
+Defender, Support и Siege также содержат детали mech TL-22 от Comrade1280
+https://sketchfab.com/3d-models/mech-tl-22-2694c68765aa4f67ab81a259ff39d654
+
+Three.js
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

@@ -1,0 +1,1 @@
+const meta=[{"f":"scout","len":9490520,"tri":136248,"bytes":5790044},{"f":"shooter","len":11231320,"tri":182788,"bytes":5309623},{"f":"defender","len":8619588,"tri":137345,"bytes":5092550},{"f":"support","len":4896912,"tri":78924,"bytes":3360419},{"f":"siege","len":31476408,"tri":853834,"bytes":17928965}];

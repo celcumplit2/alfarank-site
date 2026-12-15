@@ -1,0 +1,83 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://alfarank.com/hangar/"><title>3D-ангар</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100dvh;overflow:hidden;color:#ecf1f6;font-family:Arial,sans-serif;background:radial-gradient(ellipse at 50% 40%,#647280,#27313d 55%,#0d1219 92%)}canvas{display:block;touch-action:none;cursor:grab;width:100%;height:100%}canvas:active{cursor:grabbing}header,footer,nav,#tools{position:fixed;display:flex;align-items:center}header{top:0;left:0;right:0;padding:22px 3vw;justify-content:flex-end}button,a{font:inherit;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border:1px solid #ffffff36;background:#111924aa;border-radius:7px;text-decoration:none}button:hover,a:hover,.on{background:#ffffff20;border-color:white}#tools{position:static;gap:8px;font-size:13px}main{position:absolute;top:6%;bottom:18%;width:100%}aside{position:fixed;left:3vw;top:14%;pointer-events:none}h1{font-size:clamp(30px,4vw,70px);letter-spacing:-2px;margin:6px 0;text-transform:uppercase}small{font:12px monospace;letter-spacing:1px;color:#c2cfda}nav{bottom:5%;left:50%;transform:translateX(-50%);gap:10px;width:min(92%,950px);justify-content:center}nav button{display:flex;flex:1;min-width:0;gap:9px;padding:6px;font-size:14px;font-weight:bold;justify-content:flex-start;text-align:left}nav button.active{border-color:#ff644c;box-shadow:inset 0 -2px #f6422a;background:#27323e}img{width:49%;height:clamp(50px,8vh,83px);border-radius:4px;object-fit:cover}footer{bottom:1.2%;width:100%;justify-content:center;font-size:12px;color:#aabac9}#msg{position:absolute;top:49%;width:100%;text-align:center;pointer-events:none;font:15px monospace}#info{font-size:14px;color:#c2cfda} @media(max-width:850px){nav button{flex-direction:column;font-size:11px}img{width:100%;height:44px}header{padding:10px}#tools{font-size:11px;gap:3px}button,a{padding:7px}aside{top:9%}main{top:15%}footer{font-size:10px}}@media(max-height:590px){nav button img,footer,aside small{display:none}nav button{justify-content:center}nav{bottom:2%}main{bottom:9%}aside{top:19%}}
+#fire.on,#move.on{border-color:#ff694f;background:#812f26}@media(max-width:720px){#tools{width:100%;justify-content:center;font-size:clamp(8px,2.35vw,12px);flex-wrap:wrap}#tools>*{padding:7px 4px}footer{display:none}}
+.credits{position:fixed;left:3vw;top:22px;border:none;background:none;font-size:12px;padding:10px 0;color:#cfdae4}
+@media(max-width:850px){.credits{top:auto;bottom:1%;left:50%;transform:translateX(-50%);padding:3px;font-size:11px}footer{display:none}nav{bottom:6%}}
+@media(max-height:590px){nav{bottom:7%}.credits{bottom:0;top:auto;left:50%;transform:translateX(-50%);font-size:10px;padding:2px}footer{display:none}}
+@media(max-width:540px){aside{top:10%}nav button{font-size:10px;padding:3px}nav{gap:4px}#info{font-size:12px}}
+</style><main></main><header><div id=tools><button id=move aria-pressed=false>Движение</button><button id=fire aria-pressed=false title="Показать стрельбу (F)">Огонь</button><button id=spin>Вращение</button><button id=reset>Сброс</button><button id=full>На весь экран</button><a id=download download>↓ GLB</a></div></header><a class="credits" href="credits.txt" target="_blank" rel="noopener">Авторы · CC BY 4.0</a><aside><small id=role></small><h1></h1><span id=info></span></aside><div id=msg>Подготовка 3D…</div><nav></nav><footer>Левая кнопка — вращение　 ·　 Колесо — масштаб　 ·　 Правая — сдвиг　 ·　 1–5 — выбор　 ·　 Пробел — движение　 ·　 F — огонь</footer>
+<script src="models.js"></script><script src="motion.js"></script><script src="effects.js"></script><script type=module>
+let $=s=>document.querySelector(s),main=$('main'),msg=$('#msg'),nav=$('nav');
+let T=await import('./three.js'),{GLTFLoader}=await import('./loader.js'),scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.01,200),r=new T.WebGLRenderer({alpha:true,antialias:true});
+r.setPixelRatio(Math.min(devicePixelRatio,1.6));r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.09;main.append(r.domElement);
+let lights=[[5,9,4,2.45,0xffefdd],[-7,3,1,1.8,0xb5d9ff],[3,6,-6,3.4,0xd8eaff]];for(let [x,y,z,i,c] of lights){let l=new T.DirectionalLight(c,i);l.position.set(x,y,z);scene.add(l)}
+scene.add(new T.HemisphereLight(0xf5faff,0x788397,1.05));
+let pixels=new Float32Array(512*256*4);for(let y=0;y<256;y++)for(let x=0;x<512;x++){let k=(y*512+x)*4,v=.16+.43*(y/256)+(y>145&&y<188&&x%170<82?2.65:0)+(y>212?1.3:0);pixels.set([v,v*1.04,v*1.12,1],k)}
+let env=new T.DataTexture(pixels,512,256,T.RGBAFormat,T.FloatType);env.mapping=T.EquirectangularReflectionMapping;env.needsUpdate=true;scene.environment=env;
+let labels=['Scout','Shooter','Defender','Support','Siege'],roles=['Разведчик','Стрелок','Защитник','Поддержка','Осадная машина'],current=0,model,active=false,dirty=true,yaw,pitch,distance,panX,panY,seq=0,spin=false;
+function home(){yaw=current==2?.48:.68;pitch=[.36,.31,.19,.57,.36][current];distance=(current==2?9.9:8.6)*Math.max(1,1.47/cam.aspect);panX=panY=0;dirty=true}
+function resize(){const w=main.clientWidth,h=main.clientHeight;if(!w||!h)return;cam.aspect=w/h;cam.updateProjectionMatrix();r.setSize(w,h,false);home()}new ResizeObserver(resize).observe(main);resize();
+let pose,elapsed=0,last=0,moving=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const move=$('#move');
+function toggleMotion(on){
+ moving=on;move.classList.toggle('on',on);move.setAttribute('aria-pressed',String(on));
+ last=0;elapsed=0;dirty=true;
+}
+toggleMotion(moving);move.onclick=()=>toggleMotion(!moving);
+const fx=window.terraFX(T,r),fire=$('#fire');
+let firing=false;
+fire.onclick=()=>{
+ firing=!firing;fire.classList.toggle('on',firing);
+ fire.setAttribute('aria-pressed',String(firing));dirty=true;last=0;
+};
+function draw(now=performance.now()){
+ if(!model||(!dirty&&!spin&&!moving&&!firing))return;
+ const dt=last?Math.min(.08,Math.max(0,(now-last)/1000)):0;last=now;
+ if(moving)elapsed+=dt;
+ pose(moving?elapsed:null);fx.frame(current,dt,firing);
+ if(spin)yaw+=dt*.36;cam.position.set(distance*Math.sin(yaw)*Math.cos(pitch),distance*Math.sin(pitch),distance*Math.cos(yaw)*Math.cos(pitch));cam.lookAt(0,0,0);cam.translateX(panX);cam.translateY(panY);r.render(scene,cam);dirty=false}r.setAnimationLoop(draw);
+function free(o){if(!o)return;scene.remove(o);o.children[0]?.userData.release?.();o.traverse(m=>{if(!m.isMesh)return;m.geometry.dispose();for(let mat of [].concat(m.material)){for(let t of Object.values(mat))if(t?.isTexture){t.dispose();t.image?.close?.()}mat.dispose()}})}
+let waiting=false;
+async function choose(i){
+ current=i;let ticket=++seq;
+ [...nav.children].forEach((b,j)=>b.classList.toggle('active',i==j));
+ $('h1').textContent=labels[i];$('#role').textContent='0'+(i+1)+'  /  '+roles[i].toUpperCase();let a=meta[i];
+ $('#info').textContent=a.tri.toLocaleString('ru')+' треугольников  ·  '+Math.round(a.bytes/1e6)+' МБ';
+ const dl=$('#download');if(dl.href)URL.revokeObjectURL(dl.href);dl.removeAttribute('href');dl.style.opacity=.45;dl.download=a.f+'.glb';msg.textContent='Загрузка…';
+ if(waiting)return;waiting=true;
+ try{
+ while(true){
+  ticket=seq;i=current;a=meta[i];fx.detach();free(model);pose=null;model=null;r.clear();
+  const res=await fetch(a.f+'.bin');
+  if(!res.ok)throw Error('HTTP '+res.status);
+  const reader=res.body.pipeThrough(new DecompressionStream('gzip')).getReader();
+  let bytes=new Uint8Array(a.len),pos=0;
+  while(true){
+   const {done,value}=await reader.read();
+   if(done)break;
+   if(ticket!==seq){await reader.cancel();break}
+   bytes.set(value,pos);pos+=value.length;
+   msg.textContent='Загрузка '+Math.floor(100*pos/a.len)+'%';
+  }
+  if(ticket===seq&&pos!==a.len)throw Error('Incomplete GLB');
+  if(ticket!=seq)continue;
+  msg.textContent='Подготовка материалов…';let g=(await new GLTFLoader().register(parser=>{parser.textureLoader=new T.TextureLoader(parser.options.manager);return {name:'LocalTextures'}}).parseAsync(bytes.buffer,'')).scene;if(ticket===seq){dl.href=URL.createObjectURL(new Blob([bytes],{type:'model/gltf-binary'}));dl.style.opacity=1}bytes=null;
+  if(ticket!=seq){free(g);continue}
+  let box=new T.Box3().setFromObject(g,true),size=box.getSize(new T.Vector3()),center=box.getCenter(new T.Vector3());pose=window.terraRig(T,g,i);fx.attach(g.children[0]);elapsed=last=0;g.position.sub(center);model=new T.Group();model.add(g);model.scale.setScalar(4/Math.max(size.x,size.y,size.z));scene.add(model);home();draw();msg.textContent='';break
+ }
+ }catch(e){console.error(e);msg.textContent='Ошибка загрузки. Выберите модель ещё раз.'}finally{waiting=false}
+}
+labels.forEach((l,i)=>{let b=document.createElement('button');b.innerHTML='<img alt="" src="'+meta[i].f+'.webp">'+l;b.onclick=()=>choose(i);nav.append(b)});
+$('#reset').onclick=home;$('#spin').onclick=()=>{$('#spin').classList.toggle('on',spin=!spin)};$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();document.onfullscreenchange=()=>$('#full').textContent=document.fullscreenElement?'Свернуть':'На весь экран';
+let c=r.domElement,pointers=new Map(),gap=()=>{let [a,b]=[...pointers.values()];return Math.hypot(a.x-b.x,a.y-b.y)},zoom=d=>{distance=T.MathUtils.clamp(d,1.3,48);dirty=true};
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);pointers.set(e.pointerId,e)};
+c.onpointermove=e=>{let p=pointers.get(e.pointerId);if(!p)return;let d=pointers.size==2?gap():0;pointers.set(e.pointerId,e);if(d)return zoom(distance*d/Math.max(1,gap()));let x=e.x-p.x,y=e.y-p.y;if(e.buttons===2){panX-=x*distance*.00085;panY+=y*distance*.00085}else{yaw-=x*.009;pitch=T.MathUtils.clamp(pitch+y*.008,-1.56,1.56)}dirty=true};
+c.onpointerup=c.onpointercancel=e=>pointers.delete(e.pointerId);c.onwheel=e=>{e.preventDefault();zoom(distance*Math.exp(e.deltaY*.001))};c.oncontextmenu=e=>e.preventDefault();c.ondblclick=home;window.onkeydown=e=>{if(e.code==='KeyF'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){if(!e.repeat)fire.click();return}if(e.code==='Space'){e.preventDefault();if(!e.repeat)move.click();return}if(/^[1-5]$/.test(e.key))choose(+e.key-1);if(e.key=='ArrowRight')choose((current+1)%5);if(e.key=='ArrowLeft')choose((current+4)%5)};
+choose(1)
+</script></html>
+
+
+
+
+
