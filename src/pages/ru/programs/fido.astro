@@ -1,0 +1,20 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import SiteFooterBand from "@/components/SiteFooterBand.astro";
+import ProductLeadForm from "@/components/ProductLeadForm.astro";
+import content from "../../../programs/fido.html?raw";
+import "@/styles/home-landing.css";
+import "@/styles/product-landing.css";
+---
+<Layout title="FIDO — из макета Figma в страницу для сайта | AlfaRank" description="Посмотрите, как FIDO переносит макет в HTML, сравнивает страницу с оригиналом и готовит выпуск для сайта." locale="ru" alternateLocales={["ru"]} bodyClass="home-landing product-page" headerTheme="light" fullWidth>
+  <link rel="stylesheet" href="/program-assets/fido.css" />
+  <article id="top" class="fido-site" data-no-translate set:html={content}/>
+  <section id="contact" class="product-band product-ice product-contact-band">
+    <div class="product-shell product-contact"><div><h2>Обсудим ваш макет</h2><p>Пришлите ссылку на Figma, примерный объём и адрес сайта, если он уже работает.</p></div>
+      <ProductLeadForm offer="fido" locale="ru" product="FIDO" projectType="fido" submitLabel="Отправить заявку" />
+    </div>
+  </section>
+  <SiteFooterBand />
+  <script is:inline src="/program-assets/fido-0.js" defer></script>
+  <script is:inline src="/program-assets/fido-1.js" defer></script>
+</Layout>

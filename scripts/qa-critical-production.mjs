@@ -99,7 +99,11 @@ for (const pathname of [
   const caseDetailPaths = paths.filter((route) => /^\/cases\/[^/]+\/[^/]+\/$/.test(route.replace(/^\/(ro|ru)/, "")));
   const unapprovedCases = caseDetailPaths.filter((route) => !approvedCasePaths.has(route));
   const missingCases = [...approvedCasePaths].filter((route) => !caseDetailPaths.includes(route));
-  const nonCaseCount = paths.length - caseDetailPaths.length;
+  const programs = JSON.parse(await readFile(new URL("../src/data/program-pages.json", import.meta.url), "utf8"));
+  const programPaths = new Set(programs.map(({href}) => href));
+  const publishedPrograms = paths.filter(route => route.startsWith("/ru/programs/"));
+  check("Sitemap lists all approved programs", publishedPrograms.length === programPaths.size && publishedPrograms.every(route => programPaths.has(route)), "Unexpected or missing program routes.");
+  const nonCaseCount = paths.length - caseDetailPaths.length - publishedPrograms.length;
   check("Sitemap stays within the curated crawl set", nonCaseCount <= 200, `Sitemap advertises ${nonCaseCount} non-case URLs.`);
   check("Sitemap excludes unapproved detailed cases", unapprovedCases.length === 0, `Sitemap advertises unapproved detailed cases: ${unapprovedCases.join(", ")}.`);
   check("Sitemap includes approved detailed cases", missingCases.length === 0, `Sitemap omits approved detailed cases: ${missingCases.join(", ")}.`);

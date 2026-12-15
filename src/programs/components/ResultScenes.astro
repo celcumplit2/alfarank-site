@@ -1,0 +1,59 @@
+---
+import './result-scenes.css';
+const {program:p} = Astro.props;
+const source='/series-media/';
+---
+<section class:list={['product-band','result-section','result-'+p.type]} id="result" aria-labelledby="result-title">
+<div class="product-shell">
+{p.type==='sales'&&<>
+ <header class="result-head"><h2 id="result-title">Как выглядит рабочая подсказка</h2><p>У менеджера остаётся весь контекст ответа: что спросил клиент, откуда пришли данные и что ещё нужно проверить.</p></header>
+ <div class="sales-ledger">
+  <div class="sales-ledger-dialog"><span>Фрагмент учебного звонка</span><p>«Есть билет Кишинёв — Рим на пятницу? Сколько стоит?»</p><p>«Нашёл рейс в 10:20. Проверю актуальную цену и наличие мест перед бронированием».</p></div>
+  <article class="sales-ledger-answer"><h3>Что увидит сотрудник</h3><dl><div><dt>Запрос</dt><dd>Кишинёв → Рим, пятница, цена и наличие</dd></div><div><dt>Данные</dt><dd>Вариант 10:20 взят из учебного каталога</dd></div><div><dt>Перед подтверждением</dt><dd>Сверить текущие места и тариф в источнике</dd></div></dl></article>
+ </div>
+</>}
+{p.type==='furniture'&&<>
+ <header class="result-head"><h2 id="result-title">Каталог получает модель, цех получает данные</h2><p>Эти результаты используются по-разному. Для каталога нужна визуальная модель товара, для производства — согласованный обмен с мебельной программой.</p></header>
+ <div class="furniture-evidence">
+  <figure><img src={source+'mobila-moldova-product.jpg'} width="1200" height="780" alt="Кадр каталога проекта Mobila Moldova" loading="lazy"/><figcaption>Рабочий материал проекта Mobila Moldova</figcaption></figure>
+  <div class="furniture-drawing"><strong>220</strong><span>моделей за 1,5 часа в конкретном каталожном прогоне</span><dl><div><dt>Модель</dt><dd>Пропорции и дополняемые габариты</dd></div><div><dt>Передача</dt><dd>Согласованная структура для импорта</dd></div><div><dt>Раскрой</dt><dd>Отдельный этап в мебельной системе</dd></div></dl></div>
+ </div>
+</>}
+{p.type==='graphics'&&<>
+ <header class="result-head"><h2 id="result-title">Как выбирается композиция</h2><p>Один структурированный бриф может дать несколько вариантов. Движок оценивает соответствие данным и оформлению, затем проверяет геометрию выбранной сцены перед выгрузкой.</p></header>
+ <div class="infographic-plate">
+  <div class="infographic-brief"><h3>Бриф</h3><p>Показать клиенту, как проходит выездная чистка. Три этапа, короткие подписи, один следующий шаг.</p></div>
+  <figure><img src={source+'infographic-example.webp'} width="1440" height="800" alt="Учебный результат: инфографика из трёх этапов выездной чистки" loading="lazy"/><figcaption>Учебная памятка для клиента · открыть в разделе форматов</figcaption></figure>
+  <aside><h3>Перед экспортом</h3><p>Проверить размеры, отсутствие переполнения и читаемость блоков.</p><a href="#formats">Открыть форматы примера</a><p><a href="https://www.linkedin.com/posts/andrei-alfarank_generating-one-polished-infographic-is-mostly-activity-7494989840103424000-_IYy" target="_blank" rel="noopener">Описание рабочего конвейера ↗</a></p></aside>
+ </div>
+</>}
+{p.type==='video'&&<>
+ <header class="result-head"><h2 id="result-title">Один формат, разные ролики</h2><p>Параметры утверждаются для всей серии. В каждом новом ролике меняются объект, фотографии и текст, а ритм и оформление сохраняются.</p></header>
+ <div class="video-cuts">
+  <figure><img src={source+'vidorix-bristol.webp'} width="1000" height="668" alt="Рабочий материал видеопримера Bristol" loading="lazy"/><figcaption>Реальный пример Bristol, отдельный от учебной раскадровки</figcaption></figure>
+  <ol><li><h3>Утвердить подачу</h3><p>Голос, оформление, длина и порядок крупных планов.</p></li><li><h3>Собрать новый объект</h3><p>Подставить материалы и проверить имена, подписи и порядок.</p></li><li><h3>Принять результат</h3><p>Проверить кадры и голос, затем подготовить материалы к использованию.</p></li></ol>
+ </div>
+</>}
+{p.type==='qa'&&<>
+ <header class="result-head"><h2 id="result-title">Десять ошибок могут оказаться одним кластером</h2><p>Так произошло в опубликованном примере WOW QA. Два ожидания не выполнились на пяти конфигурациях одного маршрута. Сводка объединила симптомы, а исходные наблюдения оставила видимыми.</p></header>
+ <div class="qa-evidence">
+  <div class="qa-tally"><strong>10</strong><span>сбоев в конкретном прогоне</span><strong>1</strong><span>кластер на одном маршруте</span></div>
+  <div class="qa-env"><h3>Где повторилось</h3><details open><summary>Браузеры на компьютере</summary><p>Desktop Chrome и Desktop WebKit.</p></details><details><summary>Мобильные конфигурации</summary><p>iPhone 14, iPhone SE и Pixel 7.</p></details><p>Кластер указывает, что проверять дальше. Причину инженер подтверждает по диагностическим материалам.</p><a href="https://www.linkedin.com/pulse/wow-qa-failed-test-useful-when-produces-exact-andrew-celcumplit-iua1f" target="_blank" rel="noopener">Разбор этого прогона ↗</a></div>
+ </div>
+</>}
+{p.type==='ads'&&<>
+ <header class="result-head"><h2 id="result-title">Решение по кампании видно от начала до конца</h2><p>Ключевые фразы могут давать похожие обращения и разный итог в CRM. Посмотрите, на какие данные опирается решение в каждой строке.</p></header>
+ <div class="ads-ledger-scroll" role="region" aria-label="Сравнение рекламных связок" tabindex="0"><table class="ads-ledger"><thead><tr><th>Запрос</th><th>Заявка</th><th>Подтверждённая продажа</th><th>Решение</th></tr></thead><tbody><tr><th scope="row">Кухни недорого</th><td>Есть</td><td>Оплата ещё не найдена</td><td>Проверить поисковые запросы и посадочную страницу</td></tr><tr><th scope="row">Кухня под размер с монтажом</th><td>Есть</td><td>Заказ оплачен</td><td>Сохранить связку и проверить доступный бюджет</td></tr></tbody></table></div>
+ <p class="result-note">Учебный разбор. Бюджет и статус кампании остаются внутри демонстрации.</p>
+</>}
+{p.type==='language'&&<>
+ <header class="result-head"><h2 id="result-title">Ваши ошибки становятся планом занятий</h2><p>Посмотрите, что даёт один короткий разговор. Выдержка из аудита остаётся темой беседы, а ошибка в реплике задаёт следующее упражнение.</p></header>
+ <div class="language-notes">
+  <article><h3>Из документа</h3><blockquote lang="en">Several pages load slowly on mobile.</blockquote><p>Задача на беседу — объяснить значение проблемы клиенту.</p></article>
+  <article><h3>Из разговора</h3><p lang="en"><del>The pages loads slowly.</del><br/><ins>The pages load slowly.</ins></p><p>Тренер фиксирует согласование подлежащего и глагола.</p></article>
+  <article><h3>К следующему уроку</h3><p>Повторить ту же конструкцию на других словах из аудита: <span lang="en">images, scripts, redirects</span>.</p><a href="#demo">Открыть упражнение ↗</a></article>
+ </div>
+</>}
+</div>
+</section>
+

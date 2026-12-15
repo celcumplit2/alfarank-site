@@ -1,0 +1,240 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import ProductHero from "@/components/ProductHero.astro";
+import SiteFooterBand from "@/components/SiteFooterBand.astro";
+import ProductLeadForm from "@/components/ProductLeadForm.astro";
+import hero from "@/assets/products/portfolio/bella-desktop.webp";
+import "@/styles/home-landing.css";
+import "@/styles/product-landing.css";
+import "../../../programs/bella.css";
+
+const proof = "/program-assets/bella-editor-poster.jpg";
+const editorDemo = "/program-assets/bella-editor-demo.html";
+const styles = [
+  ["Шаблон", "Выберите готовую основу. Редактор применит её оформление к собранным блокам."],
+  ["Стиль по URL", "Укажите страницу сайта как ориентир. В этом примере применяем подготовленный цвет и оформление услуги."],
+  ["Вручную", "Настройте цвета и оформление блоков сами. В примере виден вариант с тёплым акцентом."]
+];
+const compare = [
+  { topic: "Состав страницы", answers: [
+    "Собрать строку из текста, графика и расчёта. Состав и порядок блоков видны в редакторе Windows.",
+    "Собрать секции и колонки на визуальном холсте Designer либо начать с созданной ИИ структуры.",
+    "Собрать секции из контейнеров и виджетов в визуальном редакторе WordPress."
+  ]},
+  { topic: "Оформление", answers: [
+    "Готовый шаблон, визуальный ориентир по URL или ручное оформление.",
+    "Начать с шаблона или темы, затем настроить оформление в Designer.",
+    "Использовать шаблон, настройки стилей сайта либо оформление отдельных виджетов."
+  ]},
+  { topic: "Расчёт", answers: [
+    "Положить расчёт рядом с текстом и графиком. Проверить ввод и ответ на собранной странице.",
+    "Встроить калькулятор, HTML или JavaScript через Code Embed. Подключить и проверить логику расчёта.",
+    "Добавить расчёт виджетом с собственным кодом или через HTML-поле формы. Подключить логику к полям."
+  ]},
+  { topic: "У команды перед выпуском", answers: [
+    "Проверить страницу в Desktop и Mobile 390, выбрать сохранение HTML, ZIP с ресурсами или доступный способ размещения.",
+    "Проверить расчёт и опубликованную версию. Опубликовать через Webflow либо подготовить экспорт, если он доступен в рабочем пространстве.",
+    "Проверить мобильный вид и работу расчёта, затем опубликовать страницу на сайте WordPress."
+  ]}
+];
+---
+
+<Layout
+  title="Bella Desktop — сборка лендингов из блоков | AlfaRank"
+  description="Bella Desktop для Windows помогает собрать лендинг из блоков, оформить его и проверить мобильный вид. Попробуйте пример страницы услуги с калькулятором."
+  image={proof}
+  locale="ru"
+  alternateLocales={["ru"]}
+
+  bodyClass="home-landing product-page bella-review"
+  fullWidth
+  headerTheme="light"
+>
+  <article class="bella-page" data-no-translate>
+    <div class="bella-opening" data-bella-opening>
+      <ProductHero
+        eyebrow="Bella Desktop · редактор для Windows"
+        headline="Соберите"
+        headlineEnd="свой лендинг"
+        description="Сложите текст, график и калькулятор в одну страницу. Примените оформление, проверьте мобильный вид и подготовьте страницу к размещению."
+        image={hero}
+        imageAlt="Блоки страницы рядом с десктопным и мобильным предпросмотром"
+        primary={{ href: "#contact", label: "Попробовать редактор" }}
+        secondary={{ href: "#example", label: "Проверить калькулятор" }}
+      />
+      <div class="bella-hero-demo" data-bella-hero-demo hidden>
+        <div class="bella-hero-stage" aria-hidden="true">
+          <div class="bella-hero-screen"><span class="bella-hero-title">Чистка мебели с выездом</span><span class="bella-hero-line"></span></div>
+          <div class="bella-hero-modules">
+            <span class="bella-hero-module intro">Описание</span>
+            <span class="bella-hero-module graph"><i></i><i></i><i></i><b>График</b></span>
+            <span class="bella-hero-module quote"><b>Расчёт</b><small>2 дивана</small><strong>1 940 MDL</strong></span>
+          </div>
+        </div>
+        <div class="bella-hero-tabs" role="group" aria-label="Этапы сборки лендинга">
+          <button type="button" data-hero-stage="0" aria-pressed="true">Блоки</button>
+          <button type="button" data-hero-stage="1" aria-pressed="false">Страница</button>
+          <button type="button" data-hero-stage="2" aria-pressed="false">На телефоне</button>
+        </div>
+        <p class="bella-hero-caption" data-hero-caption>Текст, график и калькулятор готовы к сборке.</p>
+      </div>
+    </div>
+
+    <section id="example" class="product-band product-white bella-example" aria-labelledby="example-title">
+      <div class="product-shell">
+        <div class="product-head">
+          <h2 id="example-title">Что видит клиент на странице услуги</h2>
+          <p class="product-lead">На учебном лендинге выездной химчистки выбор мебели, количества и срочности сразу меняет сумму. Тарифы условные.</p>
+        </div>
+        <div class="bella-demo-window">
+          <header class="bella-browser"><span aria-hidden="true"><i></i><i></i><i></i></span><p>Учебная страница · Чистка мебели с выездом</p></header>
+          <div class="bella-live-layout">
+            <div class="bella-service">
+              <p class="bella-demo-caption">Выездная химчистка</p>
+              <h3>Чистая мебель без поездки в мастерскую</h3>
+              <p>Сразу узнайте ориентир по стоимости выезда. Выберите вид мебели и количество предметов, а расчёт покажет состав суммы.</p>
+            </div>
+            <form class="bella-calculator" id="bella-calculator" aria-label="Калькулятор выездной химчистки">
+              <label for="bella-kind">Что почистить</label>
+              <select id="bella-kind" data-native-select name="item">
+                <option value="sofa">Диван</option><option value="chair">Кресло</option><option value="mattress">Матрас</option>
+              </select>
+              <label for="bella-count">Количество <output id="bella-count-value" for="bella-count">2</output></label>
+              <input id="bella-count" name="count" type="range" min="1" max="6" step="1" value="2" />
+              <label class="bella-rush" for="bella-rush"><input id="bella-rush" name="rush" type="checkbox" /> Срочный выезд</label>
+            </form>
+            <div class="bella-receipt" aria-live="polite" aria-atomic="true">
+              <span>Ориентир по стоимости</span>
+              <strong id="bella-total">1 940 MDL</strong>
+              <div class="bella-cost-rail" aria-hidden="true"><i id="bella-rail-service"></i><i id="bella-rail-trip"></i><i id="bella-rail-rush" hidden></i></div>
+              <dl>
+                <div><dt>Работа</dt><dd id="bella-service-cost">1 700 MDL</dd></div>
+                <div><dt>Выезд</dt><dd id="bella-trip-cost">240 MDL</dd></div>
+                <div id="bella-rush-row" hidden><dt>Срочность</dt><dd id="bella-rush-cost">0 MDL</dd></div>
+              </dl>
+              <a class="bella-example-link" data-intent-choice="build" href="#contact">Заказать страницу с расчётом ↗</a>
+            </div>
+          </div>
+        </div>
+        <noscript><p>Пример расчёта без JavaScript. Два дивана по 850 MDL и выезд 240 MDL дают 1 940 MDL. Срочность добавляет 25% к стоимости работ.</p></noscript>
+      </div>
+    </section>
+
+    <section id="build" class="product-band product-dark bella-workshop" aria-labelledby="build-title">
+      <div class="product-shell">
+        <div class="product-head">
+          <h2 id="build-title">Как собирается этот лендинг</h2>
+          <p class="product-lead">В Bella Desktop вы управляете строками и блоками, а затем проверяете ту страницу, которую передадите на выпуск.</p>
+        </div>
+        <div class="bella-workshop-grid" data-workshop data-workshop-step="0" data-style-mode="1" data-preview-width="desktop">
+          <div class="bella-workbench">
+            <div class="bella-workbench-brief"><span>Страница услуги</span><strong>Чистка мебели с выездом</strong></div>
+            <div class="bella-workbench-row" aria-label="Блоки учебного лендинга">
+              <div class="bella-brick brick-copy"><b>Текст</b><p>Объясняет услугу</p><i></i><i></i></div>
+              <div class="bella-brick brick-chart"><b>График</b><p>Показывает состав суммы</p><span><i></i><i></i><i></i></span></div>
+              <div class="bella-brick brick-calc"><b>Расчёт</b><p>Реагирует на параметры</p><strong data-demo-total>1 940 MDL</strong></div>
+            </div>
+            <div class="bella-release" data-ship="html" hidden>
+              <div><span>Из Bella Desktop</span><strong data-release-title>HTML и ресурсы</strong></div>
+              <div class="bella-release-track" aria-hidden="true"><i></i></div>
+              <div><span>На выходе</span><strong data-release-target>Файл или ZIP для размещения</strong></div>
+            </div>
+          </div>
+          <div class="bella-work-controls">
+            <div class="bella-work-tabs" role="group" aria-label="Шаги сборки">
+              <button type="button" aria-pressed="true" data-work-step="0">Строка</button>
+              <button type="button" aria-pressed="false" data-work-step="1">Оформление</button>
+              <button type="button" aria-pressed="false" data-work-step="2">Предпросмотр</button>
+              <button type="button" aria-pressed="false" data-work-step="3">Размещение</button>
+            </div>
+            <div class="bella-stage-description" data-work-panel="0">
+              <h3>Три блока в одной строке</h3><p>Текст объясняет услугу, график показывает части суммы, калькулятор принимает ввод. На телефоне эта же строка становится вертикальной.</p>
+              <a class="product-link" href="#example">Посмотреть расчёт ↗</a>
+            </div>
+            <div class="bella-stage-description" data-work-panel="1" hidden>
+              <h3>Три режима оформления</h3>
+              <div class="bella-work-tabs bella-options" aria-label="Способ оформления">
+                {styles.map(([label], i) => <button type="button" data-style-option={String(i)} aria-pressed={String(i === 1)}>{label}</button>)}
+              </div>
+              <p data-style-copy aria-live="polite">{styles[1][1]}</p>
+            </div>
+            <div class="bella-stage-description" data-work-panel="2" hidden>
+              <h3>Проверка до выпуска</h3>
+              <div class="bella-work-tabs bella-options" aria-label="Ширина предпросмотра">
+                <button type="button" aria-pressed="true" data-preview-option="desktop">Desktop 1440</button><button type="button" aria-pressed="false" data-preview-option="mobile">Mobile 390</button>
+              </div>
+              <p data-preview-copy>На компьютере смысловые блоки остаются в одной строке.</p>
+            </div>
+            <div class="bella-stage-description" data-work-panel="3" hidden>
+              <h3>Два пути размещения</h3>
+              <div class="bella-work-tabs bella-options" aria-label="Способ выпуска">
+                <button type="button" aria-pressed="true" data-release-option="html">HTML / ZIP</button><button type="button" aria-pressed="false" data-release-option="site">Папка сайта</button>
+              </div>
+              <p data-release-copy>Сохраните HTML или ZIP с ресурсами и передайте пакет на размещение.</p>
+            </div>
+          </div>
+        </div>
+        <noscript><p class="bella-fallback-text">Соберите строку, выберите шаблон, оформление по URL или ручное. Проверьте Desktop и Mobile 390. Для выпуска сохраните HTML/ZIP либо используйте доступное размещение в папке сайта.</p></noscript>
+      </div>
+    </section>
+
+    <section id="video" class="product-band product-ice bella-video" aria-labelledby="editor-title">
+      <div class="product-shell">
+        <div class="product-head">
+          <h2 id="editor-title">Попробуйте редактор Bella Desktop</h2>
+          <p class="product-lead">Выберите блок слева, поменяйте порядок или включите Mobile 390. В круговой схеме можно переключать этапы и смотреть, что проверить на каждом из них.</p>
+        </div>
+        <figure class="bella-editor">
+          <iframe src={editorDemo} loading="lazy" title="Интерактивный пример Bella Desktop"></iframe>
+          <figcaption><span>В веб-демо можно менять композицию и режим просмотра. Команды записи файлов доступны в приложении Windows.</span><a href={editorDemo} target="_blank" rel="noopener">Открыть демо в отдельном окне ↗</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="comparison" class="product-band product-white bella-comparison" aria-labelledby="compare-title">
+      <div class="product-shell">
+        <div class="product-head"><h2 id="compare-title">Три пути к лендингу с расчётом</h2><p class="product-lead">Задача одинакова для всех: выпустить страницу услуги, дать клиенту изменить параметры и увидеть сумму до обращения.</p></div>
+        <div class="bella-compare-tabs" role="group" aria-label="Критерий сравнения">
+          {compare.map((row, i) => <button type="button" data-compare={String(i)} aria-pressed={String(i === 2)}>{row.topic}</button>)}
+        </div>
+        <div class="bella-compare-stage" aria-live="polite" aria-label="Ответы по одному критерию">
+          <article><h3>Bella Desktop</h3><p>{compare[2].answers[0]}</p></article>
+          <article><h3>Webflow</h3><p>{compare[2].answers[1]}</p><a href="https://help.webflow.com/hc/en-us/articles/33961332238611-Custom-code-embed">Документация Webflow ↗</a></article>
+          <article><h3>Elementor</h3><p>{compare[2].answers[2]}</p><a href="https://elementor.com/help/form-widget/">Документация Elementor ↗</a></article>
+        </div>
+        <noscript><style>.bella-page .bella-compare-tabs,.bella-page .bella-compare-stage,.bella-page .bella-work-tabs,.bella-page .bella-contact-choices{display:none}</style><table class="bella-fallback-compare"><thead><tr><th>Критерий</th><th>Bella Desktop</th><th>Webflow</th><th>Elementor</th></tr></thead><tbody>{compare.map(row => <tr><th scope="row">{row.topic}</th>{row.answers.map(answer => <td>{answer}</td>)}</tr>)}</tbody></table></noscript>
+        <script type="application/json" id="bella-compare-data" set:html={JSON.stringify(compare.map(row => row.answers))} is:inline></script>
+      </div>
+    </section>
+
+    <section id="contact" class="product-band product-ice product-contact-band bella-contact" aria-labelledby="contact-title">
+      <div class="product-shell product-contact-layout">
+        <div>
+          <p class="product-eyebrow">Bella Desktop</p>
+          <h2 id="contact-title">Редактор для команды или готовая страница</h2>
+          <p class="product-lead">Для студий и маркетинговых команд — доступ к редактору. Для бизнеса с конкретной задачей — разработка лендинга или калькулятора под ключ.</p>
+          <div class="bella-contact-choices" role="group" aria-label="Тип обращения">
+            <button type="button" data-intent="editor" aria-pressed="true"><strong>Попробовать редактор</strong><span>Укажите, какие страницы выпускаете регулярно.</span></button>
+            <button type="button" data-intent="build" aria-pressed="false"><strong>Заказать страницу или калькулятор</strong><span>Опишите услугу и логику расчёта.</span></button>
+          </div>
+        </div>
+        <div>
+          <fieldset class="bella-preview-form">
+            <ProductLeadForm
+              offer="bella-desktop"
+              product="Bella Desktop"
+              projectType="Попробовать редактор Bella Desktop"
+              submitLabel="Попробовать редактор"
+              requestTitle="Доступ к редактору"
+              commentPlaceholder="Какие страницы вы обычно собираете?"
+              locale="ru"
+            />
+          </fieldset>
+          
+        </div>
+      </div>
+    </section>
+  </article>
+  <script is:inline src="/program-assets/bella.js" defer></script>
+  <SiteFooterBand slot="footer" locale="ru" />
+</Layout>

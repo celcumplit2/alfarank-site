@@ -1,0 +1,123 @@
+---
+import PulseSlide from './PulseSlide.astro';
+import '../pdfka.css';
+const {program:p}=Astro.props;
+const parts=['Задача','Потери','Системы','Сайт','План','Границы','Условия'];
+const briefs=['Объясните, как связаны реклама, сайт и продажи.','Покажите, где теряется обращение с сайта.','Закончите планом работ на 90 дней.'];
+const notes=['Вместо перечня инструментов на обложку выносим путь клиента. Так директор сразу видит, какую часть бизнеса затронет проект.','Форма на сайте сообщает об отправке. В CRM сделки нет. Для встречи оставляем один проверяемый вопрос — на каком шаге потерялась заявка?','До 15-го дня проверяем исходные данные. К 45-му связываем каналы и CRM. До 90-го дня настраиваем регулярную проверку всей цепочки.'];
+const styles=[['Базовый','Готовый светлый шаблон для первой встречи.'],['По ссылке','Образец в палитре страницы Alfa Pulse. Здесь стиль подготовлен заранее.'],['Вручную','Крупная графика слева, текст справа. Выберите цвет акцента.']];
+const rows=[['Начать с материала','Надиктуйте задание или вставьте статью.','Вставьте текст или импортируйте веб-страницу.','Попросите Copilot собрать черновик из документа Word.'],['Задать стиль','Дайте ссылку на сайт как образец оформления. Текст для слайдов можно взять отдельно.','При импорте по URL сама страница служит источником содержания. Затем можно сменить тему.','Откройте презентацию с нужным оформлением и работайте в привычном редакторе.'],['Внести правку','Исправьте отдельную HTML-страницу до выпуска всех версий.','Измените содержимое нужной карточки.','Отредактируйте слайд в PowerPoint и сохраните файл для дальнейшей работы.']];
+---
+<article class="press program-page" data-no-translate>
+<section class="opening">
+<div class="product-shell spread">
+<div><div class="folio">SayToSlides &nbsp; / &nbsp; PDFKA</div>
+<h1>Быстро создавайте презентации <em>из текста или голосом</em></h1>
+<p>Вставьте статью или надиктуйте задачу. Выберите оформление, уточните детали на каждом слайде и выпустите презентацию в HTML, PDF или PowerPoint.</p>
+<div class="product-actions"><a class="product-button" href="#contact">Запросить доступ ↗</a><a class="product-link" href="#examples">Смотреть примеры ↓</a></div></div>
+<div class="mechanism" tabindex="0" role="group" aria-label="Слайды. Переключайте стрелками влево и вправо">
+<div class="fan">{[0,1,2].map(i=><div data-leaf={i}><PulseSlide i={i}/></div>)}</div>
+<div class="voice"><svg viewBox="0 0 80 46" aria-hidden="true">{Array.from({length:18},(_,i)=><rect x={i*4.4} y={22-Math.abs(17*Math.sin(i*.75))} width="2.7" height={4+Math.abs(34*Math.sin(i*.75))} style={'animation-delay:-'+i*.13+'s'}/>)}</svg>
+<span>{briefs[0]}</span></div>
+</div></div></section>
+<section id="examples" class="product-band"><div class="product-shell">
+<div class="folio">01 &nbsp; / &nbsp; Материал для встречи</div>
+<h2>Семь страниц предложения.<br/>Три слайда для директора.</h2>
+<p>В полном предложении Alfa Pulse есть технические детали и условия работы. На первой встрече важнее объяснить, куда уходят заявки и что изменится за три месяца. Выберите фрагмент задания и сравните его с исходником.</p>
+<div class="spread proof"><div class="brief">{briefs.map((b,i)=><button data-brief={i} aria-pressed={i===0}><small>0{i+1} &nbsp; / &nbsp; Лист {[1,2,5][i]}</small>{b}</button>)}<p id="note">{notes[0]}</p><a class="product-link" href="#studio">Править этот слайд ↓</a></div>
+<div class="proofs"><a id="original" href="/series-media/pulse-source/0-1920.webp" target="_blank" title="Открыть лист в полном размере"><img loading="lazy" alt="Исходное предложение Alfa Pulse, лист 1" width="1920" height="1079" src="/series-media/pulse-source/0-1920.webp"/></a>
+<div class="strip">{parts.map((part,i)=><button data-source={i} aria-pressed={i===0} aria-label={part}><img loading="lazy" alt="" width="360" height="202" src={'/series-media/pulse-source/'+i+'-360.webp'}/></button>)}</div>
+<a class="product-link" href="https://alfarank.com/offers/alfa-pulse/alfa-pulse-offer-ru.pdf" target="_blank">Открыть исходный PDF · 7 страниц ↗</a></div></div>
+</div></section>
+<section id="studio" class="product-band"><div class="product-shell">
+<div class="folio">02 &nbsp; / &nbsp; Попробуйте редактор</div>
+<h2>Какой слайд вы покажете на встрече?</h2>
+<p>Выберите лист, смените оформление или перепишите заголовок. Изменения останутся только на выбранном листе. Это учебный макет на основе предложения Alfa Pulse. Он работает в браузере без запуска PDFKA и обращения к ИИ.</p>
+<div class="spread work"><div>
+<div class="picks">{['Обложка','Проблема','План'].map((name,i)=><button data-pick={i} aria-pressed={i===0}>0{i+1} &nbsp;{name}</button>)}</div>
+<div class="board">{[0,1,2].map(i=><div data-page={i} hidden={i!==0}><PulseSlide i={i}/></div>)}</div>
+</div>
+<div class="inspector"><label>Заголовок слайда<input maxlength="34" id="headline" value="Alfa Pulse"/></label>
+{styles.map(([name,txt],i)=><button data-mode={i} aria-pressed={i===1}><b>{name}</b><span>{txt}</span></button>)}
+<label id="tint" hidden>Цвет акцента <input type="color" value="#005ccc"/></label>
+</div></div>
+</div></section>
+<section class="product-band output"><div class="product-shell"><div class="folio">03 &nbsp; / &nbsp; Выпуск</div>
+<h2>Одна правка во всех версиях</h2><p>Сначала SayToSlides собирает страницы в HTML. Проверьте текст, поля и переносы в редакторе. Из этой версии программа готовит файлы для разных способов показа.</p>
+<div class="delivery"><div><h3>HTML</h3>Откройте презентацию в браузере. В новой вкладке нажмите Ctrl+S или ⌘S, чтобы сохранить все три листа с графикой.<button class="product-button" id="save">Открыть три слайда ↗</button></div>
+<div><h3>PDF</h3>Передайте клиенту документ с фиксированной композицией. В примере выберите «Сохранить как PDF» в окне печати.<button class="product-button product-button-outline" id="print">Сохранить через печать</button></div>
+<div><h3>PowerPoint</h3>Для показа на встрече SayToSlides выпускает PPTX. В варианте с рендером в изображения каждый слайд остаётся цельной картинкой. Текст правят до экспорта в программе.</div></div></div></section>
+<section class="product-band evidence"><div class="product-shell spread">
+<div><div class="folio">04 &nbsp; / &nbsp; Проект Northstar Works</div><h2>Четыре страницы для одной рабочей встречи</h2>
+<p>Как собрать разрозненные еженедельные отчёты в одно предложение? В демонстрационном проекте PDFKA для вымышленной компании Northstar Works на обложку вынесли одну мысль — связать решения, ответственных и следующие шаги.</p>
+<p>Из структурированного задания получили четыре HTML-страницы. Каждую отрисовали в разрешении 2560 × 1440, проверили и собрали в PDF и PPTX. Справа на иллюстрации видна обложка из публикации автора.</p></div>
+<a href="/series-media/pdfka-published.jpg" target="_blank"><img loading="lazy" src="/series-media/pdfka-published.jpg" alt="Публикация PDFKA с обложкой Northstar Works" width="800" height="428"/></a></div></section>
+<section class="product-band"><div class="product-shell"><div class="folio">05 &nbsp; / &nbsp; Рабочий экран PDFKA</div><h2>Что проверить перед отправкой</h2>
+<p>В этом тестовом проекте три страницы. Под каждой миниатюрой автор видит результат проверки и может принять страницу, отправить её на исправление или оставить замечание. Откройте кадр, чтобы рассмотреть команды и текст.</p>
+<a class="screen" href="/series-media/pdfka-page-review.jpg" target="_blank"><img loading="lazy" src="/series-media/pdfka-page-review.jpg" width="1600" height="1200" alt="Постраничная проверка в приложении PDFKA для Windows. Открыть целиком"/></a>
+</div></section>
+<section class="product-band matrix" id="comparison"><div class="product-shell"><div class="folio">06 &nbsp; / &nbsp; Сравнение</div><h2>С чего удобнее начать?</h2><p>Если фирменный стиль уже есть на сайте, а содержание пока только в голове, в SayToSlides можно разделить эти задачи. Надиктуйте содержание и отдельно укажите страницу с нужным оформлением.</p>
+<table><thead><tr><th>Задача</th><th>SayToSlides</th><th>Gamma</th><th>PowerPoint с Copilot</th></tr></thead><tbody>{rows.map(([task,...cells])=><tr><th scope="row">{task}</th>{cells.map((c,i)=><td data-brand={['SayToSlides','Gamma','PowerPoint с Copilot'][i]}>{c}</td>)}</tr>)}</tbody></table>
+<small>Сценарии из справки &nbsp; <a href="https://help.gamma.app/en/articles/7838093-how-do-i-create-a-new-presentation-document-or-webpage-in-gamma">Gamma ↗</a> &nbsp; <a href="https://support.microsoft.com/en-us/microsoft-365-copilot/prepare-your-presentation-with-microsoft-365-copilot">Microsoft ↗</a></small></div></section>
+<section class="product-band"><div class="product-shell spread"><h2>До первой презентации</h2><div class="program-faq">{[...p.faq,['Какую часть работы выполняет ИИ?','SayToSlides использует OpenAI API для подготовки содержания и оформления. Автор проверяет формулировки и расположение элементов перед выпуском.'],['В каком формате отправить результат?','Для чтения подойдёт PDF, для браузера — HTML, для показа в PowerPoint — PPTX.']].map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
+<section id="contact" class="product-band product-ice program-section">
+<div class="product-shell program-contact"><div><h2>Попробовать на своём материале</h2><div class="program-intents">{p.intents.map(([key,label,hint],i)=><button type="button" data-intent={key} data-hint={hint} aria-pressed={i===0}><strong>{label}</strong><span>{hint}</span></button>)}</div></div><slot/></div></section>
+</article>
+<script is:inline define:vars={{briefs,notes}}>
+const $=s=>document.querySelector('.press '+s),all=s=>[...document.querySelectorAll('.press '+s)];
+const set=(key,n)=>all('[data-'+key+']').forEach((el,i)=>el.setAttribute('aria-pressed',i===n));
+const bind=(key,f)=>all('[data-'+key+']').forEach((el,i)=>el.onclick=()=>f(i));
+let current=0,frame=0;
+const sheets=all('.board .sheet'),head=$('#headline'),color=$('#tint input');
+function spin(i){
+ frame=i;all('[data-leaf]').forEach((l,j)=>l.dataset.level=(j-i+3)%3);
+ $('.voice span').textContent=briefs[i];
+}
+spin(0);
+$('.mechanism').onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();spin((frame+(e.key==='ArrowLeft'?2:1))%3)}};
+$('.mechanism').onclick=()=>spin((frame+1)%3);
+$('.mechanism').onfocus=()=>clearInterval(timer);
+$('.mechanism').onblur=play;
+new IntersectionObserver(([entry])=>entry.target.classList.toggle('running',entry.isIntersecting)).observe($('.delivery'));
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let timer;
+function play(){clearInterval(timer);if(!motion.matches&&!document.hidden&&$('.mechanism').getBoundingClientRect().bottom>0&&!$('.mechanism').matches(':hover,:focus'))timer=setInterval(()=>spin((frame+1)%3),4400)}
+new IntersectionObserver(play).observe($('.mechanism'));
+document.addEventListener('visibilitychange',play);motion.onchange=play;
+$('.mechanism').onpointerenter=e=>{if(e.pointerType==='mouse')clearInterval(timer)};$('.mechanism').onmouseleave=play;
+function source(i){
+ set('source',i);const a=$('#original');a.href=a.getAttribute('href').replace(/\d-1920/,i+'-1920');a.firstElementChild.src=a.href;a.firstElementChild.alt='Alfa Pulse · лист '+(i+1);
+}
+function choose(i){
+ current=i;set('pick',i);set('brief',i);source([0,1,4][i]);$('#note').textContent=notes[i];
+ all('[data-page]').forEach((p,j)=>p.hidden=j!==i);
+ head.value=sheets[i].querySelector('strong').textContent;
+ const mode=Number(sheets[i].dataset.theme||1);set('mode',mode);$('#tint').hidden=mode!==2;color.value=sheets[i].style.getPropertyValue('--accent')||'#005ccc';
+}
+bind('brief',choose);all('[data-brief]').forEach((b,i)=>{b.onfocus=()=>choose(i);b.onpointerenter=e=>{if(e.pointerType==='mouse')choose(i)}});bind('pick',choose);bind('source',source);
+bind('mode',i=>{sheets[current].dataset.theme=i;choose(current)});
+head.oninput=()=>{const s=sheets[current];s.querySelector('strong').textContent=head.value;s.classList.toggle('long',head.value.length>21)};
+color.oninput=()=>sheets[current].style.setProperty('--accent',color.value);
+function deck(){
+ return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Alfa Pulse</title><style>'+document.getElementById('paper-css').textContent+'body{background:#d4e3ef;margin:0} .sheet{margin:2vh auto;width:min(100vw,165vh);font-family:Arial,sans-serif}@page{size:320mm 180mm;margin:0}@media print{.sheet{margin:0;width:100%;break-inside:avoid;break-after:page;print-color-adjust:exact}.sheet:last-child{break-after:auto}}</style><body>'+sheets.map(s=>s.outerHTML).join('')+'</body></html>';
+}
+$('#save').onclick=()=>{const w=window.open('','_blank');if(w){w.document.write(deck());w.document.close();w.focus()}};
+$('#print').onclick=()=>{const w=window.open('','_blank');if(w){w.document.write(deck());w.document.close();w.focus();setTimeout(()=>w.print(),300)}};
+</script>
+<style is:inline id="paper-css">
+.sheet{container-type:inline-size;position:relative;overflow:hidden;aspect-ratio:16/9;background:radial-gradient(ellipse at 95% 40%,#145caa,transparent 65%),linear-gradient(110deg,#071c40,#003c82);color:white;box-sizing:border-box}
+.sheet:before{content:'';position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 104% 116%,transparent 0 2.4cqw,#87dfff26 2.45cqw 2.55cqw)}
+.sheet header,.sheet footer{position:absolute;left:6%;right:6%;font:bold 1.55cqw Arial;letter-spacing:.25cqw;color:inherit;background:none;display:flex;justify-content:space-between;padding:0}
+.sheet header{top:10%}.sheet footer{bottom:10%;font-size:1.25cqw}
+.sheet svg{position:absolute;width:46%;right:1%;top:5%;height:90%;overflow:visible;filter:drop-shadow(0 1cqw 1cqw #00194444)}
+.sheet .typeset{position:absolute;top:49%;transform:translateY(-50%);left:6%;width:48%;font:2.25cqw/1.35 Arial;overflow-wrap:anywhere;text-wrap:balance}
+.sheet strong{display:block;font:bold 5.7cqw/1.02 Arial;letter-spacing:-.23cqw;margin-bottom:2cqw;color:inherit}
+.sheet.long strong{font-size:3.85cqw}
+.sheet[data-theme="0"]{background:#f9fbff;color:#103561}
+.sheet[data-theme="0"]:before{background:linear-gradient(90deg,#0083ed 1%,transparent 1%)}
+.sheet[data-theme="2"]{background:linear-gradient(113deg,var(--accent,#005ccc) 40%,#f6fcff 40%);color:#10294a}
+.sheet[data-theme="2"] svg{right:56%;width:43%;color:white}
+.sheet[data-theme="2"] .typeset{left:48%}
+.sheet[data-theme="2"] header,.sheet[data-theme="2"] footer{left:48%}
+.sheet[data-theme="2"] strong{border-left:.7cqw solid var(--accent,#005ccc);padding-left:1cqw}
+</style>

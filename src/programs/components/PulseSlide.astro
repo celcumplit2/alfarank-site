@@ -1,0 +1,20 @@
+---
+const {i}=Astro.props;
+const titles=['Alfa Pulse','Где пропадают заявки','Первые 90 дней'];
+const subs=['От рекламного клика до сделки в CRM','Сверяем отправки форм с новыми сделками в CRM.','Сначала проверяем заявки, затем связываем системы и настраиваем контроль.'];
+---
+<div class="sheet" data-sheet={i}>
+ <header>ALFA  /  PULSE <span>0{i+1} — 03</span></header>
+ <div class="typeset"><strong>{titles[i]}</strong><div>{subs[i]}</div></div>
+ <svg viewBox="0 0 400 440" aria-hidden="true">
+ {i===0 && <g>{[3,2,1,0].map(j=><g transform={'translate(0 '+(j*63)+')'}>
+ <path d="M16 110 200 18 384 110v12L200 214 16 122Z" fill={['#4ebdff','#0077de','#084cbd','#021c68'][j]} stroke="#61cfff"/>
+ <path d="M16 110 200 18 384 110 200 202Z" fill={['#ddfaff','#6ecbff','#1468ea','#11347c'][j]} fill-opacity=".87" stroke="white" stroke-width="1.5"/>
+ {Array.from({length:15},(_,k)=><path d={'M'+(28+k*11)+' '+(110-k*5.5)+'l172 86'} fill="none" stroke="#fff" opacity=".32"/>)}
+ <path d="M146 110l54 -27 54 27 -54 27Z" fill={j===0?'#0075ed':'#cbfaff'}/>
+ </g>)}</g>}
+ {i===1 && <g>{Array.from({length:28},(_,j)=><ellipse cx="200" cy={87+j*10} rx={168-j*4.7} ry={63-j*1.7} fill={j%9===0?'#3d9dff':'none'} fill-opacity=".42" stroke="currentColor" opacity={j%9===0?1:.55}/>)}</g>}
+ {i===2 && <g transform="translate(200 220)">{Array.from({length:90},(_,j)=><path d={'M0 -'+(j<15?90:j<45?112:138)+'V-179'} transform={'rotate('+j*4+')'} stroke={j<15?'#26a9ff':j<45?'#508fff':'currentColor'} stroke-width="5"/>)}<text y="29" text-anchor="middle" font-size="94" fill="currentColor" font-weight="700">90</text></g>}
+ </svg>
+ <footer>{['КОММЕРЧЕСКОЕ ПРЕДЛОЖЕНИЕ','САЙТ   /   CRM','ПЛАН ВНЕДРЕНИЯ'][i]}</footer>
+</div>

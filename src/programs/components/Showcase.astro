@@ -1,0 +1,85 @@
+---
+const {program:p, hero=false}=Astro.props;
+const kind=p.type;
+const wave=Array.from({length:64},(_,i)=>12+Math.abs(Math.sin(i*8)*Math.cos(i*.17))*76);
+const pics=['Реклама','Товары','Объект','Отель','Авто'];
+const media='/series-media/';
+---
+{hero?<div class={'instrument inst-'+kind} data-instrument={kind} data-step="0">
+{kind==='sales'&&<>
+<div class="call-strip"><small>Учебный звонок &nbsp; / &nbsp; Кишинёв → Рим</small><b>«Какие рейсы есть в пятницу?»</b>
+<div class="voiceprint">{wave.map((h,i)=><i style={'height:'+h+'%;animation-delay:-'+i*.12+'s'}></i>)}</div></div>
+<div class="stub"><small>Каталог рейсов &nbsp; · &nbsp; ПТ</small><strong>RMO <span>✈</span> FCO</strong><b>10:20</b></div>
+<div class="prompt-slip"><small>Подсказка менеджеру</small><b>Есть рейс в 10:20. Сейчас уточню цену и наличие.</b></div>
+</>}
+{kind==='furniture'&&<>
+<div class="swatch"><div></div><small>Mobila Moldova · BRICO</small></div>
+<div class="cabinet-podium"><div class="casework">{['back','top','bottom','left','right','partition','rail','shelf','shelf s2','shelf s3','drawer','door','door other'].map(c=><i class={c}></i>)}</div></div><small class="caption">Учебная модель по мотивам шкафа BRICO</small>
+</>}
+{kind==='graphics'&&<>
+<div class="print-back"></div><div class="print-art"><small>Выездная чистка &nbsp; / &nbsp; Памятка</small><strong>Чистый диван<br/>за три шага</strong>
+<svg viewBox="0 0 410 190"><defs><linearGradient id="cloth" x2="1" y2="1"><stop stop-color="#b4f4fa"/><stop offset="1" stop-color="#0597bf"/></linearGradient></defs>
+<ellipse cx="206" cy="159" rx="169" ry="20" fill="#062444" opacity=".48"/>
+<path d="M83 125v38m245-38v38" stroke="#ffd493" stroke-width="12"/>
+<rect x="67" y="28" width="274" height="110" rx="30" fill="#02769e"/>
+{[76,208].map(x=><rect x={x} y="24" width="127" height="90" rx="20" fill="url(#cloth)"/>)}
+<rect x="55" y="100" width="300" height="48" rx="16" fill="#048bb8"/>
+<rect x="68" y="91" width="274" height="35" rx="14" fill="url(#cloth)"/>
+{[36,320].map(x=><rect x={x} y="72" width="53" height="77" rx="18" fill="url(#cloth)"/>)}
+<path d="M117 55l18 51 56-16-19-53Z" fill="#ffbd53"/>
+{[37,309,374].map((x,i)=><path d="M0 -21Q2 0 18 0Q0 3 0 20Q-3 0 -18 0Q0 -2 0 -21" fill="white" transform={'translate('+x+' '+[48,10,56][i]+')'}/>)}
+</svg>
+<div>{['Заявка','Выезд','Приёмка'].map((s,i)=><b>0{i+1}<span>{s}</span></b>)}</div></div>
+<div class="brief-note"><small>Задание</small>Показать путь клиента от заявки до приёмки.</div>
+</>}
+{kind==='video'&&<>
+<div class="cinema">{[0,1,3,4].map(i=><div style={'--at:'+i*25+'%'}></div>)}</div>
+<a class="phone-reel" href="#gallery" aria-label="Смотреть примеры VIDORIX"><div></div><b>▶</b></a>
+<div class="reel-code">BRISTOL &nbsp; / &nbsp; 9 : 16</div>
+</>}
+{kind==='qa'&&<>
+<div class="qa-layers">{['Chrome','WebKit','Mobile'].map((n,i)=><div style={'--n:'+i}><small>{n}</small><span></span><span></span><b>В корзину</b></div>)}</div>
+<div class="lens"><span>В корзину</span></div>
+<div class="defect"><small>Учебный пример &nbsp; / &nbsp; 390 px</small>Кнопка выходит за край →</div>
+</>}
+{kind==='ads'&&<>
+<svg viewBox="0 0 600 460" class="flowmap" aria-hidden="true"><defs><linearGradient id="stream"><stop stop-color="#1244bf"/><stop offset="1" stop-color="#00afbe"/></linearGradient></defs>
+{['M57 200C250 200 135 102 306 102S410 228 552 228','M57 200C250 200 135 309 306 309S410 228 552 228'].map((d,i)=><g><path d={d} fill="none" stroke="#183d73" stroke-width={i?38:62} opacity=".16" transform="translate(0 10)"/><path d={d} fill="none" stroke={i?'url(#stream)':'#a8c8e7'} stroke-width={i?38:62}/><path class="dispatch" d={d} fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 13"/></g>)}</svg>
+<div class="source-tag">Поиск</div><div class="money a"><small>Кухни недорого</small>Оплата не найдена</div><div class="money b"><small>Кухня с монтажом</small>Заказ оплачен ✓</div><div class="crm">CRM</div><small class="caption">Пример двух запросов · данные условные</small>
+</>}
+{kind==='language'&&<>
+<div class="audit"><small>SEO AUDIT &nbsp; / &nbsp; MOBILE</small><b>Several pages load slowly on mobile.</b><svg viewBox="0 0 300 82"><path d="M0 65L44 60 80 24 105 31 138 8 198 46 243 18 296 5V82H0" fill="#d0e9ff"/><path d="M0 65L44 60 80 24 105 31 138 8 198 46 243 18 296 5" fill="none" stroke="#1379df" stroke-width="4"/></svg></div>
+<div class="sentence" lang="en"><small>На встрече</small>The pages <del>loads</del> slowly.</div>
+<div class="correction" lang="en"><small>Попробуйте ещё раз</small>The pages <ins>load</ins> slowly.</div>
+</>}
+</div>:
+<div class={'workshop lab-'+kind} data-lab={kind} data-story={kind==='video'?JSON.stringify(p.states):undefined}>
+{kind==='sales'&&<>
+<div class="terminal"><small>Клиент · учебный звонок</small><h3>«Билет до Рима на пятницу. Сколько стоит и есть ли места?»</h3>
+<div class="split-actions">{['Расписание','Тарифы и места','Мест нет'].map((t,i)=><button data-choice={i}>{t}</button>)}</div></div>
+<div class="teleprompter"><small>Ответ источника</small><p data-read></p><small>Подсказка менеджеру</small><strong data-out></strong><p data-explain></p></div></>}
+{kind==='furniture'&&<>
+<div class="cabinet-podium"><div class="casework">{['back','top','bottom','left','right','partition','rail','shelf','shelf s2','shelf s3','drawer','door','door other'].map(c=><i class={c}></i>)}</div></div>
+<div class="spec"><small>Учебная конструкция · размеры условны</small><h3>Шкаф с двумя секциями</h3><label>Ракурс <input type="range" min="-75" max="75" value="-27" data-turn/></label>
+<label>Ширина <output data-read></output> <input type="range" min="900" max="1500" step="50" value="1200" data-width/></label>
+<div class="split-actions">{['Фасад','Внутри','Разобрать'].map((t,i)=><button data-choice={i}>{t}</button>)}</div><p data-out></p></div></>}
+{kind==='graphics'&&<>
+<div class="art-direct"><small>Учебный бриф &nbsp; / &nbsp; Выездная чистка</small><h3>Что должен понять клиент?</h3>
+<div class="split-actions">{['Порядок работ','Как часто','Из чего цена'].map((t,i)=><button data-choice={i}>{t}</button>)}</div><p data-explain></p></div>
+<div class="poster"><small>Чистка мебели &nbsp; / &nbsp; Памятка</small><h3 data-out></h3>
+<div data-panel="0" class="route-steps">{['Отправьте фото дивана','Согласуйте цену и выезд','Проверьте обивку'].map((t,i)=><b><i>0{i+1}</i>{t}</b>)}</div>
+<div data-panel="1" class="versus"><div><strong>Разово</strong>После ремонта или переезда. Выберите удобный день.</div><div><strong>По графику</strong>Для офиса или отеля. Закрепите время между сменами.</div></div>
+<div data-panel="2" class="ringdata"><i></i><div>60% &nbsp; Работа<br/>25% &nbsp; Средства<br/>15% &nbsp; Выезд<br/><small>Условные доли</small></div></div></div></>}
+{kind==='video'&&<>
+<div class="film-stock" role="img" aria-label="Кадр из галереи VIDORIX"><div></div><b data-out></b></div>
+<div><small>Учебная раскадровка · кадры из галереи</small><h3 data-read></h3><p data-explain></p><div class="split-actions">{pics.map((n,i)=><button data-choice={i}>{n}</button>)}</div><a class="product-link" href="#gallery">Посмотреть готовые ролики ↑</a></div></>}
+{kind==='qa'&&<>
+<div class="qa-sandbox"><div class="viewbox"><small>Магазин &nbsp; / &nbsp; Свет</small><div class="lamp"></div><h3>Светильник Halo</h3><div class="basket">В корзину</div></div></div>
+<div><label>Ширина макета &nbsp; <output data-read></output><input type="range" min="320" max="600" value="390" data-width/></label><div class="split-actions"><button data-choice="0">Исходный вид</button><button data-choice="1">После правки</button></div><h3 data-out></h3><p data-explain></p></div></>}
+{kind==='ads'&&<>
+<div class="bid"><small>Учебная кампания · суммы в евро</small><h3>Какой запрос окупился?</h3><label>Маржа с заказа до рекламы <output data-read></output><input type="range" min="30" max="250" step="10" value="140" data-width/></label><label>Оплата по запросу «Кухни недорого»</label><div class="split-actions"><button data-choice="0">Не получена</button><button data-choice="1">Подтверждена</button></div></div>
+<div class="profit">{['Кухни недорого','Кухня под размер с монтажом'].map((n,i)=><div><strong>{n}</strong><span>{i?'2 заявки · расход 80 €':'5 заявок · расход 120 €'}</span><div class="bar"><i></i></div><b></b></div>)}<p data-out></p></div></>}
+{kind==='language'&&<>
+<div class="lesson"><small>SEO audit &nbsp; / &nbsp; Собеседник</small><h3 lang="en">Why do these pages feel slow?</h3><p>Вы сказали</p><strong lang="en">The pages <del>loads</del> slowly.</strong><p>Слово pages во множественном числе. В Present Simple здесь нужен глагол без окончания -s.</p></div>
+<div class="exercise"><small data-read></small><h3 lang="en" data-task></h3><div class="split-actions"><button data-word="load">load</button><button data-word="loads">loads</button></div><p data-out aria-live="polite"></p><button class="next-word" hidden>Следующая фраза →</button></div></>}
+</div>}

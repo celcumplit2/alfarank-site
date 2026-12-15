@@ -1,0 +1,222 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import ProductHero from "@/components/ProductHero.astro";
+import "../../../programs/chess-dossier.css";
+import SiteFooterBand from "@/components/SiteFooterBand.astro";
+import ProductLeadForm from "@/components/ProductLeadForm.astro";
+import "@/styles/home-landing.css";
+import "@/styles/product-landing.css";
+import "../../../programs/chess-review.css";
+import "../../../programs/chess-fido-pass.css";
+import hero from "../../../programs/assets/chess-hero-cutout.webp";
+const studioReview = "/program-assets/studio-review.webp";
+---
+
+<Layout
+  title="Chess Companion — тренировка по своим шахматным партиям | AlfaRank"
+  description="Соберите сыгранные партии, разберите свои ошибки и потренируйтесь на тех позициях, которые возникли у вас за доской."
+  image={studioReview}
+  locale="ru"
+  alternateLocales={["ru"]}
+
+  bodyClass="home-landing product-page chess-review"
+  fullWidth
+  headerTheme="light"
+>
+  <article class="chess-page" data-no-translate>
+    <div class="chess-opening" data-chess-opening>
+      <ProductHero
+        eyebrow="Chess Companion"
+        headline="Ваши партии."
+        headlineEnd="Ваша тренировка."
+        description="Chess Companion сохраняет ваши партии с экрана или принимает PGN, разбирает ошибки и собирает персональную программу тренировок из ваших позиций."
+        image={hero}
+        imageAlt="Шахматный конь над тремя слоями доски"
+        primary={{ href: "#contact", label: "Запросить доступ" }}
+        secondary={{ href: "#training", label: "Попробовать позицию" }}
+      />
+      <div class="chess-hero-sequence" data-hero-sequence hidden>
+        <div class="chess-hero-scene-panel">
+          <div class="chess-hero-records" data-hero-records aria-hidden="true"><span>Партия с экрана</span><span>Архив PGN</span><span>История игрока</span></div>
+          <div class="chess-hero-mini-frame" data-hero-mini-frame hidden>
+            <div class="chess-hero-mini" data-hero-mini aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="chess-hero-tabs" role="group" aria-label="Состояния первого экрана">
+          <button type="button" data-hero-step="0" aria-pressed="true">Партии</button>
+          <button type="button" data-hero-step="1" aria-pressed="false">Разбор</button>
+          <button type="button" data-hero-step="2" aria-pressed="false">Упражнение</button>
+        </div>
+        <p class="chess-hero-stage-copy" data-hero-copy>Запись с экрана и PGN сходятся в истории ваших партий.</p>
+      </div>
+    </div>
+
+    <section class="product-band product-white chess-intake chess-flow" id="parties" aria-labelledby="parties-title">
+      <div class="product-shell">
+        <div class="product-head">
+          <h2 id="parties-title">Два способа собрать свои партии</h2>
+          <p class="product-lead">Новые партии можно записывать с экрана. Для уже сыгранных подойдёт PGN. В Студии оба источника открываются в общей истории.</p>
+        </div>
+        <div class="chess-import" data-import-root data-active="record">
+          <div class="chess-import-tracks" role="group" aria-label="Источник партий">
+            <button type="button" class="chess-branch" data-import="record" aria-pressed="true">
+              <span class="chess-branch-symbol" aria-hidden="true">▣</span>
+              <b>Наблюдение за доской</b><span>Во время партии с ботом Компаньон видит доску на основном экране и подтверждает распознанные ходы.</span>
+            </button>
+            <button type="button" class="chess-branch" data-import="pgn" aria-pressed="false">
+              <span class="chess-branch-symbol" aria-hidden="true">PGN</span>
+              <b>Импорт сыгранных партий</b><span>Откройте PGN-файл или вставьте текст партии. Студия также поддерживает явно запрошенный импорт публичных партий Chess.com и Lichess.</span>
+            </button>
+          </div>
+          <div class="chess-flow-lines" aria-hidden="true">
+            <svg viewBox="0 0 330 200" preserveAspectRatio="none">
+              <path class="chess-flow-wire" d="M0 46 H101 Q126 46 139 67 L162 94 Q176 110 201 110 H330"/>
+              <path class="chess-flow-wire" d="M0 158 H101 Q126 158 139 139 L162 121 Q176 110 201 110 H330"/>
+              <path class="chess-flow-signal record" pathLength="100" d="M0 46 H101 Q126 46 139 67 L162 94 Q176 110 201 110 H330"/>
+              <path class="chess-flow-signal pgn" pathLength="100" d="M0 158 H101 Q126 158 139 139 L162 121 Q176 110 201 110 H330"/>
+            </svg>
+          </div>
+          <div class="chess-archive">
+            <p class="product-eyebrow">Студия партии</p><h3>История игрока</h3>
+            <p id="chess-import-route" aria-live="polite">Остановите наблюдение. Последняя записанная партия откроется в Студии.</p>
+            <p class="chess-history-line"><span aria-hidden="true">●</span> <span id="chess-import-record">Записанная партия → разбор</span></p>
+          </div>
+        </div>
+        <p class="chess-import-note">Партии сохраняются локально. Разбор запускается после завершения записи.</p>
+      </div>
+    </section>
+
+    <section class="product-band product-ice chess-program" id="program" aria-labelledby="program-title">
+      <div class="product-shell">
+        <div class="product-head">
+          <h2 id="program-title">Что тренер собрал из ваших партий</h2>
+          <p class="product-lead">Позиция в очереди сохраняет связь с партией, стороной и номером хода. После попытки Студия показывает, что было сыграно, какое продолжение предлагает движок и когда вернуться к позиции.</p>
+        </div>
+        <div class="chess-program-grid">
+          <div class="chess-stack-stage" data-study-stage>
+            <div class="chess-stack">
+              <div class="chess-stack-layer chess-stack-history"><span>Партия</span><i aria-hidden="true"></i></div>
+              <div class="chess-stack-layer chess-stack-review"><span>Разбор</span><i aria-hidden="true"></i></div>
+              <div class="chess-stack-layer chess-stack-practice"><span>Упражнение</span><div class="chess-mini-board" id="chess-mini-board" aria-hidden="true"></div></div>
+            </div>
+            <div class="chess-stack-summary" aria-live="polite"><strong id="chess-study-title">Партия A · 24-й ход белых</strong><span id="chess-study-origin">Учебная партия с ошибкой Кh5</span></div>
+          </div>
+          <div class="chess-queue">
+            <h3>Откройте позицию из учебной подборки</h3>
+            <div class="chess-queue-list" role="group" aria-label="Партии учебной подборки">
+              <button type="button" class="chess-queue-item" data-study="0" aria-pressed="true"><span>24.</span><span><b>Кh5 · позиция к повторению</b><small>Партия A · белые · очередь тренировки Студии</small></span></button>
+              <button type="button" class="chess-queue-item" data-study="1" aria-pressed="false"><span>04.</span><span><b>Мат белыми в один ход</b><small>Партия B · учебная позиция «Время 3+0»</small></span></button>
+              <button type="button" class="chess-queue-item" data-study="2" aria-pressed="false"><span>02…</span><span><b>Мат чёрными в один ход</b><small>Партия C · учебная позиция «Время 3+0»</small></span></button>
+            </div>
+            <div class="chess-study-copy"><p id="chess-study-detail">Откройте тот же момент ниже. Сначала видно последствие Кh5, затем можно сыграть позицию заново.</p><a class="product-link" id="chess-study-open" href="#training">Открыть разбор этого хода ↓</a><button type="button" class="product-button product-button-small" id="chess-study-answer" hidden>Показать решение</button></div>
+          </div>
+        </div>
+        <div class="chess-profile-strip">
+          <div><h3>Что видно по набору партий</h3><p>Профиль считает ошибки, показывает повторяющиеся трудности и предлагает план. Для выводов в выбранном срезе нужно не меньше 10 партий и 100 своих подтверждённых ходов. Эта подборка из трёх учебных записей показывает связь позиции с партией.</p></div>
+          <div><h3>Когда появляется тренировка по времени</h3><p>В режиме «Время 3+0» Компаньон сопоставляет длительность хода с оценкой Stockfish и предлагает короткие упражнения на долгие и ошибочные решения. Для анализа времени нужны отметки часов в PGN.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="product-band product-dark chess-training" id="training" aria-labelledby="training-title">
+      <div class="product-shell">
+        <div class="product-head">
+          <h2 id="training-title">Сыграйте момент заново</h2>
+          <p class="product-lead">Учебная партия A, 24-й ход белых. Этот момент попал в очередь после разбора Stockfish. В упражнении ниже задача — найти конкретный приём, вилку с шахом.</p>
+        </div>
+        <div class="chess-training-grid">
+          <div class="chess-board-frame">
+            <div class="board-wrap">
+              <div class="board" id="board" role="group" aria-label="Интерактивная шахматная доска. Стрелки перемещают фокус, Enter выбирает поле."><div class="traces" aria-hidden="true"></div></div>
+              <noscript><style>.chess-page .board,.chess-page .analysis-tabs,.chess-page #exercise-action,.chess-page .compare-tabs{display:none}</style><p>Белые: король g1, ладья a1 и конь f4. Чёрные: король d8 и ферзь c7. В партии 24. Кh5 Фe5. Сильнее 24. Кe6+ с вилкой на короля и ферзя.</p></noscript>
+            </div>
+            <p class="board-note">Белые снизу. Доской можно пользоваться с клавиатуры.</p>
+          </div>
+          <div class="analysis-card">
+            <div class="analysis-tabs" role="group" aria-label="Состояние учебной позиции">
+              <button type="button" aria-pressed="true" data-state="position">Позиция</button>
+              <button type="button" aria-pressed="false" data-state="mistake">Ход в партии</button>
+              <button type="button" aria-pressed="false" data-state="try">Сделать ход</button>
+            </div>
+            <div class="analysis-content" aria-live="polite">
+              <span class="notation" id="notation">24. Ход белых</span>
+              <h3 id="move-title">Конь на f4</h3>
+              <p id="move-description">Чёрный король на d8, ферзь на c7. У белых есть возможность атаковать обе фигуры одним ходом.</p>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="product-button" id="exercise-action">Показать ход из партии</button>
+              <button type="button" class="product-button chess-hint" id="hint" hidden>Подсказка</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="product-band product-white chess-comparison" id="comparison" aria-labelledby="compare-title">
+      <div class="product-shell">
+        <div class="product-head">
+          <h2 id="compare-title">От своей партии к упражнению</h2>
+          <p class="product-lead">Одна задача для трёх инструментов: открыть сыгранную партию, найти ошибку, повторить ход и понять, что можно собрать из нескольких партий.</p>
+        </div>
+        <div class="compare-tabs" role="group" aria-label="Критерий сравнения">
+          <button type="button" aria-pressed="false" data-compare="0">Откуда партия</button>
+          <button type="button" aria-pressed="false" data-compare="3">Как найти ошибку</button>
+          <button type="button" aria-pressed="true" data-compare="1">Как тренироваться</button>
+          <button type="button" aria-pressed="false" data-compare="2">Работа с историей</button>
+        </div>
+        <div class="folio" aria-live="polite">
+          <article><h3>Chess Companion</h3><p>Возвращает к позиции из собственной партии и формирует упражнение на ход, который стоило проверить.</p></article>
+          <article><h3>Chess.com Game Review</h3><p>Выделяет ходы, которые можно улучшить. В режиме Retry можно заново попробовать ход.</p><a class="product-link" href="https://support.chess.com/en/articles/8584089-how-does-game-review-work">Как работает Game Review ↗</a></article>
+          <article><h3>Lichess</h3><p>После компьютерного анализа режим Learn from Your Mistakes предлагает снова сыграть ход в найденной позиции.</p><a class="product-link" href="https://lichess.org/page/blind-mode-tutorial">Подробнее о разборе ↗</a></article>
+        </div>
+        <noscript><div class="chess-static-compare"><h3>Откуда партия</h3><p>Chess Companion сохраняет партию с экрана или открывает PGN. Chess.com открывает выбранную партию из архива, Lichess анализирует сыгранную или импортированную партию.</p><h3>Работа с историей</h3><p>Chess Companion использует историю партий как источник упражнений. В показанном сценарии Chess.com и Lichess разбирают выбранную партию.</p></div></noscript>
+      </div>
+    </section>
+
+    <section class="product-band product-dark chess-video chess-video-full" id="video" aria-labelledby="video-title">
+      <div class="product-shell">
+        <div class="product-head"><h2 id="video-title">Видеообзор Chess Companion</h2><p class="product-lead">Весь путь для партии A — как она попадает в историю, как Stockfish отмечает потерю и как Студия ставит этот ход в очередь на повторение.</p></div>
+        <div class="chess-tour">
+          <figure class="chess-tour-screen">
+            <a id="chess-tour-full" href={studioReview} aria-label="Открыть исходный кадр Студии"><img id="chess-tour-image" src={studioReview} width="1360" height="816" alt="Рабочий разбор учебной партии A в Студии" loading="lazy" decoding="async" /></a>
+            <figcaption><strong id="chess-tour-title">Разбор в Студии</strong><span id="chess-tour-caption">Рабочий кадр, учебная партия A. Студия сопоставляет сыгранный вариант с предложением Stockfish.</span></figcaption>
+          </figure>
+          <div class="chess-tour-chapters" role="group" aria-label="Кадры будущего обзора">
+            <button type="button" data-chapter="0" aria-pressed="false"><span>01</span><b>Запись и PGN</b><small>Что попадает в историю</small></button>
+            <button type="button" data-chapter="1" aria-pressed="true"><span>02</span><b>Разбор в Студии</b><small>Исходный ход и оценка</small></button>
+            <button type="button" data-chapter="2" aria-pressed="false"><span>03</span><b>Повторная попытка</b><small>Очередь и упражнение</small></button>
+          </div>
+        </div>
+        <p class="chess-video-note">Ролик запланирован. Сейчас доступны кадры из прогона и интерактивная позиция на странице.</p>
+      </div>
+    </section>
+
+    <section class="product-band product-ice product-contact-band" id="contact" aria-labelledby="contact-title">
+      <div class="product-shell product-contact-layout">
+        <div>
+          <p class="product-eyebrow">Chess Companion</p>
+          <h2 id="contact-title">Начните со своих партий</h2>
+          <p class="product-lead">Оставьте запрос на доступ. Расскажите, где играете и с чего хотите начать — с архива PGN или с новых партий.</p>
+        </div>
+        <div>
+          <fieldset class="chess-preview-form">
+            <ProductLeadForm
+              offer="chess-companion"
+              product="Chess Companion"
+              projectType="Тренировка по своим шахматным партиям"
+              submitLabel="Запросить доступ"
+              requestTitle="Запрос доступа к"
+              commentPlaceholder="Где вы играете и какие партии хотите разобрать?"
+              locale="ru"
+            />
+          </fieldset>
+          
+        </div>
+      </div>
+    </section>
+  </article>
+  <script is:inline src="/program-assets/chess.js" defer></script>
+  <script is:inline src="/program-assets/chess-program.js" defer></script>
+  <script is:inline src="/program-assets/chess-hero.js" defer></script>
+  <SiteFooterBand slot="footer" locale="ru" />
+</Layout>

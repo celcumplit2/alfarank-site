@@ -2,6 +2,7 @@
 ---
 import ProductHero from "@/components/ProductHero.astro";
 import SiteFooterBand from "@/components/SiteFooterBand.astro";
+import programPages from "@/data/program-pages.json";
 import Layout from "@/layouts/Layout.astro";
 import { getPortfolioCapture, getPortfolioEvidence, portfolioGroups, portfolioProjects } from "@/data/portfolio-projects";
 import { portfolioIllustrations } from "@/data/portfolio-visuals";
@@ -54,6 +55,12 @@ const technologies = [
         <nav aria-label="Направления работ">
           {groups.map(([id, group]) => <a class="product-button product-button-outline" href={catalogPath + "#" + id}>{group.title}</a>)}
         </nav>
+        <div class="work-tech" id="programs">
+          <h3 id="work-programs">Программы AlfaRank</h3>
+          <nav aria-labelledby="work-programs">
+            {programPages.map(({ href, name }) => <a class="product-button product-button-outline" href={href}>{name}</a>)}
+          </nav>
+        </div>
         <div class="work-tech" data-work-tech-nav hidden>
           <p id="work-tech-title">По технологии или платформе</p>
           <nav aria-labelledby="work-tech-title">

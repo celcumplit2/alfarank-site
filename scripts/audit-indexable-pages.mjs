@@ -5,7 +5,9 @@ const distDir = path.resolve("dist");
 const indexedCases = JSON.parse(await readFile(new URL("../src/data/indexable-cases.json", import.meta.url), "utf8"));
 const indexedCaseRoutes = new Set(Object.keys(indexedCases).flatMap((route) => [route, "/ro" + route, "/ru" + route]));
 const studioRoutes = ["", "/ru", "/ro"].flatMap(prefix => [prefix + "/3d/", prefix + "/3d/furniture/"]);
-const expectedIndexablePages = 192 + studioRoutes.length + indexedCaseRoutes.size;
+const programs = JSON.parse(await readFile(new URL("../src/data/program-pages.json", import.meta.url), "utf8"));
+const programRoutes = new Set(programs.map(item => item.href));
+const expectedIndexablePages = programRoutes.size + 192 + studioRoutes.length + indexedCaseRoutes.size;
 
 async function listHtmlFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -61,6 +63,7 @@ const pages = await Promise.all(files.map(async (file) => {
   const html = await readFile(file, "utf8");
   return {
     route: routeFromFile(file),
+    programLinks: programRoutes.has(routeFromFile(file)) ? [...html.matchAll(/<link\s+[^>]*rel="alternate"[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/gi)].map(match => match[1] + "=" + match[2]) : [],
     robots: robotsContent(html),
     title: elementContent(html, /<title>([^<]*)<\/title>/i),
     description: attributeContent(html, /<meta\s+[^>]*name=["']description["'][^>]*>/i, "content"),
@@ -71,7 +74,7 @@ const pages = await Promise.all(files.map(async (file) => {
 }));
 const indexable = pages.filter((page) => !page.robots.includes("noindex"));
 
-const requiredIndexable = ["/", "/cases/", "/news/", "/ru/alfa-pulse/", ...studioRoutes, ...indexedCaseRoutes];
+const requiredIndexable = ["/", "/cases/", "/news/", "/ru/alfa-pulse/", ...studioRoutes, ...indexedCaseRoutes, ...programRoutes];
 const newsHubRoutes = new Set([
   "/news/about/",
   "/news/editorial-policy/",
@@ -115,7 +118,11 @@ for (const page of indexable) {
     failures.push(`Invalid canonical on ${page.route}: ${page.canonical || "(missing)"}`);
   }
   if (page.h1Count !== 1) failures.push(`Expected one H1 on ${page.route}; found ${page.h1Count}`);
-  if (page.alternateCount !== 4) {
+  if (programRoutes.has(page.route)) {
+    if (page.alternateCount !== 2 || !["ru", "x-default"].every(lang => page.programLinks.includes(lang + "=" + expectedCanonical))) {
+      failures.push("Expected self-referencing ru and x-default on " + page.route);
+    }
+  } else if (page.alternateCount !== 4) {
     failures.push(`Expected three locales plus x-default on ${page.route}; found ${page.alternateCount}`);
   }
 }

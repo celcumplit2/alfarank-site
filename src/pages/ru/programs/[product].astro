@@ -1,0 +1,131 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import SiteFooterBand from '@/components/SiteFooterBand.astro';
+import ProductLeadForm from '@/components/ProductLeadForm.astro';
+import Showcase from '../../../programs/components/Showcase.astro';
+import PdfkaPage from '../../../programs/components/PdfkaPage.astro';
+import ResultScenes from '../../../programs/components/ResultScenes.astro';
+import '../../../programs/series-rework.css';
+import '@/styles/home-landing.css';
+import '@/styles/product-landing.css';
+import '../../../programs/series.css';
+import '../../../programs/workshops.css';
+
+export function getStaticPaths() {
+ return Object.values(import.meta.glob('../../../programs/data/*.json',{eager:true,import:'default'}))
+  .map(program=>({params:{product: program.slug},props:{program}}));
+}
+const {program:p} = Astro.props;
+const sectionOrder = {
+ slides: [],
+ sales: ['audience','demo','result','integration'],
+ furniture: ['audience','demo','result','production'],
+ graphics: ['examples','demo','process','result','formats','audience'],
+ video: ['gallery','audience','result','process','speed','demo','photo'],
+ qa: ['audience','coverage','demo','process','result','report'],
+ ads: ['audience','campaign','demo','result','formats'],
+ language: ['audience','level','topics','demo','result']
+};
+const sectionList=Object.fromEntries(p.sections.map(section=>[section[0],section]));
+sectionList.demo=['demo',p.demo,p.demoIntro,[]];
+sectionList.result=['result','','',[]];
+const pageSections=sectionOrder[p.type].map(key=>sectionList[key]);
+const [comparison,criteria,tools] = p.compare;
+const asset = name => '/series-media/'+name;
+---
+
+<Layout title={p.name+' — '+p.eyebrow+' | AlfaRank'} description={p.lead}
+ image={p.type==='furniture'?asset('mobila-moldova-product.jpg'):p.type==='video'?asset('vidorix-bristol.webp'):p.type==='graphics'?asset('infographic-example.webp'):undefined} locale="ru" alternateLocales={['ru']}
+ bodyClass="home-landing product-page series-review" headerTheme="light" fullWidth>
+ {p.type==='slides'? <PdfkaPage program={p}><div class="program-request"><fieldset><ProductLeadForm offer={p.slug} locale="ru" product={p.name} projectType={p.intents[0][0]} submitLabel={p.intents[0][1]} requestTitle={p.intents[0][1]} commentPlaceholder={p.intents[0][2]}/></fieldset></div></PdfkaPage> :
+ <article class="program-page" data-program={p.type} data-no-translate>
+  <section class="product-band product-ice program-hero" id="overview" aria-labelledby="product-title">
+   <div class="product-shell program-hero-grid">
+    <div class="program-heading"><p class="product-eyebrow">{p.name} · {p.eyebrow}</p><h1 id="product-title">{p.h[0]} <span>{p.h[1]}</span></h1>
+     <p class="product-lead">{p.lead}</p><div class="product-actions"><a href="#contact" class="product-button">{p.cta} <span aria-hidden="true">↗</span></a><a href={p.type==='video'?'#gallery':'#demo'} class="product-link">{p.next} ↓</a></div></div>
+    <Showcase program={p} hero/>
+   </div>
+  </section>
+
+  {pageSections.map(([id,title,description,points],i)=>
+   id==='result'?<ResultScenes program={p}/>:<section id={id} class:list={['product-band','program-section','section-'+id,id==='demo'?'product-dark':i%2?'product-ice':'product-white']} aria-labelledby={id+'-title'}>
+    <div class="product-shell">
+     <div class="product-head"><h2 id={id+'-title'}>{title}</h2><p class="product-lead">{description}</p></div>
+     {id==='demo' && <Showcase program={p}/>}
+     {points.length>0 && <div class={['level','campaign','process','photo','speed','integration','production'].includes(id)?'route-list':'program-points'}>{points.map(([label,copy],index)=>
+      <article><h3>{label}</h3><p>{copy}</p></article>
+     )}</div>}
+     {p.type==='video'&&id==='gallery'&&<div class="series-clips"><figure class="series-clip">
+ <div class="clip-window">
+  <a href="https://www.vidorix.app/examples#:~:text=Fitnessone" target="_blank" rel="noopener" aria-label="Смотреть: Реклама · Fitnessone в галерее VIDORIX">
+   <img src="https://customer-4ydj3zaijekq4k6j.cloudflarestream.com/40e0d36926f5555b182198e96486bb5a/thumbnails/thumbnail.jpg?height=360&amp;time=1s" alt="" width="203" height="360" loading="lazy" decoding="async"/>
+   <span>VIDORIX ↗</span></a>
+ </div>
+ <figcaption><strong>Реклама · Fitnessone</strong><small>Материалы фитнес-клуба превращены в ролик о предложении.</small></figcaption>
+</figure>
+<figure class="series-clip">
+ <div class="clip-window">
+  <a href="https://www.vidorix.app/examples#:~:text=Bellona" target="_blank" rel="noopener" aria-label="Смотреть: Товары · Bellona в галерее VIDORIX">
+   <img src="https://customer-4ydj3zaijekq4k6j.cloudflarestream.com/0a61ae3efe2f3fbae68c65ed22c4a6b2/thumbnails/thumbnail.jpg?height=360&amp;time=1s" alt="" width="203" height="360" loading="lazy" decoding="async"/>
+   <span>VIDORIX ↗</span></a>
+ </div>
+ <figcaption><strong>Товары · Bellona</strong><small>Пример из каталога VIDORIX на материалах мебельного бренда.</small></figcaption>
+</figure>
+<figure class="series-clip">
+ <div class="clip-window">
+  <a href="https://www.vidorix.app/examples#:~:text=Viknogradconstruct" target="_blank" rel="noopener" aria-label="Смотреть: Объект · Viknogradconstruct в галерее VIDORIX">
+   <img src="https://customer-4ydj3zaijekq4k6j.cloudflarestream.com/89fed144bd864339455847fc4b8068b7/thumbnails/thumbnail.jpg?height=360&amp;time=1s" alt="" width="203" height="360" loading="lazy" decoding="async"/>
+   <span>VIDORIX ↗</span></a>
+ </div>
+ <figcaption><strong>Объект · Viknogradconstruct</strong><small>Пример для недвижимости и строительства из действующей подборки.</small></figcaption>
+</figure>
+<figure class="series-clip">
+ <div class="clip-window">
+  <a href="https://www.vidorix.app/examples#:~:text=Bristol" target="_blank" rel="noopener" aria-label="Смотреть: Отели · Bristol в галерее VIDORIX">
+   <img src="https://customer-4ydj3zaijekq4k6j.cloudflarestream.com/da6538d892c6073178bfc3298d2a2506/thumbnails/thumbnail.jpg?height=360&amp;time=1s" alt="" width="203" height="360" loading="lazy" decoding="async"/>
+   <span>VIDORIX ↗</span></a>
+ </div>
+ <figcaption><strong>Отели · Bristol</strong><small>Опубликованный пример короткого видео для гостиничного сегмента.</small></figcaption>
+</figure>
+<figure class="series-clip">
+ <div class="clip-window">
+  <a href="https://www.vidorix.app/examples#:~:text=Pelikanautoservice" target="_blank" rel="noopener" aria-label="Смотреть: Авто · Pelikanautoservice в галерее VIDORIX">
+   <img src="https://customer-4ydj3zaijekq4k6j.cloudflarestream.com/5084b2d2d4c1694c004c97907ff96c40/thumbnails/thumbnail.jpg?height=360&amp;time=1s" alt="" width="203" height="360" loading="lazy" decoding="async"/>
+   <span>VIDORIX ↗</span></a>
+ </div>
+ <figcaption><strong>Авто · Pelikanautoservice</strong><small>Пример короткого ролика о сервисе для автомобилей.</small></figcaption>
+</figure></div>
+     }
+     {p.type==='graphics'&&id==='formats'&&<div class="format-links">
+      <a class="product-link" href="/series/infographic-example.html">HTML ↗</a>
+      <a class="product-link" href="/series-media/infographic-example.png" download>PNG ↓</a>
+      <a class="product-link" href="/series-media/infographic-example.webp" download>WebP ↓</a>
+     </div>}
+    </div>
+   </section>)}
+
+  <section class="product-band product-white program-section program-compare" id="comparison" aria-labelledby="comparison-title">
+   <div class="product-shell">
+    <div class="product-head"><h2 id="comparison-title">{p.compareTitle}</h2><p class="product-lead">{comparison}</p></div>
+    <div class="compare-picker" data-comparison hidden>
+     <div class="compare-criteria" aria-label="Критерий сравнения">{criteria.map((criterion,i)=><button type="button" data-criterion={i} aria-pressed={i===0}>{criterion}</button>)}</div>
+     <div class="compare-panels" aria-live="polite">{tools.map(([name,url,answers])=><article data-tool><h3>{name}</h3><p>{answers[0]}</p>{url&&<a href={url} target="_blank" rel="noopener" class="product-link">Источник ↗</a>}</article>)}</div>
+    </div>
+    <div class="fallback-comparison"><table><thead><tr><th>Инструмент</th>{criteria.map(c=><th>{c}</th>)}</tr></thead><tbody>{tools.map(([name,url,answers])=><tr><th scope="row">{url?<a href={url}>{name}</a>:name}</th>{answers.map(a=><td>{a}</td>)}</tr>)}</tbody></table></div>
+    <script is:inline type="application/json" data-comparison-answers set:html={JSON.stringify(tools.map(tool=>tool[2]))}></script>
+   </div>
+  </section>
+
+  <script is:inline src="/series/workshops.js" defer></script>
+  {p.faq?.length>0 && <section class="product-band product-white program-section" id="questions"><div class="product-shell"><h2>Вопросы о {p.name}</h2><div class="program-faq">{p.faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>}
+  <section id="contact" class="product-band product-ice product-contact-band program-section">
+   <div class="product-shell program-contact">
+    <div><h2>Обсудим {p.name}</h2><p>Выберите задачу и добавьте контекст, с которого стоит начать.</p>
+    <div class="program-intents" aria-label="Цель обращения">{p.intents.map(([key,label,hint],i)=><button type="button" data-intent={key} data-hint={hint} aria-pressed={i===0}><strong>{label}</strong><span>{hint}</span></button>)}</div></div>
+    <div class="program-request"><fieldset><ProductLeadForm offer={p.slug} locale="ru" product={p.name} projectType={p.intents[0][0]} submitLabel={p.intents[0][1]} requestTitle={p.intents[0][1]} commentPlaceholder={p.intents[0][2]}/></fieldset></div>
+   </div>
+  </section>
+ </article>}
+ <SiteFooterBand />
+ <script is:inline src="/series/programs.js" defer></script>
+</Layout>
