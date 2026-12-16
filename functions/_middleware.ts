@@ -96,12 +96,34 @@ const readCookie = (request: Request, name: string) => {
 export const onRequest: PagesFunction<Env> = async ({ request, env, next }) => {
   const url = new URL(request.url);
   const gamePath = "/drone-universe/";
-  if (url.hostname === "drone-universe.alfarank.com" && (url.pathname === "/" || url.pathname === "/index.html")) {
-    url.pathname = gamePath;
-    return Response.redirect(url.toString(), 302);
+  const gameHost = "du.alfarank.com";
+  const legacyHost = "drone-universe.alfarank.com";
+  const root = url.pathname === "/" || url.pathname === "/index.html";
+  const gameEntry = url.pathname === "/drone-universe" || url.pathname === gamePath || url.pathname === gamePath + "index.html";
+  const onGameHost = url.hostname === gameHost;
+  const isRead = request.method === "GET" || request.method === "HEAD";
+
+  if (isRead && (
+    (url.hostname === legacyHost && (root || gameEntry)) ||
+    (onGameHost && (gameEntry || url.pathname === "/index.html")) ||
+    (url.hostname === "alfarank.com" && gameEntry)
+  )) {
+    return Response.redirect("https://" + gameHost + "/" + url.search, 302);
   }
-  if (url.pathname === gamePath || url.pathname === gamePath + "index.html") {
-    const page = await next();
+
+  // Keep the public URL at the root. The underlying static files stay in the game directory.
+  const gameRoot = onGameHost && url.pathname === "/" && isRead;
+  const gameAsset = onGameHost && isRead &&
+    /^\/(?:(?:packs|terrain)\/[a-z0-9_.-]+|(?:boot|game)\.js|(?:hero|pick\d+)\.webp|licenses\.txt|4(?:_\d+\.png|\.gltf|\.bin))$/i.test(url.pathname);
+  if (gameRoot || gameAsset || gameEntry) {
+    let page: Response;
+    if (gameRoot || gameAsset) {
+      url.pathname = gamePath + url.pathname.slice(1);
+      page = await next(new Request(url.toString(), request));
+    } else {
+      page = await next();
+    }
+    if (gameAsset) return page;
     const response = new Response(page.body, page);
     response.headers.set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'self'");
     return response;
