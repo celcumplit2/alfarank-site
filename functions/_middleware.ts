@@ -95,6 +95,17 @@ const readCookie = (request: Request, name: string) => {
 
 export const onRequest: PagesFunction<Env> = async ({ request, env, next }) => {
   const url = new URL(request.url);
+  const gamePath = "/drone-universe/";
+  if (url.hostname === "drone-universe.alfarank.com" && (url.pathname === "/" || url.pathname === "/index.html")) {
+    url.pathname = gamePath;
+    return Response.redirect(url.toString(), 302);
+  }
+  if (url.pathname === gamePath || url.pathname === gamePath + "index.html") {
+    const page = await next();
+    const response = new Response(page.body, page);
+    response.headers.set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'self'");
+    return response;
+  }
 
   if (url.hostname.toLowerCase() === SALTEDGE_HOST && (url.pathname === "/" || url.pathname === "/index.html")) {
     url.pathname = "/saltedge/";
