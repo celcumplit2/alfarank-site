@@ -1,7 +1,25 @@
 Big Terrain (https://sketchfab.com/3d-models/big-terrain-50338f06da754fd29481b0bdf86b7f29) — Dogus ß ô â, конвертация OBJ, адаптация текстур и уровней детализации.
 
 Pine Forest at Sunset (https://sketchfab.com/3d-models/pine-forest-at-sunset-bef89be6b189456095db79107045d726) — Jagobo, адаптированы сосна, валуны, трава и покрытие грунта.
-Для машин использованы адаптированные и перекрашенные детали Yellow Heavy Robot 8K — Martark (https://sketchfab.com/3d-models/yellow-heavy-robot-8k-downloadable-8fe08c70a9e1479e8d35d47e68b15afc), Walker Robot 422 — Dmitry Shark (https://sketchfab.com/3d-models/walker-robot-422-637f76f7b5ea4d8aac02593c54f5532f), mech TL-22 — Comrade1280 (https://sketchfab.com/3d-models/mech-tl-22-2694c68765aa4f67ab81a259ff39d654). Все пять работ Sketchfab — CC BY (https://creativecommons.org/licenses/by/4.0/).
+
+Sketchfab · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+Scout — шасси XORG, корпус Predator, панели Yellow Heavy Robot, элемент крыши Walker Robot 422.
+Shooter — ходовая XORG, корпус Sci-Fi Infantry combat vehicle.
+Изменены масштаб, компоновка и окраска. Авторские права на детали сохраняются у их создателей.
+
+XORG / Sci-FiBuggy — Vijaysarathi
+https://sketchfab.com/3d-models/sci-fibuggy-1941c0860a2945719f3cf1971b54201e
+Predator LTA — Vijaysarathi
+https://sketchfab.com/3d-models/predator-lta-military-vehicle-93e430f5279e4139ab82e6aa791f2157
+Sci-Fi Infantry combat vehicle — Dim Bagautdinov
+https://sketchfab.com/3d-models/sci-fi-infantry-combat-vehicle-58054ae4535042639bbb489e1b952909
+Yellow Heavy Robot 8K — Martark (@adyatttt)
+https://sketchfab.com/3d-models/yellow-heavy-robot-8k-downloadable-8fe08c70a9e1479e8d35d47e68b15afc
+Walker Robot 422 — Dmitry Shark
+https://sketchfab.com/3d-models/walker-robot-422-637f76f7b5ea4d8aac02593c54f5532f
+Defender, Support и Siege также содержат детали mech TL-22 от Comrade1280
+https://sketchfab.com/3d-models/mech-tl-22-2694c68765aa4f67ab81a259ff39d654
+
 
 Three.js r170
 The MIT License
