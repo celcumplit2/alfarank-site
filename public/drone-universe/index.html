@@ -1,7 +1,37 @@
 <!DOCTYPE html><html lang="ru"><meta charset="utf-8"><link rel="icon" href="data:,"><title>DRONE UNIVERSE</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow">
-<style>body{margin:0;overflow:hidden;background:#17252d;color:white;font:16px Segoe UI,Arial}canvas{position:absolute;inset:0}#ui{cursor:crosshair}#load{position:absolute;top:45%;width:100%;text-align:center;letter-spacing:4px}#licenses{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:#10202ad9;padding:5px 12px;font-size:12px}a{color:#bef}#startBattle{position:absolute;left:50%;transform:translateX(-50%);bottom:46px;padding:12px 44px;border:1px solid #fff0ba;border-radius:4px;background:#ffcf60;color:#15232b;box-shadow:0 3px 14px #08141990;font:700 19px "Segoe UI",sans-serif;cursor:pointer}#startBattle:hover{background:#ffe395}#startBattle:active{bottom:44px}#hint{display:none}@media(max-width:700px),(pointer:coarse){#hint{display:block;position:absolute;bottom:108px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;background:#0c1a23e8;padding:6px 10px;font-size:13px;text-align:center}#startBattle{white-space:nowrap}}@media(max-width:700px) and (min-height:501px){#startBattle,#startBattle:active{top:11%;bottom:auto}#hint{top:calc(11% + 58px);bottom:auto;height:fit-content}}@media(max-height:500px){#hint{bottom:90px}#startBattle{bottom:40px;padding:7px 18px}}</style>
+<style>body{margin:0;overflow:hidden;background:#17252d;color:white;font:16px Segoe UI,Arial}canvas{position:absolute;inset:0}#ui{cursor:crosshair}#load{position:absolute;top:45%;width:100%;text-align:center;letter-spacing:4px}#licenses{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:#10202ad9;padding:5px 12px;font-size:12px}a{color:#bef}#startBattle{position:absolute;left:50%;transform:translateX(-50%);bottom:46px;padding:12px 44px;border:1px solid #fff0ba;border-radius:4px;background:#ffcf60;color:#15232b;box-shadow:0 3px 14px #08141990;font:700 19px "Segoe UI",sans-serif;cursor:pointer}#startBattle:hover{background:#ffe395}#startBattle:active{bottom:44px}.touch{touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#pad,#hint,.touch:not([data-state=ready]) #licenses{display:none}
+.touch #pad{display:block;position:fixed;inset:0;pointer-events:none;--edge:max(14px,env(safe-area-inset-bottom));--right:max(16px,env(safe-area-inset-right));--left:max(16px,env(safe-area-inset-left))}
+.touch[data-state=ready] #hint{display:block;position:fixed;left:50%;transform:translateX(-50%);bottom:112px;background:#0c1a23dc;padding:7px 12px;font:600 13px system-ui;white-space:nowrap;border-radius:5px}
+.touch #startBattle{white-space:nowrap}
+#pad button{pointer-events:auto;touch-action:none;position:absolute;display:none;color:white;font:700 12px system-ui;background:#0c1e2ecc;border:1px solid #d4f2ff88;border-radius:30px;min-height:46px;min-width:48px;padding:0 12px}
+#pad[data-state=playing] .play,#pad[data-state=paused] .resume,#pad[data-state=end] #continue{display:grid;place-items:center}
+#pad #stick{bottom:var(--edge);left:var(--left);width:clamp(108px,31vmin,148px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#10233133 46%,#12293799 48%);border:2px solid #fff8}
+#stick i{width:40%;aspect-ratio:1;border-radius:50%;background:#fff9;border:2px solid white;box-shadow:0 1px 9px #001c;pointer-events:none}
+#pad #blast{right:var(--right);bottom:calc(var(--edge) + 4px);width:78px;height:78px;border-radius:50%;background:#ffcb61de;color:#15232b;border:3px double #fff5c7;font-size:14px}
+#pad #hop{right:var(--right);bottom:calc(var(--edge) + 94px)}
+#pad #brake{right:calc(var(--right) + 90px);bottom:var(--edge)}
+#pad #flip{left:calc(var(--left) + clamp(108px,31vmin,148px) + 10px);bottom:var(--edge)}
+#pad #hold{left:var(--left);top:max(8px,env(safe-area-inset-top));font-size:18px}
+#pad .resume{left:50%;transform:translateX(-50%);top:calc(50% + 14px);min-width:146px}
+#pad #continue{background:#ffcf60;color:#15232b;font-size:15px}
+#pad #again{top:calc(50% + 70px)}
+#pad button.held,#pad #blast.held{background:#fff;color:#112837;box-shadow:0 0 15px #ffcf6055}
+@media(orientation:portrait){#pad #flip{left:var(--left);bottom:calc(var(--edge) + clamp(108px,31vmin,148px) + 10px)}.touch[data-state=ready] #hint{white-space:normal;text-align:center;width:80%}.touch #licenses{bottom:max(8px,env(safe-area-inset-bottom))}.touch #startBattle{bottom:65px}.touch[data-state=ready] #hint{bottom:130px}}
+@media(max-height:420px){.touch[data-state=ready] #hint{bottom:94px;font-size:12px}.touch #startBattle{bottom:40px;padding:9px 28px}}
+html,body{position:fixed;inset:0;overflow:hidden;width:100%;height:100%}canvas{width:100%!important;height:100%!important}
+</style>
 
 <canvas id=view></canvas><canvas id=ui></canvas><div id=load>DRONE UNIVERSE　 /　 ЗАГРУЗКА</div>
-<div id="hint">Для игры нужны клавиатура и мышь</div><button id="startBattle" hidden>Начать бой</button>
+<div id="hint">Слева — движение · Справа — обзор · Плазма — огонь</div><button id="startBattle" hidden>Начать бой</button>
+<div id="pad">
+<button class="play" id="hold" aria-label="Пауза">Ⅱ</button>
+<button class="play" data-action id="stick" aria-label="Движение"><i></i></button>
+<button class="play" data-action id="blast">Плазма</button>
+<button class="play" data-action id="hop">Прыжок</button>
+<button class="play" data-action id="brake">Тормоз</button>
+<button class="play" data-action id="flip">На колёса</button>
+<button class="resume" id="continue">Продолжить</button>
+<button class="resume" id="again">Заново</button></div>
 <a id="licenses" href="./licenses.txt" target="_blank" rel="noopener">Лицензии</a>
 <script type=module src="./game.js"></script></html>
