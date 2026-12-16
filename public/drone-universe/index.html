@@ -9,6 +9,7 @@
 #pad #stick{bottom:var(--edge);left:var(--left);width:clamp(108px,31vmin,148px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#10233133 46%,#12293799 48%);border:2px solid #fff8}
 #stick i{width:40%;aspect-ratio:1;border-radius:50%;background:#fff9;border:2px solid white;box-shadow:0 1px 9px #001c;pointer-events:none}
 #pad #blast{right:var(--right);bottom:calc(var(--edge) + 4px);width:78px;height:78px;border-radius:50%;background:#ffcb61de;color:#15232b;border:3px double #fff5c7;font-size:14px}
+#pad #scope{right:calc(var(--right) + 92px);bottom:calc(var(--edge) + 58px);font-size:19px;padding:0 7px}
 #pad #hop{right:var(--right);bottom:calc(var(--edge) + 94px)}
 #pad #brake{right:calc(var(--right) + 90px);bottom:var(--edge)}
 #pad #flip{left:calc(var(--left) + clamp(108px,31vmin,148px) + 10px);bottom:var(--edge)}
@@ -156,6 +157,7 @@ body:not(.inBay) #licenses{display:none}
 <div id="pad">
 <button class="play" id="hold" aria-label="Пауза">Ⅱ</button>
 <button class="play" data-action id="stick" aria-label="Движение"><i></i></button>
+<button class="play" data-action id="scope" aria-label="Увеличение">◎</button>
 <button class="play" data-action id="blast">Плазма</button>
 <button class="play" data-action id="hop">Прыжок</button>
 <button class="play" data-action id="brake">Тормоз</button>
@@ -163,4 +165,4 @@ body:not(.inBay) #licenses{display:none}
 <button class="resume" id="continue">Продолжить</button>
 <button class="resume" id="again">Выбор машины</button></div>
 <a id="licenses" href="./licenses.txt" target="_blank" rel="noopener">Лицензии</a>
-<script id="entry" type="module" src="./boot.js" data-game="/drone-universe/game.js?v=df4a7b79ca8245a5"></script></html>
+<script id="entry" type="module" src="./boot.js" data-game="/drone-universe/game.js?v=a73dec9d2e8635b9"></script></html>
