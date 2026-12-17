@@ -2,14 +2,9 @@
 import {projects,directions} from "./directions";
 const sections=[
  ["Что можно заказать",directions.map(d=>[d.orderHref,d.title])],
- ["Конкретные задачи",[
-  ["/ru/lp/automate-lead-processing/","Приём заявок"],
-  ["/ru/lp/ecommerce-feed-system/","Обновление товаров"],
-  ["/ru/lp/wordpress-crm-integration/","Форма WordPress и CRM"],
-  ["/ru/lp/ai-content-workflow/","Подготовка статей"]
- ]],
+ ["AlfaRank", [["/ru/","Главная"],["/ru/cases/","Каталог проектов"],["/ru/about/","О компании"],["/ru/partner-program/","Партнёрская программа"],["/ru/alfa-pulse/","Alfa Pulse"]]],
  ["Проекты",projects.map(p=>[p.href,p.name])],
- ["Связаться", [["/ru/start-project/","Обсудить проект"],["/ru/start-project/#channels","Написать напрямую"]]],
+ ["Связаться", [["/ru/start-project/","Обсудить проект"],["/ru/contact/","Контакты"]]],
  ["Документы", [
   ["/ru/privacy-policy/","Конфиденциальность"],["/ru/cookie-policy/","Файлы cookie"],["/ru/terms-and-conditions/","Условия использования"]
  ]]

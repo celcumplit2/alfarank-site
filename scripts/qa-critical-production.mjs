@@ -94,8 +94,11 @@ for (const pathname of [
   const xml = await response.text();
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   const approvedCases = JSON.parse(await readFile(new URL("../src/data/indexable-cases.json", import.meta.url), "utf8"));
-  const approvedCasePaths = new Set(Object.keys(approvedCases).flatMap((route) => [route, "/ro" + route, "/ru" + route]));
+  const retained = JSON.parse(await readFile(new URL("../src/ru/retained.json", import.meta.url), "utf8"));
+  const approvedCasePaths = new Set(Object.keys(approvedCases).flatMap((route) => [route, "/ro" + route, "/ru" + route]).filter(path => !path.startsWith("/ru/") || retained.includes(path)));
   const paths = urls.map((url) => new URL(url).pathname);
+  const ruPaths = paths.filter(path => path.startsWith("/ru/"));
+  check("Russian sitemap matches the approved public pages", retained.length === 36 && ruPaths.length === 35 && ruPaths.every(path => retained.includes(path) && path !== "/ru/start-project/thank-you/"));
   const caseDetailPaths = paths.filter((route) => /^\/cases\/[^/]+\/[^/]+\/$/.test(route.replace(/^\/(ro|ru)/, "")));
   const unapprovedCases = caseDetailPaths.filter((route) => !approvedCasePaths.has(route));
   const missingCases = [...approvedCasePaths].filter((route) => !caseDetailPaths.includes(route));

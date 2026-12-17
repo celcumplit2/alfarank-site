@@ -26,8 +26,8 @@ const technologyImage = await getImage({ src: technologyBackdrop, width: 1440, f
 const sectors = [
   ["reper-real-estate-website", "Сайт недвижимости", "Найти квартиру и записаться на просмотр"],
   ["mobila-moldova", "Магазин мебели", "Узнать цену заказа с доставкой и сборкой"],
-  ["sales-tracker", "Sales Tracker", "Посмотреть, кому пора перезвонить"],
-  ["checontai-content-checker", "ChecontAI", "Проверить текст до публикации"],
+  ["real-estate-crm", "CRM для недвижимости", "Назначить показ квартиры"],
+  ["wow-qa", "WOW QA", "Проверить сайт на телефоне"],
   ["say-to-slides", "SayToSlides", "Собрать презентацию из текста"],
   ["furniphotocad", "FurniPhotoCAD", "Повернуть шкаф и рассмотреть детали"],
   ["port07", "Порт 07", "Управлять краном в браузере"]
@@ -60,16 +60,12 @@ const offers = [
   ["WordPress","Добавить функцию на сайт",directions[5].orderHref],
   ["SEO","Проверить сайт для поиска",directions[6].orderHref],
   ["3D и игры","Создать модель или игру",directions[7].orderHref],
-  ["Заявки","Передавать заявки менеджеру","/ru/lp/automate-lead-processing/"],
-  ["Каталог","Обновлять товары из прайса","/ru/lp/ecommerce-feed-system/"],
-  ["Формы","Связать WordPress с CRM","/ru/lp/wordpress-crm-integration/"],
-  ["Статьи","Готовить статьи к публикации","/ru/lp/ai-content-workflow/"]
 ] as const;
 const routeEngine=[
- [2,"Теряются заявки","План контактов","sales-tracker"],
+ [2,"Теряются заявки","Карточка сделки","real-estate-crm"],
  [3,"Нужны слайды","Из текста в слайд","say-to-slides"],
- [4,"Меняются цены","Поиск тарифов","anomaly-ticket"],
- [5,"Ошибки в статье","Проверка текста","checontai-content-checker"],
+ [0,"Нужен сайт","Из макета в сайт","fido"],
+ [1,"Сложный заказ","Товар и сборка","mobila-moldova"],
  [7,"Товар трудно описать","3D-модель","furniphotocad"]
 ].map(([index,input,output,key])=>{
  const d=directions[Number(index)];
@@ -263,7 +259,7 @@ const blueprintStations=[
           <strong>Выберите услугу</strong>
         </div>
         {offers.map(([name,task,href],i)=>{
-          const angle=i*Math.PI/6;
+          const angle=i*2*Math.PI/offers.length;
           return <a href={href} data-task={task} aria-label={name+" — "+task}
             style={{left:(50+40*Math.sin(angle))+"%",top:(50-40*Math.cos(angle))+"%"}}>
             <i aria-hidden="true"></i><span>{name}</span>

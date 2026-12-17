@@ -74,7 +74,7 @@ const situations=['Следующий контакт','Показ объекта
 <Directory/>
 <section class="wrap works" id="work-projects"><h2 id="programs">Все проекты</h2>
 <form class="filters" data-filter>
-<select data-native-select aria-label="Категория проекта" name="area"><option value="">Все категории</option>{directions.map((d,i)=><option value={d.id}>{["Сайты","Магазины","CRM","Программы","Мониторинг","WordPress","SEO и языки","3D и игры"][i]}</option>)}</select>
+<select data-native-select aria-label="Категория проекта" name="area"><option value="">Все категории</option>{directions.map((d,i)=>list.some(p=>d.ids.includes(p.key))&&<option value={d.id}>{["Сайты","Магазины","CRM","Программы","Мониторинг","WordPress","SEO и языки","3D и игры"][i]}</option>)}</select>
 <select data-native-select name="kind" aria-label="Тип проекта"><option value="">Все типы проектов</option>{[...new Set(list.map(p=>p.type))].map(t=><option>{t}</option>)}</select>
 <label><input type="checkbox" name="app"/> Программы</label><label><input type="checkbox" name="demo"/> Можно попробовать</label>
 <button type="reset">Сбросить</button><output aria-live="polite"></output></form>

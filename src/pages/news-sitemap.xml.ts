@@ -1,7 +1,7 @@
 import { articleDate, getNovaArticleSummaries, normalizeArticleUrl } from "@/lib/nova";
 import type { NewsLocale } from "@/lib/nova";
 
-const newsLocales: NewsLocale[] = ["en", "ro", "ru"];
+const newsLocales: NewsLocale[] = ["en", "ro"];
 const newsSitemapWindowMs = 48 * 60 * 60 * 1000;
 
 const escapeXml = (value: string) =>

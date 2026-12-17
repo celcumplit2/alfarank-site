@@ -2,6 +2,8 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
 const distDir = path.resolve("dist");
+const redirects = JSON.parse(await readFile(new URL("../src/ru/redirects.json", import.meta.url), "utf8"));
+const retained = JSON.parse(await readFile(new URL("../src/ru/retained.json", import.meta.url), "utf8"));
 const indexedCases = JSON.parse(await readFile(new URL("../src/data/indexable-cases.json", import.meta.url), "utf8"));
 const indexedCaseRoutes = new Set(Object.keys(indexedCases).flatMap((route) => [route, "/ro" + route, "/ru" + route]));
 const studioRoutes = ["", "/ru", "/ro"].flatMap(prefix => [prefix + "/3d/", prefix + "/3d/furniture/"]);
@@ -91,6 +93,13 @@ const requiredNoindexPatterns = [
 ];
 const failures = [];
 
+if (retained.length !== 36 || new Set(retained).size !== 36) failures.push("Expected 36 unique RU routes");
+for (const route of retained) {
+  if (route in redirects || !pages.some(page => page.route === route)) failures.push("Missing active page "+route);
+}
+for (const [from,to] of Object.entries(redirects)) {
+  if (!pages.some(page => page.route === to.split("#")[0]) || to.split("#")[0] in redirects) failures.push("Invalid redirect "+from);
+}
 for (const route of requiredIndexable) {
   const page = pages.find((candidate) => candidate.route === route);
   if (!page) failures.push(`Missing required page: ${route}`);
@@ -122,8 +131,10 @@ for (const page of indexable) {
     if (page.alternateCount !== 2 || !["ru", "x-default"].every(lang => page.programLinks.includes(lang + "=" + expectedCanonical))) {
       failures.push("Expected self-referencing ru and x-default on " + page.route);
     }
-  } else if (page.alternateCount !== 4) {
-    failures.push(`Expected three locales plus x-default on ${page.route}; found ${page.alternateCount}`);
+  } else {
+    const base = page.route.replace(/^\/(ru|ro)\//, "/");
+    const expected = ("/ru"+base in redirects || base.startsWith("/news/")) ? 3 : 4;
+    if (page.alternateCount !== expected) failures.push("Incorrect alternate count on "+page.route+" got "+page.alternateCount+" expected "+expected);
   }
 }
 

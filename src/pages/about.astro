@@ -37,13 +37,13 @@ const operatingPrinciples = [
 
 <Layout
   title={translateCopy(locale, "About AlfaRank | Digital Systems Company")}
-  description={translateCopy(locale, "AlfaRank combines marketing logic, engineering, automation, content infrastructure, and data workflows to build digital systems that work inside real business processes.")}
+  description={locale==="ru"?"Мы создаём сайты, интернет-магазины и программы для бизнеса. Покажем на примере заявки с сайта, как мы работаем от первого разговора до запуска.":translateCopy(locale, "AlfaRank combines marketing logic, engineering, automation, content infrastructure, and data workflows to build digital systems that work inside real business processes.")}
   locale={locale}
 >
   <PageHero
     eyebrow={translateCopy(locale, "About AlfaRank")}
-    title={translateCopy(locale, "Practical system development for business output.")}
-    text={translateCopy(locale, "AlfaRank combines marketing logic, engineering, automation, content infrastructure, and data workflows to build digital systems that work inside real business processes.")}
+    title={locale==="ru"?"Команда AlfaRank":translateCopy(locale, "Practical system development for business output.")}
+    text={locale==="ru"?"Мы создаём сайты, интернет-магазины и программы для бизнеса. Покажем на примере заявки с сайта, как мы работаем от первого разговора до запуска.":translateCopy(locale, "AlfaRank combines marketing logic, engineering, automation, content infrastructure, and data workflows to build digital systems that work inside real business processes.")}
     primaryHref={startProjectHref}
     primaryLabel={translateCopy(locale, "Start a Project")}
     locale={locale}

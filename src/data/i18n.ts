@@ -1,3 +1,4 @@
+import ruRedirects from "../ru/redirects.json";
 import {
   capabilities as baseCapabilities,
   company as baseCompany,
@@ -96,7 +97,7 @@ export const localizePath = (href: string | undefined, locale: Locale) => {
 
 export const localesForBaseRoute = (path: string): Locale[] => {
   const basePath = stripLocaleFromPath(path);
-  return basePath.startsWith("/cases/") ? ["en", "ro", "ru"] : [...locales];
+  return ("/ru" + basePath in ruRedirects || basePath.startsWith("/news/")) ? ["en", "ro"] : [...locales];
 };
 
 export const alternatePaths = (path: string) => {

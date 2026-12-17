@@ -104,7 +104,7 @@ const pageCopy = {
     <div class="case-library-page" data-no-translate>
       <section class="section case-library-hero indexed-case-hero">
         <div class="case-library-hero__content">
-          <a class="case-back-link" href={localizePath(`/cases/${direction.slug}/`, locale)}>{caseUi.backToDirection}</a>
+          <a class="case-back-link" href={locale==="ru"?"/ru/cases/#work-projects":localizePath(`/cases/${direction.slug}/`, locale)}>{locale==="ru"?"Все проекты":caseUi.backToDirection}</a>
           <p class="eyebrow">{publicDirectionTitle}</p>
           <h1>{caseCopy.title}</h1>
           <p>{caseCopy.summary}</p>
@@ -150,7 +150,7 @@ const pageCopy = {
   <div class="case-library-page" data-no-translate>
     <section class="section case-library-hero case-library-hero--example">
       <div class="case-library-hero__content">
-        <a class="case-back-link" href={localizePath(`/cases/${direction.slug}/`, locale)}>{caseUi.backToDirection}</a>
+        <a class="case-back-link" href={locale==="ru"?"/ru/cases/#work-projects":localizePath(`/cases/${direction.slug}/`, locale)}>{locale==="ru"?"Все проекты":caseUi.backToDirection}</a>
         <p class="eyebrow">{publicDirectionTitle}</p>
         <h1>{publicExampleTitle}</h1>
         <p>{publicSummary}</p>

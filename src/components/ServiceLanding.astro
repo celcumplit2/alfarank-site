@@ -181,7 +181,7 @@ const headings = {
             {handoff.context} <a class="product-link" href={destination(handoff.path, locale)}>{handoff.link}</a>
           </p>
         )}
-        {guide && group?.order!==6 && <a class="product-link" href={ruSeo?"#local-example":localizePath(guide.path, locale)}>{ruSeo?"Как выбрать страницу для местного запроса":guide.title[locale]} <span aria-hidden="true">→</span></a>}
+        {guide && (locale!=="ru" || ruSeo) && <a class="product-link" href={ruSeo?"#local-example":localizePath(guide.path, locale)}>{ruSeo?"Как выбрать страницу для местного запроса":guide.title[locale]} <span aria-hidden="true">→</span></a>}
       </div>
     </div>
 

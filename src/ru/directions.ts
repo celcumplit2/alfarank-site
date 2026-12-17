@@ -40,7 +40,7 @@ export const directions=sections.map(([id,title,headline,lead,question,...ids],i
  const service=commercialServices[i];
  return {id,title,headline,lead,question,ids,service,order:i+1,href:(merged as Record<string,string>)['/ru/cases/'+id+'/']??'/ru/cases/'+id+'/',orderHref:'/ru'+service.path};
 });
-export const projects=Object.entries(cards).map(([key,[need,name,description,type,action,target]])=>{
+const examples=Object.entries(cards).map(([key,[need,name,description,type,action,target]])=>{
  const product=programs.find(p=>p.href.endsWith('/'+key+'/'));
  const story=portfolioProjects.find(p=>p.route.endsWith('/'+key+'/')||(key==='say-to-slides'&&p.art==='pdfka-document-studio'));
  const tech=story?[...getPortfolioEvidence(story).ru.tags,...story.verifiedTechnologies??[]].filter(v=>['Next.js','Python','TypeScript','Windows','Unity','C#','WordPress','Cloudflare Workers','Figma'].includes(v)):[];
@@ -48,7 +48,8 @@ export const projects=Object.entries(cards).map(([key,[need,name,description,typ
  const href=(merged as Record<string,string>)[route]??route;
  return {key,need,name,description,type,action,href,tryHref:href.includes('#')?href:target.startsWith('/')?target:href+target,interactive:target.startsWith('#'),detail:product&&story?'/ru'+story.route:undefined,tech:[...new Set(tech)],group:directions.find(g=>g.ids.includes(key)&&!(key==='furniphotocad'&&g.order===2))!,art:story?.art};
 });
-export const findProject=(key:string)=>projects.find(p=>p.key===key)!;
+export const projects=examples.filter(p=>!p.href.includes("#"));
+export const findProject=(key:string)=>examples.find(p=>p.key===key)!;
 export function context(path:string){
  const item=projects.find(p=>p.href===path||p.detail===path||p.tryHref===path);
  const group=directions.find(d=>d.href===path||d.orderHref===path)??item?.group??(path==='/ru/3d/furniture/'?directions[7]:undefined);
@@ -58,10 +59,10 @@ export function context(path:string){
 export const selectedWorks = [
  ["reper-real-estate-website","Сайт недвижимости"],
  ["mobila-moldova","Mobila Moldova"],
- ["sales-tracker","Sales Tracker"],
+ ["real-estate-crm","CRM для недвижимости"],
  ["bella-desktop","Bella Desktop"],
  ["fido","FIDO"],
- ["checontai-content-checker","ChecontAI"],
+ ["wow-qa","WOW QA"],
  ["vidorix","VIDORIX"],
  ["port07","Порт 07"]
 ].map(([key,label])=>({label,href:findProject(key).href}));

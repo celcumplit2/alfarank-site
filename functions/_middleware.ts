@@ -1,3 +1,4 @@
+import ruRedirects from "../src/ru/redirects.json";
 type Env = {
   PRIVATE_PROJECTS_ACCESS_CODE?: string;
   PRIVATE_PROJECTS_COOKIE_SECRET?: string;
@@ -132,6 +133,17 @@ export const onRequest: PagesFunction<Env> = async ({ request, env, next }) => {
   if (url.hostname.toLowerCase() === SALTEDGE_HOST && (url.pathname === "/" || url.pathname === "/index.html")) {
     url.pathname = "/saltedge/";
     return Response.redirect(url.toString(), 302);
+  }
+
+  if (isRead && url.pathname.startsWith("/ru/")) {
+    const path = url.pathname.replace(/\/index\.html$/, "/").replace(/\/?$/, "/");
+    const target = (ruRedirects as Record<string,string>)[path] ??
+      (/^\/ru\/news\/(?:authors\/)?[a-z0-9_-]+\/$/i.test(path) ? path.slice(3) : undefined);
+    if (target) {
+      const location = new URL(target, url);
+      location.search = url.search;
+      return Response.redirect(location.href, 301);
+    }
   }
 
   if (/\/feed\/?$/.test(url.pathname)) {

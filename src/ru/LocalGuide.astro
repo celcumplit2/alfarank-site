@@ -12,7 +12,7 @@ const project=findProject(g.art);
    <div><p class="study-label">{g.place}</p>
     <h2 id="study-title">{g.heading}</h2><p>{g.lead}</p>
    </div>
-   <a class="study-art" href={order===6?"/ru/lp/wordpress-crm-integration/":project.tryHref}><span><Exhibit id={order===1||order===7?"real-estate-crm":g.art} proof={order===3||order===4||order===6} size={760}/></span><b>{g.link} ↗</b></a>
+   <a class="study-art" href={order===6?"#editor-example":project.tryHref}><span><Exhibit id={order===1||order===7?"real-estate-crm":g.art} proof={order===3||order===4||order===6} size={760}/></span><b>{order===6?"Посмотреть проверку статьи":g.link} ↗</b></a>
   </div>
   <div class="study-copy">
    {g.steps.map(([label,body,check],i)=><section class="study-step">
