@@ -52,6 +52,9 @@ function render(html, source, lang) {
   const missing = new Set();
   const t = value => {
     const key = value.trim();
+    if (source.endsWith("/thank-you/") && key==="Project Request Received | AlfaRank") {
+      return {en:key,ro:"Solicitarea de proiect a fost primită | AlfaRank",ru:"Заявка на проект получена | AlfaRank"}[lang];
+    }
     if (lang === "ru" || !/[а-яё]/i.test(key)) return value;
     const result = copy[key]?.[lang === "en" ? 0 : 1];
     if (!result) {

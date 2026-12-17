@@ -9,6 +9,7 @@ const pathFor = (source,lang) => (lang==="en"?"":"/"+lang)+source.slice(3);
 const routes=new Set(retained.flatMap(u=>langs.map(lang=>pathFor(u,lang))));
 const failures=[];
 if(routes.size!==108) throw Error("Expected 108 distinct routes");
+const titles = new Set();
 const signatures = new Map();
 const anchors = new Map();
 const links = [];
@@ -17,6 +18,9 @@ for(const source of retained) for(const lang of langs) {
   const error = text=>failures.push(path+" "+text);
   const html=read("dist"+path+"index.html");
   const tree=parse(html);
+  const title=html.match(/<title>([^<]+)<\/title>/)?.[1]?.trim();
+  if(!title || titles.has(title)) error("empty or duplicate page title");
+  titles.add(title);
   const elements=[];
   const text=[];
   function collect(n) {
