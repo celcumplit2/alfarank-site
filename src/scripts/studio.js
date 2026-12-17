@@ -16,7 +16,7 @@ export async function mount(root) {
     extra.hidden=kind!==0;
     extra.setAttribute("aria-pressed",String(corner));
     status.textContent=labels[kind][variant+3]+(kind===0 && corner?" · "+extra.textContent:"");
-    root.dataset.scene=String(kind);
+    root.dataset.studioScene=String(kind);
     if(loaded) rebuild(reset);
   }
   options.forEach((el,i)=>el.onclick=()=>{variant=i;select()});
