@@ -123,7 +123,7 @@ const pageCopy = {
       </section>
       {(example.slug === "banki" || example.slug === "port07") && <GameServices game={example.slug} locale={locale} />}
       {(example.slug === "banki" || example.slug === "port07") && <GameBusiness game={example.slug} locale={locale} />}
-      <section class="section case-presentation-lead indexed-case-summary">
+      <section class="section case-presentation-lead indexed-case-summary" data-public-tone="dark">
         {[caseCopy.challenge, caseCopy.method, caseCopy.result].map(([title, body]) => (
           <article class="case-detail-panel">
             <h2>{title}</h2>
@@ -214,7 +214,7 @@ const pageCopy = {
           ))}
         </section>
 
-        <section class="section case-presentation-flow">
+        <section class="section case-presentation-flow" data-public-tone="dark">
           <article class="case-detail-panel case-detail-panel--wide">
             <p class="eyebrow">{pageCopy.systemFlow}</p>
             <h2>{pageCopy.workflowTitle}</h2>
