@@ -1,4 +1,6 @@
 import ruRedirects from "../src/ru/redirects.json";
+import {newsDestination} from "../src/ru/news-destination.mjs";
+import releaseKey from "../.astro/private-release.json";
 type Env = {
   PRIVATE_PROJECTS_ACCESS_CODE?: string;
   PRIVATE_PROJECTS_COOKIE_SECRET?: string;
@@ -12,21 +14,25 @@ const DEFAULT_ACCESS_CODE = "AlfaProjects-2026!";
 const isProtectedProjectPath = (pathname: string) =>
   /^\/projects(?:\/|$)/.test(pathname) || /^\/(ro|ru)\/projects(?:\/|$)/.test(pathname);
 
-// Keep legacy articles in their original language and avoid a second redirect.
-function newsDestination(path: string) {
-  if (path === "/news/") return "/cases/#directions";
-  if (!/^\/news\/(?:authors\/)?[a-z0-9_-]+\/$/i.test(path)) return;
-  if (/\/(about|authors\/[^/]+|editorial-policy)\/$/.test(path)) return "/about/";
-  if (/testing|quality-engineering/.test(path)) return "/programs/wow-qa/";
-  if (/video|creative-operations/.test(path)) return "/programs/vidorix/";
-  if (/voice-agents|unified-api/.test(path)) return "/programs/salesanswer-live/";
-  if (/marketing|revops|engagement-b2b/.test(path)) return "/programs/adrevenue-loop/";
-  if (/customer-engagement|b2b-workflow|-cx-/.test(path)) return "/solutions/automate-lead-processing/";
-  if (/data-plane|streaming-data|databricks|data-foundations|data-exception/.test(path)) return "/solutions/build-data-monitoring-system/";
-  if (/content-|editorial/.test(path)) return "/capabilities/seo-content-infrastructure/";
-  if (/coaching/.test(path)) return "/programs/brieftospeak/";
-  if (/web-mobile|cloudflare-/.test(path)) return "/capabilities/web-product-development/";
-  return "/solutions/build-internal-tools/";
+async function privateDocument(request: Request, next: (request: Request)=>Promise<Response>) {
+  const url = new URL(request.url);
+  const path = url.pathname.replace(/\/index\.html$/, "/").replace(/\/?$/, "/");
+  url.pathname = "/sealed" + path + "page.bin";
+  url.search = "";
+  const asset = await next(new Request(url.href));
+  if (!asset.ok) return new Response(null,{status:404});
+  const payload = new Uint8Array(await asset.arrayBuffer());
+  const raw = Uint8Array.from(atob(releaseKey),c=>c.charCodeAt(0));
+  const key = await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);
+  const clear = await crypto.subtle.decrypt({
+    name:"AES-GCM", iv:payload.slice(0,12), additionalData:new TextEncoder().encode(path)
+  },key,payload.slice(12));
+  const headers = new Headers(asset.headers);
+  for(const name of ["content-length","content-encoding","etag","last-modified","accept-ranges","content-disposition"])headers.delete(name);
+  headers.set("content-type","text/html; charset=utf-8");
+  headers.set("cache-control","private, no-store");
+  headers.set("x-robots-tag","noindex, nofollow");
+  return new Response(request.method==="HEAD" ? null : clear,{headers});
 }
 
 const slashRedirects = new Set([
@@ -183,7 +189,7 @@ export const onRequest: PagesFunction<Env> = async ({ request, env, next }) => {
   const currentCookie = readCookie(request, COOKIE_NAME);
 
   if (currentCookie === expectedCookie) {
-    return next();
+    return privateDocument(request,next);
   }
 
   const projectSlug = projectSlugFromPath(url.pathname);
@@ -194,7 +200,7 @@ export const onRequest: PagesFunction<Env> = async ({ request, env, next }) => {
     const currentProjectCookie = readCookie(request, projectCookieNameFor(projectSlug));
 
     if (currentProjectCookie === expectedProjectCookie) {
-      return next();
+      return privateDocument(request,next);
     }
   }
 
