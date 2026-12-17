@@ -18,9 +18,10 @@ const c=studio[locale];
           <small>{furniture?c.furnitureNote:c.nav[7]}</small>
         </div>
 <script>
+  import {mount} from "@/scripts/studio.js";
   const root=document.querySelector<HTMLElement>("[data-studio]");
   if(root) {
-    import("@/scripts/studio.js").then(({mount})=>mount(root)).catch(()=>{
+    mount(root).catch(()=>{
       root.querySelector<HTMLElement>(".fallback")!.hidden=false;
       root.querySelectorAll<HTMLElement>("canvas,button,.hint").forEach(el=>el.hidden=true);
     });
@@ -33,6 +34,7 @@ const c=studio[locale];
   canvas:active { cursor:grabbing }
   .tabs,.variants { display:flex; flex-wrap:wrap; justify-content:center; gap:6px }
   .viewer button { display:inline-flex; align-items:center; justify-content:center; padding:8px 12px; min-height:42px; background:white; border:1px solid #c7dbed; border-radius:10px; font-size:14px; font-weight:650; color:#17385f; cursor:pointer }
+  .viewer button[hidden] { display:none }
   .viewer button:hover { border-color:#164dc3 }
   .viewer button[aria-pressed=true] { color:white; background:#164dc3; border-color:#164dc3 }
   .viewer [data-reset-view] { position:absolute; right:0; top:12px; font-size:24px; line-height:1 }

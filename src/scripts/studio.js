@@ -1,11 +1,29 @@
-import * as T from "three";
-import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-
-export function mount(root) {
+export async function mount(root) {
   const canvas = root.querySelector("canvas");
   const panel = root.querySelector("[data-view]");
   const labels = JSON.parse(root.dataset.labels);
   const status = root.querySelector("output");
+  let kind=Number(root.dataset.initial),variant=0, corner=false, yaw, elevation, span, height;
+  const tabs=[...root.querySelectorAll("[data-kind]")], options=[...root.querySelectorAll("[data-variant]")];
+  const extra=root.querySelector("[data-extra]");
+  let loaded=false;
+  function select(reset=false) {
+    tabs.forEach((el,i)=>el.setAttribute("aria-pressed",String(i===kind)));
+    options.forEach((el,i)=>{
+      el.textContent=labels[kind][i];
+      el.setAttribute("aria-pressed",String(i===variant));
+    });
+    extra.hidden=kind!==0;
+    extra.setAttribute("aria-pressed",String(corner));
+    status.textContent=labels[kind][variant+3]+(kind===0 && corner?" · "+extra.textContent:"");
+    root.dataset.scene=String(kind);
+    if(loaded) rebuild(reset);
+  }
+  options.forEach((el,i)=>el.onclick=()=>{variant=i;select()});
+  tabs.forEach((el,i)=>el.onclick=()=>{kind=i;variant=0;corner=false;select(true)});
+  extra.onclick=()=>{corner=!corner;select()};
+  select();
+  const [T,{RoundedBoxGeometry}]=await Promise.all([import("three"),import("three/addons/geometries/RoundedBoxGeometry.js")]);
   const renderer = new T.WebGLRenderer({canvas, antialias:true, alpha:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));
   renderer.shadowMap.enabled=true;
@@ -26,7 +44,7 @@ export function mount(root) {
   scene.add(plane);
   const navy=0x183250, snow=0xf9faf6, amber=0xffa51f, blue=0x2356bd, metal=0x92aabb;
   const colors=[0x087d80,0xd56035,0x3d57bc];
-  let kind=Number(root.dataset.initial),variant=0, corner=false, yaw, elevation, span, height;
+
   function mesh(geometry,color,x,y,z) {
     const obj=new T.Mesh(geometry,new T.MeshStandardMaterial({color,roughness:.78}));
     obj.position.set(x,y,z);
@@ -137,8 +155,6 @@ export function mount(root) {
     camera.lookAt(0,height,0);
     renderer.render(scene,camera);
   }
-  const tabs=[...root.querySelectorAll("[data-kind]")], options=[...root.querySelectorAll("[data-variant]")];
-  const extra=root.querySelector("[data-extra]");
   function rebuild(reset=false){
     for(const o of model.children){o.geometry.dispose();o.material.dispose()}
     model.clear();
@@ -146,20 +162,8 @@ export function mount(root) {
     span=[6.85,7.75,7.05,8][kind];
     height=[corner?.86:1.12,1.8,1.37,1.38][kind];
     [sofa,building,mechanism,terminal][kind]();
-    tabs.forEach((el,i)=>el.setAttribute("aria-pressed",String(i===kind)));
-    options.forEach((el,i)=>{
-      el.textContent=labels[kind][i];
-      el.setAttribute("aria-pressed",String(i===variant));
-    });
-    extra.hidden=kind!==0;
-    extra.setAttribute("aria-pressed",String(corner));
-    status.textContent=labels[kind][variant+3]+(kind===0 && corner?" · "+extra.textContent:"");
-    root.dataset.scene=String(kind);
     draw();
   }
-  options.forEach((el,i)=>el.onclick=()=>{variant=i;rebuild()});
-  tabs.forEach((el,i)=>el.onclick=()=>{kind=i;variant=0;corner=false;rebuild(true)});
-  extra.onclick=()=>{corner=!corner;rebuild()};
   canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId)};
   canvas.onpointermove=e=>{
     if(!canvas.hasPointerCapture(e.pointerId))return;
@@ -177,5 +181,6 @@ export function mount(root) {
   root.querySelector("[data-reset-view]").onclick=()=>rebuild(true);
   new ResizeObserver(()=>{renderer.setSize(panel.clientWidth,panel.clientHeight,false);draw()}).observe(panel);
   rebuild(true);
+  loaded=true;
   root.dataset.ready="true";
 }

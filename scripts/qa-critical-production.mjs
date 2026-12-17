@@ -62,6 +62,21 @@ for (const locale of ["en", "ro", "ru"]) {
   check(`${pathname} has PDF signature`, signature === "%PDF-", `${pathname} does not start with a PDF signature.`);
 }
 
+// A static fallback can serve HTML and redirects while the APIs are unavailable.
+{
+  const request = await fetch(baseUrl+"/api/start-project",{redirect:"manual"});
+  check("Enquiry endpoint rejects GET",request.status===405,"Enquiry API returned HTTP "+request.status+" instead of 405.");
+  await request.body?.cancel();
+  const session = await fetch(baseUrl+"/api/sales/session",{redirect:"manual"});
+  const result = await session.json().catch(()=>null);
+  check("Sales session API responds",session.status===200 && result?.authenticated===false && Array.isArray(result.users),"Invalid Sales session response, HTTP "+session.status);
+  for(const prefix of ["","/ro","/ru"]) {
+    const page = await fetch(baseUrl+prefix+"/projects/",{method:"HEAD",redirect:"manual"});
+    const target = new URL(page.headers.get("location")||"/",baseUrl);
+    check("Private pages require login "+prefix,page.status===302 && target.origin===baseUrl && target.pathname===prefix+"/access/","Missing access gate "+prefix+"/projects/");
+  }
+}
+
 const offers = {
   "automate-lead-processing": "/solutions/automate-lead-processing/",
   "ai-content-workflow": "/capabilities/seo-content-infrastructure/",
@@ -73,7 +88,7 @@ for (const prefix of ["", "/ro", "/ru"]) {
     const path = prefix + "/lp/" + slug + "/";
     const response = await fetch(baseUrl + path + "?utm_source=qa", {redirect:"manual"});
     const location = response.headers.get("location");
-    check(path+" redirects to the matching service",response.status===301 && location===baseUrl+prefix+target+"?utm_source=qa",path+" returned "+response.status+" "+location);
+    check(path+" redirects to the matching service",response.status===301 && location && new URL(location,baseUrl).href===baseUrl+prefix+target+"?utm_source=qa",path+" returned "+response.status+" "+location);
     await response.body?.cancel();
     const service = await fetchCritical(prefix+target);
     const html = await service.text();
