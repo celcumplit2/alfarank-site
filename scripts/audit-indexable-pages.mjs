@@ -9,7 +9,7 @@ const indexedCaseRoutes = new Set(Object.keys(indexedCases).flatMap((route) => [
 const studioRoutes = ["", "/ru", "/ro"].flatMap(prefix => [prefix + "/3d/", prefix + "/3d/furniture/"]);
 const programs = JSON.parse(await readFile(new URL("../src/data/program-pages.json", import.meta.url), "utf8"));
 const programRoutes = new Set(programs.map(item => item.href));
-const expectedIndexablePages = programRoutes.size + 192 + studioRoutes.length + indexedCaseRoutes.size;
+const expectedIndexablePages = programRoutes.size + 180 + studioRoutes.length + indexedCaseRoutes.size;
 
 async function listHtmlFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -76,22 +76,13 @@ const pages = await Promise.all(files.map(async (file) => {
 }));
 const indexable = pages.filter((page) => !page.robots.includes("noindex"));
 
-const requiredIndexable = ["/", "/cases/", "/news/", "/ru/alfa-pulse/", ...studioRoutes, ...indexedCaseRoutes, ...programRoutes];
-const newsHubRoutes = new Set([
-  "/news/about/",
-  "/news/editorial-policy/",
-  "/ro/news/about/",
-  "/ro/news/editorial-policy/",
-  "/ru/news/about/",
-  "/ru/news/editorial-policy/"
-]);
+const requiredIndexable = ["/", "/cases/", "/ru/alfa-pulse/", ...studioRoutes, ...indexedCaseRoutes, ...programRoutes];
 const requiredNoindexPatterns = [
-  /^\/news\/[^/]+\/$/,
-  /^\/(?:ro|ru)\/news\/[^/]+\/$/,
   /^\/cases\/[^/]+\/[^/]+\/$/,
   /^\/(?:ro|ru)\/cases\/[^/]+\/[^/]+\/$/
 ];
 const failures = [];
+if (pages.some(page=>/^\/(?:ro\/|ru\/)?news\//.test(page.route))) failures.push("Retired news URLs must only be served by redirects");
 // Keep the four original campaign assets intact behind the public service redirects.
 for (const slug of ["automate-lead-processing","ai-content-workflow","ecommerce-feed-system","wordpress-crm-integration"]) {
   const html = await readFile(path.join(distDir,"lp",slug,"index.html"),"utf8");
@@ -112,7 +103,7 @@ for (const route of requiredIndexable) {
 }
 
 for (const pattern of requiredNoindexPatterns) {
-  const matching = pages.filter((page) => pattern.test(page.route) && !newsHubRoutes.has(page.route) && !indexedCaseRoutes.has(page.route));
+  const matching = pages.filter((page) => pattern.test(page.route) && !indexedCaseRoutes.has(page.route));
   if (matching.length === 0) failures.push(`No pages matched expected noindex pattern: ${pattern}`);
   const incorrectlyIndexable = matching.filter((page) => !page.robots.includes("noindex"));
   if (incorrectlyIndexable.length > 0) {
@@ -138,7 +129,7 @@ for (const page of indexable) {
     }
   } else {
     const base = page.route.replace(/^\/(ru|ro)\//, "/");
-    const expected = ("/ru"+base in redirects || base.startsWith("/news/")) ? 3 : 4;
+    const expected = ("/ru"+base in redirects) ? 3 : 4;
     if (page.alternateCount !== expected) failures.push("Incorrect alternate count on "+page.route+" got "+page.alternateCount+" expected "+expected);
   }
 }
