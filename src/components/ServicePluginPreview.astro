@@ -45,7 +45,7 @@ const copy = {
     directoryLink: "Plugin on WordPress.org"
   }
 }[locale];
-const caseUrl = localizePath(route, locale);
+const caseUrl = locale==="ru" ? "#editor-example" : localizePath(route, locale);
 ---
 
 <figure class="plugin-preview" data-plugin-preview>

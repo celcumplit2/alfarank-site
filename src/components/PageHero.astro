@@ -1,5 +1,6 @@
 ---
 import SystemIcon from "@/components/SystemIcon.astro";
+import { destination } from "@/ru/destination";
 import { localizePath, translateCopy } from "@/data/i18n";
 import type { Locale } from "@/data/i18n";
 
@@ -198,7 +199,7 @@ const nodes = (visual?.nodes?.length ? visual.nodes : fallbackNodes).slice(0, 4)
   icon: node.icon ?? iconFromText(node.title) ?? coreIcon,
   detail: compact(translateCopy(locale, node.detail ?? stateList[(index + 1) % stateList.length]), 32),
   meter: node.meter ?? `${62 + ((hashString(node.title) + index * 9) % 31)}%`,
-  href: localizePath(node.href ?? fallbackHeroHref, locale)
+  href: destination(node.href ?? fallbackHeroHref, locale)
 }));
 
 const metrics = visual?.metrics?.length

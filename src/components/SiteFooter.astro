@@ -139,7 +139,7 @@ const companyDetails = [
 import {directions,selectedWorks} from "@/ru/directions";
 const isRu=locale==="ru";
 const footerNodes = isRu?[
- {title:"Разделы сайта",className:"footer-orbit-node--map",links:[["Что можно заказать","cases/#directions"],["Все проекты","cases/#work-projects"],["О нас","about"],["Отрасли","industries"],["Технологии","technologies"]].map(([label,path])=>({label,href:"/ru/"+path+(path.includes("#")?"":"/")}))},
+ {title:"AlfaRank",className:"footer-orbit-node--map",links:[["Что можно заказать","cases/#directions"],["Все проекты","cases/#work-projects"],["Обсудить проект","start-project"]].map(([label,path])=>({label,href:"/ru/"+path+(path.includes("#")?"":"/")}))},
  {title:"Услуги",className:"footer-orbit-node--capabilities",links:directions.map((d,i)=>({label:["Сайты","Магазины","CRM","Программы","Мониторинг","WordPress","SEO и локализация","3D и игры"][i],href:d.orderHref}))},
  {title:"Проекты",className:"footer-orbit-node--routes",links:selectedWorks},
  {title:footerCopy.standard,className:"footer-orbit-node--standard",links:[{label:"Карта сайта",href:"/ru/cases/#site-map"},{label:"ALFA Pulse",href:"/ru/alfa-pulse/"}]}
@@ -176,7 +176,7 @@ const footerNodes = isRu?[
     <p>{isRu?"Сайты, магазины, программы и 3D для бизнеса. Выберите услугу или начните с примеров работ.":footerCopy.brandNote}</p>
     <div class="footer-orbit-core__actions">
       <a class="footer-cta" href={localizePath("/start-project/", locale)}>{isRu?"Обсудить проект":t(locale, "startProject")}</a>
-      <a class="footer-mini-link" href={localizePath("/partner-program/", locale)}>{t(locale, "partnerProgram")}</a>
+      <a class="footer-mini-link" href={isRu?"/ru/cases/#work-projects":localizePath("/partner-program/", locale)}>{isRu?"Все проекты":t(locale, "partnerProgram")}</a>
     </div>
     <small><i></i>{footerCopy.coreState}</small>
   </section>

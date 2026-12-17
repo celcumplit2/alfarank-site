@@ -1,9 +1,9 @@
 ---
 import {directions} from "./directions";
-const links=[["about","О компании"],["contact","Контакты"],["partner-program","Партнёрам"],["industries","Отрасли"],["technologies","Технологии"],["sitemap","Карта сайта"],["privacy-policy","Конфиденциальность"],["terms-and-conditions","Условия"],["cookie-policy","Файлы cookie"]];
+const links=[["start-project","Контакты"],["privacy-policy","Конфиденциальность"],["terms-and-conditions","Условия"],["cookie-policy","Файлы cookie"]];
 ---
 <footer class="ru-bottom" data-no-translate>
-<div><a href="/ru/"><b>AlfaRank</b></a><a href="/ru/start-project/">Обсудить проект ↗</a><a href="/ru/cases/">Все проекты</a></div>
+<div><a href="/ru/"><b>AlfaRank</b></a><a href="/ru/start-project/">Обсудить проект ↗</a><a href="/ru/cases/#work-projects">Все проекты</a></div>
 <div><a href="/ru/cases/#directions"><strong>Услуги</strong></a>{directions.map(g=><a href={g.orderHref}>{g.title}</a>)}</div>
-{[links.slice(0,6),links.slice(6)].map((set,i)=><div><strong>{i?"Справка":"Компания"}</strong>{set.map(([url,text])=><a href={"/ru/"+url+"/"}>{text}</a>)}</div>)}
+{[links.slice(0,1),links.slice(1)].map((set,i)=><div><strong>{i?"Справка":"Связаться"}</strong>{set.map(([url,text])=><a href={"/ru/"+url+"/"}>{text}</a>)}</div>)}
 </footer>

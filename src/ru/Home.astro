@@ -14,7 +14,7 @@ import technologyBackdrop from "@/assets/home/technology-backdrop.png";
 import workflowImage from "@/assets/home/workflow-system.png";
 import "@/styles/home-landing.css";
 import "@/styles/home-motion.css";
-import { getLocalizedCollections, localizePath, translateCopy } from "@/data/i18n";
+import { localizePath, translateCopy } from "@/data/i18n";
 import type { Locale } from "@/data/i18n";
 
 type Props = {
@@ -23,28 +23,26 @@ type Props = {
 
 const { locale = "en" } = Astro.props;
 const technologyImage = await getImage({ src: technologyBackdrop, width: 1440, format: "webp", quality: 81 });
-const { home, technologies } = getLocalizedCollections(locale);
-
 const sectors = [
-  ["service-businesses", "Услуги", "Назначить повторный звонок"],
-  ["ecommerce", "Интернет-магазины", "Рассчитать заказ со сборкой"],
-  ["media-content-projects", "Редакции", "Проверить статью перед выпуском"],
-  ["travel", "Туризм", "Проверить необычный тариф"],
-  ["local-business", "Недвижимость", "Найти объект по параметрам"],
-  ["saas-mvp", "Онлайн-сервисы", "Собрать страницу с расчётом"],
-  ["data-heavy-businesses", "Аналитика", "Отобрать освободившиеся домены"]
+  ["reper-real-estate-website", "Сайт недвижимости", "Найти квартиру и записаться на просмотр"],
+  ["mobila-moldova", "Магазин мебели", "Узнать цену заказа с доставкой и сборкой"],
+  ["sales-tracker", "Sales Tracker", "Посмотреть, кому пора перезвонить"],
+  ["checontai-content-checker", "ChecontAI", "Проверить текст до публикации"],
+  ["say-to-slides", "SayToSlides", "Собрать презентацию из текста"],
+  ["furniphotocad", "FurniPhotoCAD", "Повернуть шкаф и рассмотреть детали"],
+  ["port07", "Порт 07", "Управлять краном в браузере"]
 ] as const;
 const featured=["mobila-moldova","bella-desktop","banki","port07","fido","terra-return"].map(findProject);
 const chapters = [
   ["capabilities", "Примеры работ"], ["projects", "Демонстрации"],
   ["solutions", "Задачи клиентов"], ["blueprint", "Путь заказа"],
-  ["tech", "Технологии"], ["industries", "Отрасли"]
+  ["tech", "Что можно заказать"], ["industries", "Примеры проектов"]
 ] as const;
 const systemPath=[
  {title:"Услуги",text:"Что заказать",href:"/cases/#directions"},
  {title:"Проекты",text:"Посмотреть работы",href:"/cases/#work-projects"},
  {title:"Демо",text:"Попробовать",href:"/#home-projects"},
- {title:"О нас",text:"Кто мы",href:"/about/"},
+ {title:"Заказ",text:"Как это работает",href:"/#home-blueprint"},
  {title:"Обсудить",text:"Описать задачу",href:"/start-project/"}
 ];
 const commandFieldNodes=directions.map((g,i)=>({
@@ -53,30 +51,20 @@ const commandFieldNodes=directions.map((g,i)=>({
  detail:["Поиск по объектам","Заказ мебели","Заявки и звонки","Редакторы и обучение","Цены и домены","Проверка статей","Языковые версии","Модели и симуляторы"][i]
 }));
 
-import { technologyLinks } from "./technology-links";
-import { getTechnologies } from "@/data/i18n";
-const technologyIcons: Record<string, string> = {
-  WordPress: "content",
-  Astro: "space",
-  "Next.js": "web",
-  APIs: "api",
-  "AI models": "ai",
-  "Automation tools": "tools",
-  Scraping: "monitor",
-  "Data processing": "data",
-  "Video generation": "media",
-  Analytics: "ranking",
-  "CRM integrations": "lead",
-  "Cloudflare Pages": "product"
-};
-
-const technologyRadar = getTechnologies("en").slice(0, 12).map((tech, index) => ({
-  tech: technologies[index],
-  slot: index + 1,
-  href: technologyLinks[tech] ?? "/technologies/",
-  icon: technologyIcons[tech] ?? "api"
-}));
-
+const offers = [
+  ["Сайт","Получать обращения с сайта",directions[0].orderHref],
+  ["Магазин","Продавать товары онлайн",directions[1].orderHref],
+  ["CRM","Вести клиентов и сделки",directions[2].orderHref],
+  ["Программа","Упростить работу команды",directions[3].orderHref],
+  ["Цены","Отслеживать цены и остатки",directions[4].orderHref],
+  ["WordPress","Добавить функцию на сайт",directions[5].orderHref],
+  ["SEO","Проверить сайт для поиска",directions[6].orderHref],
+  ["3D и игры","Создать модель или игру",directions[7].orderHref],
+  ["Заявки","Передавать заявки менеджеру","/ru/lp/automate-lead-processing/"],
+  ["Каталог","Обновлять товары из прайса","/ru/lp/ecommerce-feed-system/"],
+  ["Формы","Связать WordPress с CRM","/ru/lp/wordpress-crm-integration/"],
+  ["Статьи","Готовить статьи к публикации","/ru/lp/ai-content-workflow/"]
+] as const;
 const routeEngine=[
  [2,"Теряются заявки","План контактов","sales-tracker"],
  [3,"Нужны слайды","Из текста в слайд","say-to-slides"],
@@ -261,43 +249,41 @@ const blueprintStations=[
   <div class="home-band home-band--tech" style={{ "--home-radar-image": `url(${technologyImage.src})` }} id="home-tech" data-home-band="tech">
     <section class="section tech-radar-showcase" aria-labelledby="home-tech-title">
       <div class="tech-radar-copy">
-        <p class="eyebrow">{translateCopy(locale, "Technology layer")}</p>
-        <h2 id="home-tech-title">{"Какие системы можно соединить"}</h2>
-        <p>Выберите технологию на радаре, чтобы узнать, как мы применяем её в проектах.</p>
+        <p class="eyebrow">Услуги</p>
+        <h2 id="home-tech-title">Что можно заказать</h2>
+        <p>Выберите задачу. На странице услуги вы увидите примеры работ, узнаете, что входит в заказ и от чего зависит цена.</p>
         <div class="section-actions">
-          <a class="button secondary" href={localizePath("/technologies/", locale)}>{translateCopy(locale, "View Technologies")}</a>
+          <a class="button secondary" href="/ru/start-project/">Обсудить задачу</a>
         </div>
       </div>
-      <div class="tech-radar" aria-label="Technology radar" data-home-motion="radar">
-        <div class="home-radar-sweep" aria-hidden="true"></div>
-        <div class="tech-radar__ring tech-radar__ring--outer"></div>
-        <div class="tech-radar__ring tech-radar__ring--inner"></div>
-        <div class="tech-radar__core">
-          <SystemIcon name="api" />
-          <strong>{translateCopy(locale, "Stack logic")}</strong>
-          <span>{translateCopy(locale, "CMS / AI / Data / APIs / Deploy")}</span>
+      <nav class="offer-dial" aria-label="Что можно заказать" data-no-translate>
+        <div class="dial-face" aria-hidden="true"><div class="dial-beam"></div></div>
+        <div class="dial-center" aria-hidden="true">
+          <span>AlfaRank</span>
+          <strong>Выберите услугу</strong>
         </div>
-        {technologyRadar.map((item) => (
-          <a class:list={["tech-radar__chip", `tech-radar__chip--${item.slot}`]} href={localizePath(item.href, locale)}>
-            <SystemIcon name={item.icon} />
-            <span>{item.tech}</span>
+        {offers.map(([name,task,href],i)=>{
+          const angle=i*Math.PI/6;
+          return <a href={href} data-task={task} aria-label={name+" — "+task}
+            style={{left:(50+40*Math.sin(angle))+"%",top:(50-40*Math.cos(angle))+"%"}}>
+            <i aria-hidden="true"></i><span>{name}</span>
           </a>
-        ))}
-      </div>
+        })}
+      </nav>
     </section>
   </div>
 
   <div class="home-band home-band--industries home-light" id="home-industries" data-home-band="industries">
     <section class="section sector-index" aria-labelledby="industry-trajectory-title" data-no-translate>
       <div class="sector-intro">
-        <p class="eyebrow">Отрасли</p>
-        <h2 id="industry-trajectory-title">Что можно упростить в вашей работе</h2>
+        <p class="eyebrow">Проекты</p>
+        <h2 id="industry-trajectory-title">Что мы уже сделали</h2>
         <Image src={industryImage} alt="" widths={[420,760,1152,1440]}
           sizes="(max-width: 860px) 88vw, 38vw" format="webp" quality={91} loading="lazy" decoding="async" />
       </div>
-      <nav aria-label="Примеры по отраслям">
+      <nav aria-label="Посмотреть проекты">
         {sectors.map(([slug,title,task]) => (
-          <a href={"/ru/industries/#"+slug}>
+          <a href={findProject(slug).tryHref}>
             <strong>{title}</strong><span>{task}</span><b aria-hidden="true">↗</b>
           </a>
         ))}
@@ -312,7 +298,7 @@ const blueprintStations=[
         <h2>Что обсудим до начала работы</h2>
         <p>Расскажите, что хотите сделать. Можно дать ссылку на похожий проект или описать задачу своими словами.</p>
         <p>Обсудим, что понадобится для первого запуска, сколько это займёт и от чего зависит цена.</p>
-        <div class="section-actions"><a class="button primary" href="/ru/start-project/">Обсудить проект</a><a class="button secondary" href="/ru/about/#team">Кто ведёт проект</a></div>
+        <div class="section-actions"><a class="button primary" href="/ru/start-project/">Обсудить проект</a><a class="button secondary" href="/ru/cases/#work-projects">Посмотреть проекты</a></div>
       </div><div class="glass-panel"><ul class="feature-list">
       <li>Кто будет пользоваться системой и с чего начинается работа?</li><li>Откуда поступают данные и куда передать результат?</li><li>Как проверим первый рабочий сценарий вместе с вами?</li></ul></div>
     </section>
@@ -325,6 +311,12 @@ const blueprintStations=[
 <script>
   import { connectSectionMotion } from "@/scripts/section-motion";
 
+  for (const dial of document.querySelectorAll<HTMLElement>(".offer-dial")) {
+    const label=dial.querySelector("strong")!;
+    const initial=label.textContent;
+    const update=()=>{label.textContent=dial.querySelector<HTMLAnchorElement>("a:hover, a:focus-visible")?.dataset.task ?? initial};
+    for (const event of ["pointerover","pointerout","focusin","focusout"]) dial.addEventListener(event,()=>requestAnimationFrame(update));
+  }
   const scenes = document.querySelectorAll<HTMLElement>("[data-home-motion]");
   const activate = (scene: HTMLElement) => {
     if (scene.dataset.homeMotion === "industries") {
@@ -455,4 +447,54 @@ const blueprintStations=[
     .ru-original .route-engine .route-output::after { display:grid; left:auto; right:12px; }
     .ru-original .route-engine :is(.route-pulse,.route-output) { padding-right:52px; }
   }
+</style>
+
+<style>
+  .offer-dial {
+    position:relative; isolation:isolate; width:min(100%, 690px); aspect-ratio:1;
+    margin:0 auto; container-type:inline-size; color:#f6fbff;
+  }
+  .dial-face,.dial-beam,.dial-center,.dial-face::after,.dial-face::before {
+    position:absolute; border-radius:50%; pointer-events:none;
+  }
+  .dial-face {
+    inset:1%; overflow:hidden; border:1px solid #71ceff77;
+    background:radial-gradient(circle, #0c3759 0%, #082641e6 58%, #041932aa 100%);
+    box-shadow:inset 0 0 36px #3fbaff21, 0 0 60px #1d94e21c;
+  }
+  .dial-face::before {
+    content:""; inset:1%; background:repeating-conic-gradient(#a3dbfa99 0deg .22deg, transparent .22deg 3deg);
+    mask:radial-gradient(closest-side,transparent 96%,black 96.2%);
+  }
+  .dial-face::after {
+    content:""; inset:9.15%; border:1px solid #7ecbfb59;
+    background:radial-gradient(closest-side, transparent 70%, #70c4ff45 70.2% 70.6%, transparent 71%),
+      repeating-conic-gradient(#80d8ff29 0 .25deg, transparent .25deg 30deg);
+  }
+  .dial-beam {
+    inset:0; background:conic-gradient(from 0deg,transparent 292deg,#1695eb30 332deg,#36daff65 359deg,#b9feffbf 359.8deg,transparent 360deg);
+    animation:offer-scan 16s linear infinite;
+  }
+  @keyframes offer-scan {to {transform:rotate(1turn)}}
+  @media (prefers-reduced-motion:reduce) {.dial-beam{animation:none;transform:rotate(60deg)}}
+  .dial-center {
+    inset:29%; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:4%; gap:1.8cqw; text-align:center;
+    background:radial-gradient(circle at 50% 20%,#134268,#051932 88%);
+    border:1px solid #77cbff80;box-shadow:0 0 0 1.4cqw #0a2e4a99,0 0 32px #2bbaff38;
+  }
+  .dial-center span {font-size:clamp(10px,2.1cqw,14px);font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#7ce2ff}
+  .dial-center strong {font-size:clamp(13px,3.65cqw,25px);line-height:1.14;text-wrap:balance;}
+  .offer-dial a {
+    position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;align-content:center;
+    width:19%;min-height:44px;gap:1.25cqw;text-align:center;text-decoration:none;
+    font-size:clamp(11px,3cqw,19px);font-weight:700;line-height:1.15;color:#f7fcff;
+    text-shadow:0 1px 4px #04162c,0 0 7px #04162c;border-radius:12px;
+  }
+  .offer-dial a i {width:2.2cqw;aspect-ratio:1;border-radius:50%;background:#8beaff;box-shadow:0 0 0 5px #0c3859,0 0 0 6px #48b6e997,0 0 18px #3ad9ff}
+  .offer-dial a:is(:hover,:focus-visible){color:#a6f6ff;z-index:1}
+  .offer-dial a:is(:hover,:focus-visible) i {background:white;box-shadow:0 0 0 5px #027fba,0 0 0 7px #79efff,0 0 26px #29dfff}
+  .offer-dial a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .offer-dial:focus-within .dial-beam{animation-play-state:paused}
+  @media(max-width:860px){.ru-original #home-tech .tech-radar-showcase{grid-template-columns:1fr}}
 </style>

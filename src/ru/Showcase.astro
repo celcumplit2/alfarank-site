@@ -15,7 +15,7 @@ const list=g?g.ids.filter((_,i)=>![3,4].includes(g.order)||i<2).map((key,i)=>{
 const themes=[
  ['Как макет','становится сайтом','Посмотрите, как FIDO собирает страницу из макета Figma. Затем проверьте на готовом сайте недвижимости, удобно ли выбрать район, найти квартиру и записаться на просмотр.'],
  ['Карточка товара','и корзина','Сравните два примера из магазина мебели. У шкафа важны габариты, у заказа стола — отдельная стоимость доставки и сборки.'],
- ['Рабочий день','менеджера','На снимке Sales Tracker найдите дату следующего контакта. В кейсе агентства посмотрите, как связаны запрос покупателя, квартира и показ.'],
+ ['Рабочий день','менеджера','На снимке Sales Tracker найдите дату следующего контакта. В проекте агентства посмотрите, как связаны запрос покупателя, квартира и показ.'],
  ['Готовые редакторы','для предложений','В Bella Desktop можно сверстать страницу прайса, в SayToSlides — исправить слайд. Если цена проходит согласование в нескольких отделах, отдельно настроим права и историю изменений.'],
  ['Как проверяем','другие источники','Для авиабилета повторно запрашиваем тариф. В сводке доменов исключаем повторы. На витрине после обновления проверяем, видна ли кнопка покупки с телефона.'],
  ['Проверка текста','в WordPress','В черновике говорится, что фильтр улучшает поиск. Посмотрите, как редактор заменяет обещание короткой инструкцией по выбору квартиры.'],
@@ -48,7 +48,7 @@ const situations=['Следующий контакт','Показ объекта
 <section class:list={['mast',g?'theme-'+g.order:'flagship']}>
 <div class="wrap lead">
  <div class="pitch">
- <a class="ey" href={g?'/ru/cases/#directions':'/ru/'}>{g?'← Направления　 /　 0'+g.order:'AlfaRank　 /　 Главная'}</a>
+ <a class="ey" href={g?'/ru/cases/#directions':'/ru/'}>{g?'← Все услуги　 /　 0'+g.order:'AlfaRank　 /　 Главная'}</a>
  {g?<h2>{first} <em>{last}</em></h2>:<h1>{first} <em>{last}</em></h1>}
  <p>{intro}</p>
  <div class="links"><a class="go" href={g?g.order===8?"#contact":"#service-request":"#work-projects"}>{g?"Обсудить задачу":"Выбрать проект"} ↓</a>
@@ -75,10 +75,10 @@ const situations=['Следующий контакт','Показ объекта
 <section class="wrap works" id="work-projects"><h2 id="programs">Все проекты</h2>
 <form class="filters" data-filter>
 <select data-native-select aria-label="Категория проекта" name="area"><option value="">Все категории</option>{directions.map((d,i)=><option value={d.id}>{["Сайты","Магазины","CRM","Программы","Мониторинг","WordPress","SEO и языки","3D и игры"][i]}</option>)}</select>
-<select data-native-select name="tech" aria-label="Технология"><option value="">Все технологии</option>{[...new Set(list.flatMap(p=>p.tech))].map(t=><option>{t}</option>)}</select>
+<select data-native-select name="kind" aria-label="Тип проекта"><option value="">Все типы проектов</option>{[...new Set(list.map(p=>p.type))].map(t=><option>{t}</option>)}</select>
 <label><input type="checkbox" name="app"/> Программы</label><label><input type="checkbox" name="demo"/> Можно попробовать</label>
 <button type="reset">Сбросить</button><output aria-live="polite"></output></form>
-<div class="rows">{list.map((p,i)=><article data-wide={(list.length===2||list.length===4||list.length===5&&i<2||list.length>6&&i%5<2)||undefined} data-solo={list.length===1||undefined} data-app={String(p.href.includes("/programs/"))} data-demo={String(p.interactive||p.key==="reper-real-estate-website")} data-area={directions.filter(d=>d.ids.includes(p.key)).map(d=>d.id).join("|")} data-tech={p.tech.join("|")}>
+<div class="rows">{list.map((p,i)=><article data-wide={(list.length===2||list.length===4||list.length===5&&i<2||list.length>6&&i%5<2)||undefined} data-solo={list.length===1||undefined} data-app={String(p.href.includes("/programs/"))} data-demo={String(p.interactive||p.key==="reper-real-estate-website")} data-area={directions.filter(d=>d.ids.includes(p.key)).map(d=>d.id).join("|")} data-kind={p.type}>
 <a class="print" href={p.href} aria-label={p.name}><Exhibit id={p.key} proof={false} size={740}/></a>
 <div><small>{p.type} · {p.name}</small><h3><a href={p.href}>{p.need}</a></h3><p>{p.description}</p>
 <a class="act" href={p.tryHref}>{p.action} ↗</a></div>
@@ -116,7 +116,7 @@ for(const f of document.querySelectorAll<HTMLFormElement>('[data-filter]')){
    row.toggleAttribute('data-wide',count%3===1 ? i<4 : count%3===2 ? i<2 : false);
  });
  f.querySelector('output')!.value=count?'Найдено проектов — '+count:'Совпадений нет. Снимите один из фильтров.';
- for(const k of ['app','demo','tech','area'])q.delete(k);for(const [k,v] of values)if(v)q.set(k,v);
+ for(const k of ['app','demo','tech','kind','area'])q.delete(k);for(const [k,v] of values)if(v)q.set(k,v);
  history.replaceState(null,'',location.pathname+(q.size?'?'+q:'')+(location.hash==='#programs'?'#work-projects':location.hash));
  }
  f.onchange=filter;f.onsubmit=e=>e.preventDefault();f.onreset=()=>setTimeout(filter);filter();
