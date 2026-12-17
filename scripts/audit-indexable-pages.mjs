@@ -92,6 +92,11 @@ const requiredNoindexPatterns = [
   /^\/(?:ro|ru)\/cases\/[^/]+\/[^/]+\/$/
 ];
 const failures = [];
+// Keep the four original campaign assets intact behind the public service redirects.
+for (const slug of ["automate-lead-processing","ai-content-workflow","ecommerce-feed-system","wordpress-crm-integration"]) {
+  const html = await readFile(path.join(distDir,"lp",slug,"index.html"),"utf8");
+  if(!html.includes("landing_offer") || html.includes("Digital systems that connect, automate, and perform.")) failures.push("Missing original offer "+slug);
+}
 
 if (retained.length !== 36 || new Set(retained).size !== 36) failures.push("Expected 36 unique RU routes");
 for (const route of retained) {

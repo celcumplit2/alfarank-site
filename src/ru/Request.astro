@@ -16,32 +16,33 @@ import "@/styles/product-landing.css";
 </ProductLeadForm></section>
 </Layout>
 <script>
-import {industryWork} from "./industry-work";
+
 import publicPaths from "./retained.json";
 const topic=document.querySelector<HTMLInputElement>('#topic')!;
 const params=new URLSearchParams(location.search);
-// Keep source_path on the form for routing. Store only a public RU path as its origin.
+// Accept only a public landing page in the current language.
+const lang=document.documentElement.lang;
+const prefix=lang==="en"?"":"/"+lang;
+const allowed=new Set(publicPaths.map(path=>prefix+path.slice(3)));
 const landing=topic.form!.elements.namedItem("landing_page");
 if(landing instanceof HTMLInputElement){
  for(const candidate of [params.get("landing_page"),params.get("lp"),document.referrer]){
   if(!candidate) continue;
   try{
    const url=new URL(candidate,location.origin);
-   if(url.origin!==location.origin || url.pathname===location.pathname || !publicPaths.includes(url.pathname)) continue;
+   if(url.origin!==location.origin || url.pathname===location.pathname || !allowed.has(url.pathname)) continue;
    landing.value=url.pathname;
    break;
   }catch{continue}
  }
 }
 const opts=[...document.querySelectorAll<HTMLOptionElement>('#topics option')];
-const sector=params.get('offer')?.replace(/^industry-/,'');
-const area=opts.find(o=>o.dataset.area===params.get('direction'))?.value
- ??(sector?industryWork[sector]?.[1]:undefined);
+const area=opts.find(o=>o.dataset.area===params.get("direction"))?.value;
 const work=opts.find(o=>o.dataset.work===params.get('from'))?.value;
 topic.value=[area,work].filter(Boolean).join(' · ')||topic.value;
 function sync(){
  const fields=topic.form!.elements;
- for(const k of ['desired_result','desired_output','project_type'])(fields.namedItem(k) as HTMLInputElement).value=topic.value.trim()||'Обсудить проект';
+ for(const k of ['desired_result','desired_output','project_type'])(fields.namedItem(k) as HTMLInputElement).value=topic.value.trim()||topic.defaultValue;
 }
 topic.addEventListener('input',sync);sync();
 </script>

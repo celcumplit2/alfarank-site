@@ -62,11 +62,23 @@ for (const locale of ["en", "ro", "ru"]) {
   check(`${pathname} has PDF signature`, signature === "%PDF-", `${pathname} does not start with a PDF signature.`);
 }
 
-for (const slug of ["automate-lead-processing", "ai-content-workflow", "ecommerce-feed-system", "wordpress-crm-integration"]) {
-  const pathname = `/lp/${slug}/`;
-  const response = await fetchCritical(pathname);
-  const html = await response.text();
-  check(`${pathname} is a landing offer`, html.includes(`landing_offer`) && !html.includes("Digital systems that connect, automate, and perform."), `${pathname} fell back to the home page.`);
+const offers = {
+  "automate-lead-processing": "/solutions/automate-lead-processing/",
+  "ai-content-workflow": "/capabilities/seo-content-infrastructure/",
+  "ecommerce-feed-system": "/capabilities/ecommerce-systems/",
+  "wordpress-crm-integration": "/capabilities/wordpress-api-integrations/"
+};
+for (const prefix of ["", "/ro", "/ru"]) {
+  for (const [slug, target] of Object.entries(offers)) {
+    const path = prefix + "/lp/" + slug + "/";
+    const response = await fetch(baseUrl + path + "?utm_source=qa", {redirect:"manual"});
+    const location = response.headers.get("location");
+    check(path+" redirects to the matching service",response.status===301 && location===baseUrl+prefix+target+"?utm_source=qa",path+" returned "+response.status+" "+location);
+    await response.body?.cancel();
+    const service = await fetchCritical(prefix+target);
+    const html = await service.text();
+    check(path+" leads to an enquiry form",html.includes('action="/api/start-project"') && html.includes("landing_offer"),target+" missing enquiry form");
+  }
 }
 
 for (const pathname of [
@@ -95,16 +107,18 @@ for (const pathname of [
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   const approvedCases = JSON.parse(await readFile(new URL("../src/data/indexable-cases.json", import.meta.url), "utf8"));
   const retained = JSON.parse(await readFile(new URL("../src/ru/retained.json", import.meta.url), "utf8"));
-  const approvedCasePaths = new Set(Object.keys(approvedCases).flatMap((route) => [route, "/ro" + route, "/ru" + route]).filter(path => !path.startsWith("/ru/") || retained.includes(path)));
+  const approvedCasePaths = new Set(Object.keys(approvedCases).flatMap((route) => [route, "/ro" + route, "/ru" + route]).filter(path => retained.includes("/ru"+path.replace(/^\/(ro|ru)\//,"/"))));
   const paths = urls.map((url) => new URL(url).pathname);
+  const expectedPaths = retained.filter(path=>!path.endsWith("/thank-you/")).flatMap(path=>[path,path.slice(3),"/ro"+path.slice(3)]);
+  check("All three public languages have the approved sitemap", paths.length===105 && expectedPaths.every(path=>paths.includes(path)));
   const ruPaths = paths.filter(path => path.startsWith("/ru/"));
   check("Russian sitemap matches the approved public pages", retained.length === 36 && ruPaths.length === 35 && ruPaths.every(path => retained.includes(path) && path !== "/ru/start-project/thank-you/"));
   const caseDetailPaths = paths.filter((route) => /^\/cases\/[^/]+\/[^/]+\/$/.test(route.replace(/^\/(ro|ru)/, "")));
   const unapprovedCases = caseDetailPaths.filter((route) => !approvedCasePaths.has(route));
   const missingCases = [...approvedCasePaths].filter((route) => !caseDetailPaths.includes(route));
   const programs = JSON.parse(await readFile(new URL("../src/data/program-pages.json", import.meta.url), "utf8"));
-  const programPaths = new Set(programs.map(({href}) => href));
-  const publishedPrograms = paths.filter(route => route.startsWith("/ru/programs/"));
+  const programPaths = new Set(programs.flatMap(({href}) => [href,href.slice(3),"/ro"+href.slice(3)]));
+  const publishedPrograms = paths.filter(route => /^\/(?:ro\/|ru\/)?programs\//.test(route));
   check("Sitemap lists all approved programs", publishedPrograms.length === programPaths.size && publishedPrograms.every(route => programPaths.has(route)), "Unexpected or missing program routes.");
   const nonCaseCount = paths.length - caseDetailPaths.length - publishedPrograms.length;
   check("Sitemap stays within the curated crawl set", nonCaseCount <= 200, `Sitemap advertises ${nonCaseCount} non-case URLs.`);

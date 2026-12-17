@@ -41,7 +41,9 @@ for(const section of document.querySelectorAll<HTMLElement>('[data-property-requ
  select(buttons[0]);
  for(const link of document.querySelectorAll<HTMLAnchorElement>('#scale [data-product-topic]')){
   link.addEventListener('click',()=>{
-   form.querySelector('textarea')!.placeholder='Что требуется по направлению «'+link.dataset.productTopic+'»?';
+   const lang=document.documentElement.lang;
+   const prefix=lang==="en"?"What do you need for ":lang==="ro"?"Ce vă trebuie pentru ":"Что требуется по направлению ";
+   form.querySelector('textarea')!.placeholder=prefix+'«'+link.dataset.productTopic+'»?';
   });
  }
 }

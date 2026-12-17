@@ -12,6 +12,23 @@ const DEFAULT_ACCESS_CODE = "AlfaProjects-2026!";
 const isProtectedProjectPath = (pathname: string) =>
   /^\/projects(?:\/|$)/.test(pathname) || /^\/(ro|ru)\/projects(?:\/|$)/.test(pathname);
 
+// Keep legacy articles in their original language and avoid a second redirect.
+function newsDestination(path: string) {
+  if (path === "/news/") return "/cases/#directions";
+  if (!/^\/news\/(?:authors\/)?[a-z0-9_-]+\/$/i.test(path)) return;
+  if (/\/(about|authors\/[^/]+|editorial-policy)\/$/.test(path)) return "/about/";
+  if (/testing|quality-engineering/.test(path)) return "/programs/wow-qa/";
+  if (/video|creative-operations/.test(path)) return "/programs/vidorix/";
+  if (/voice-agents|unified-api/.test(path)) return "/programs/salesanswer-live/";
+  if (/marketing|revops|engagement-b2b/.test(path)) return "/programs/adrevenue-loop/";
+  if (/customer-engagement|b2b-workflow|-cx-/.test(path)) return "/solutions/automate-lead-processing/";
+  if (/data-plane|streaming-data|databricks|data-foundations|data-exception/.test(path)) return "/solutions/build-data-monitoring-system/";
+  if (/content-|editorial/.test(path)) return "/capabilities/seo-content-infrastructure/";
+  if (/coaching/.test(path)) return "/programs/brieftospeak/";
+  if (/web-mobile|cloudflare-/.test(path)) return "/capabilities/web-product-development/";
+  return "/solutions/build-internal-tools/";
+}
+
 const slashRedirects = new Set([
   "/alfa-pulse",
   "/ro/alfa-pulse",
@@ -135,12 +152,14 @@ export const onRequest: PagesFunction<Env> = async ({ request, env, next }) => {
     return Response.redirect(url.toString(), 302);
   }
 
-  if (isRead && url.pathname.startsWith("/ru/")) {
+  if (isRead && !onGameHost && url.hostname !== SALTEDGE_HOST) {
     const path = url.pathname.replace(/\/index\.html$/, "/").replace(/\/?$/, "/");
-    const target = (ruRedirects as Record<string,string>)[path] ??
-      (/^\/ru\/news\/(?:authors\/)?[a-z0-9_-]+\/$/i.test(path) ? path.slice(3) : undefined);
+    const prefix = path.match(/^\/(?:ru|ro)(?=\/)/)?.[0] ?? "";
+    const base = path.slice(prefix.length);
+    const legacy = (ruRedirects as Record<string, string>)["/ru" + base];
+    const target = base.startsWith("/news/") ? newsDestination(base) : legacy?.slice(3);
     if (target) {
-      const location = new URL(target, url);
+      const location = new URL(prefix + target, url);
       location.search = url.search;
       return Response.redirect(location.href, 301);
     }
