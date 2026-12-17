@@ -1,5 +1,7 @@
 ---
 import LiquidBackground from "@/components/LiquidBackground.astro";
+import Bottom from "@/ru/Bottom.astro";
+import SiteFooterBand from "@/components/SiteFooterBand.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import {
@@ -46,13 +48,18 @@ const {
 
 const siteUrl = Astro.site ?? new URL("https://alfarank.com");
 const basePath = stripLocaleFromPath(Astro.url.pathname);
+import { directions, context } from "@/ru/directions";
+import light from "@/styles/public-site-light.css?url";
+import skin from "@/ru/skin.css?url";
+const ruPublic=locale==="ru" && !/^\/(access|internal|lead-desk|projects|sales|saltedge)(\/|$)/.test(basePath);
+const {item:work,group:area}=context(Astro.url.pathname);
 const canonicalPath = localizePath(basePath, locale);
 const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
 const imageUrl = new URL(image, siteUrl).toString();
 const baseUrl = siteUrl.toString().replace(/\/$/, "");
 const pageTitle = title
   .split(" | ")
-  .map((part) => translateCopy(locale, part))
+  .map((part) => locale==="ru" && part.startsWith("SalesAnswer Live") ? part : translateCopy(locale, part))
   .join(" | ");
 const pageDescription = translateCopy(locale, description);
 const activeAlternateLocales = alternateLocales.length > 0 ? alternateLocales : [...locales];
@@ -141,8 +148,10 @@ const structuredData = JSON.stringify([
     {plausibleDomain && <script defer data-domain={plausibleDomain} src={plausibleSrc}></script>}
     {turnstileSiteKey && <script is:inline async defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>}
     <title>{pageTitle}</title>
+  {ruPublic && !fullWidth && <link rel="stylesheet" href={light}/>}
+    {ruPublic && <link rel="stylesheet" href={skin}/>}
   </head>
-  <body class={bodyClass}>
+  <body class:list={[bodyClass,ruPublic&&"ru-public",ruPublic&&!fullWidth&&"public-site-light"]}>
     {useGtm && (
       <noscript>
         <iframe
@@ -153,16 +162,21 @@ const structuredData = JSON.stringify([
         ></iframe>
       </noscript>
     )}
-    {!fullWidth && <LiquidBackground />}
+    {!fullWidth && !ruPublic && <LiquidBackground />}
     <div class:list={["site-shell", fullWidth && "site-shell--full-width"]}>
       <slot name="header">
-        <SiteHeader locale={locale} alternateLocales={activeAlternateLocales} theme={headerTheme} />
+        <SiteHeader locale={locale} alternateLocales={activeAlternateLocales} theme={ruPublic?"light":headerTheme} />
       </slot>
       <main id={fullWidth ? "main" : undefined}>
+        {ruPublic && area && area.orderHref!==Astro.url.pathname && <nav class="ru-trail" data-no-translate aria-label="Раздел проекта">
+          <a href="/ru/cases/">Проекты</a><a href={area.orderHref}>{area.title}</a>
+
+          <a href={work&&["real-estate-crm","reper-real-estate-website"].includes(work.key)?"#contact":"/ru/start-project/?direction="+area.id+(work?"&from="+work.key:"")}>Обсудить задачу →</a>
+        </nav>}
         <slot />
       </main>
       <slot name="footer">
-        <SiteFooter locale={locale} />
+        {ruPublic ? <SiteFooterBand locale={locale} /> : locale==="ru" ? <Bottom /> : <SiteFooter locale={locale} />}
       </slot>
     </div>
     <script is:inline>

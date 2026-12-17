@@ -1,0 +1,148 @@
+---
+import Exhibit from "@/ru/Exhibit.astro";
+import { responsiveEvidence } from "@/data/service-evidence-images";
+import { livePortfolioCaptures } from "@/data/portfolio-visuals";
+import { localizePath } from "@/data/i18n";
+import type { Locale } from "@/data/i18n";
+
+type Props = { locale: Locale; preview?: boolean };
+const { locale, preview = false } = Astro.props;
+const copy = {
+  ru: {
+    heading: "Примеры веб-разработки", link: "Посмотреть проект", live: "Открыть сайт",
+    types: ["От поиска до просмотра", "От размеров до расчёта заказа"],
+    roles: [
+      "Агенту нужно знать, какую квартиру показать. Мы связали поиск по району и цене с карточкой объекта и формой просмотра. В демо выберите квартиру и проверьте, с какой страницы открывается форма.",
+      "Магазину важно объяснить итоговую цену до звонка. Мы разделили стоимость мебели и дополнительных услуг. Откройте пример заказа и сравните сумму до и после выбора сборки."
+    ],
+    alts: ["Каталог REPER с фильтрами и карточками объектов", "Карточка шкафа Mobila Moldova с ценой и наличием"]
+  },
+  ro: {
+    heading: "Exemple de dezvoltare web", link: "Vezi proiectul", live: "Deschide site-ul",
+    types: ["Site imobiliar", "Magazin online"],
+    roles: [
+      "Am proiectat catalogul imobiliar, căutarea cu filtre și paginile proprietăților. Vizitatorul poate restrânge lista și trimite o cerere pentru o proprietate anume.",
+      "Am dezvoltat catalogul de mobilier, paginile produselor și coșul. Cumpărătorul vede prețul, alege livrarea sau montajul și trimite comanda spre confirmare."
+    ],
+    alts: ["Catalogul REPER cu filtre și fișe de proprietăți", "Pagina unui dulap Mobila Moldova, cu preț și disponibilitate"]
+  },
+  en: {
+    heading: "Website development examples", link: "Read the case study", live: "Visit the website",
+    types: ["Real estate website", "Online store"],
+    roles: [
+      "We designed the property catalog, filtered search and listing pages. Visitors can narrow their search and send an inquiry about a specific property.",
+      "We built the furniture catalog, product pages and cart. Shoppers see the price, choose delivery or assembly and submit their order for confirmation."
+    ],
+    alts: ["REPER listings with search filters and property cards", "A Mobila Moldova wardrobe page showing price and availability"]
+  }
+}[locale];
+
+const projects = [
+  { name: locale==="ru"?"Сайт для недвижимости":"REPER", capture: livePortfolioCaptures.reper!, live: "https://reper.alfarank.com/catalog", path: "/cases/public-platforms/reper-real-estate-website/" },
+  { name: "Mobila Moldova", capture: livePortfolioCaptures["mobila-moldova"]!, live: "https://mobilamoldova.md/", path: "/cases/commerce-systems/mobila-moldova/" }
+] as const;
+---
+
+{!preview && <div class="product-head"><h2 id="service-projects-title">{copy.heading}</h2></div>}
+{locale==="ru"&&preview ? (
+  <div class="web-studio" data-website-preview>
+    <Exhibit id="catalog" eager size={1300}/>
+    <div class="web-routes">{projects.map(({name,path},i)=>
+      <a href={localizePath(path,locale)}><small>{i?"02　Магазин":"01　Каталог"}</small>
+        <strong>{i?"Мебель":"Недвижимость"} ↗</strong></a>)}</div>
+  </div>
+) : (<ul class:list={["website-projects", { "website-projects--preview": preview }]} aria-label={preview ? copy.heading : undefined}
+  data-website-preview={preview ? "" : undefined} data-service-projects={preview ? undefined : ""}
+  data-website-gallery={preview ? undefined : ""}>
+  {projects.map(({ name, capture, path, live }, index) => (
+    <li>
+      <a class="website-projects__case" href={localizePath(path, locale)}>
+        <img src={capture.src} {...responsiveEvidence(capture.src, preview ? (index === 0 ? "feature" : "inset") : "gallery")} width={capture.width} height={capture.height} alt={copy.alts[index]}
+          loading={preview ? "eager" : "lazy"} fetchpriority={preview && index === 0 ? "high" : "auto"} decoding={preview ? "sync" : "async"} />
+        {preview ? (
+          <span class="website-projects__caption"><strong>{name}</strong><span aria-hidden="true">↗</span></span>
+        ) : (
+          <div class="website-projects__copy">
+            <p class="website-projects__type">{copy.types[index]}</p>
+            <h3>{name}</h3>
+            <p>{copy.roles[index]}</p>
+            <span class="website-projects__link">{copy.link} <span aria-hidden="true">↗</span></span>
+          </div>
+        )}
+      </a>
+      {!preview && <a class="website-projects__live" href={live} aria-label={`${copy.live} — ${name}`} data-website-live>
+        {locale==="ru"&&index===0?"Открыть демо":copy.live} <span aria-hidden="true">↗</span>
+      </a>}
+    </li>
+  ))}
+</ul>)}
+
+<style>
+  .website-projects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(14px, 2.6vw, 34px);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .website-projects--preview {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(9px, 1.5vw, 21px);
+    padding: clamp(13px, 2.6vw, 34px);
+    border: 1px solid #547499;
+    border-radius: 20px;
+    background: linear-gradient(150deg, #06132644, #04101e80), url('/images/theme/service-web-stage.webp') center / cover, #132844;
+    box-shadow: 0 28px 65px -42px #122b58c7;
+  }
+
+  .website-projects li { min-width: 0; }
+  .website-projects:not(.website-projects--preview) li { display: grid; grid-template-rows: 1fr auto; }
+  .website-projects--preview li:nth-child(2) { margin-top: clamp(18px, 4.5vw, 64px); }
+  .website-projects__case {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid #7599bf;
+    border-radius: 14px;
+    background: #f4f8fd;
+    color: #122b4b;
+    text-decoration: none;
+  }
+
+  .website-projects:not(.website-projects--preview) .website-projects__case { border-radius: 14px 14px 0 0; }
+  .website-projects--preview a { border-radius: 9px; border-color: #a1c4e7; box-shadow: 0 16px 28px -12px #02060fcc; }
+  .website-projects a:is(:hover, :focus-visible) { outline: 2px solid #a5dfff; outline-offset: 3px; }
+  .website-projects img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+  .website-projects--preview img { aspect-ratio: 3 / 2; }
+  .website-projects__caption { display: flex; align-items: center; justify-content: space-between; gap: 5px; min-height: 44px; padding: 6px 8px; font-size: clamp(.75rem, 1.1vw, 1rem); }
+  .website-projects__copy { display: grid; grid-template-rows: auto auto 1fr auto; padding: clamp(17px, 2.6vw, 32px); border-top: 1px solid #c0d0e4; }
+  .website-projects__copy p { color: #365774; margin: 0; line-height: 1.6; }
+  .website-projects__copy .website-projects__type { color: #284c80; font-size: .85rem; font-weight: 700; }
+  .website-projects__copy h3 { color: #122b4b; margin: 5px 0 8px; font-size: clamp(1.45rem, 2.2vw, 2rem); }
+  .website-projects__link { color: #134c9a; font-weight: 750; margin-top: 15px; }
+  .website-projects__live { display: flex; align-items: center; gap: 5px; min-height: 48px; padding: 9px clamp(17px, 2.6vw, 32px); border: 1px solid #7599bf; border-top: 0; border-radius: 0 0 14px 14px; background: #e9f2fc; color: #134c9a; font-weight: 750; }
+
+  @media (max-width: 640px) { .website-projects:not(.website-projects--preview) { grid-template-columns: minmax(0, 1fr); } }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .website-projects--preview a { transition: transform .25s ease; }
+    .website-projects--preview a:hover { transform: translateY(-5px); }
+  }
+</style>
+
+
+<style>
+.web-studio{position:relative;isolation:isolate;min-width:0;padding:1% 1% 0}
+.web-studio::before{position:absolute;content:"";inset:-3% 0 0;z-index:-1;background:linear-gradient(#72a1ca33 1px,transparent 1px),linear-gradient(90deg,#72a1ca33 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(ellipse,#000 34%,transparent 73%)}
+.web-studio :global(img.exhibit){width:100%;height:auto;display:block;filter:drop-shadow(0 16px 18px #18447129)}
+.web-routes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,2vw,22px);width:88%;margin:-6% auto 0;position:relative}
+.web-routes a{padding:clamp(10px,1.3vw,18px);background:linear-gradient(110deg,#fff,#ecf6ff);border:1px solid #b0cbe4;border-radius:5px 15px 5px 5px;box-shadow:0 4px #adc9e0,0 14px 22px #1239601a;transition:transform .2s;text-decoration:none}
+.web-routes a:hover{transform:translateY(-4px)}
+.web-routes small{display:block;font-size:clamp(11px,.92vw,14px);color:#3c6385;margin-bottom:.24rem}
+.web-routes strong{font-size:clamp(14px,1.3vw,20px);line-height:1.25;color:#0c3158;display:block}
+@media(max-width:960px){.web-routes{width:100%}}
+</style>

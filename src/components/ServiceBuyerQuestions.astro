@@ -1,0 +1,46 @@
+---
+import { getServiceBuyerQuestions } from "@/data/service-buyer-questions";
+import type { Locale } from "@/data/i18n";
+
+const { slug, locale, title } = Astro.props as { slug: string; locale: Locale; title?: string };
+const answers = getServiceBuyerQuestions(slug, locale);
+const heading = {
+  ru: "Перед началом проекта",
+  ro: "Înainte de a începe proiectul",
+  en: "Before you start a project"
+}[locale];
+---
+
+{answers && (
+  <section class="product-band buyer-notes" data-service-buyer-questions={slug} aria-labelledby="service-buyer-title">
+    <div class="product-shell buyer-notes__inner">
+      <h2 id="service-buyer-title">{title ?? heading}</h2>
+      <dl>
+        {answers.map(({ question, answer }) => (
+          <div><dt>{question}</dt><dd>{answer}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+)}
+
+<style>
+  .buyer-notes { background: #f4f8fe; }
+  .buyer-notes__inner { display: grid; grid-template-columns: minmax(0,.54fr) minmax(0,1fr); gap: 26px clamp(24px,6vw,90px); }
+  .buyer-notes h2 { margin: 0; font-size: clamp(29px,3.5vw,48px); line-height: 1.1; letter-spacing: -.04em; }
+  .buyer-notes dl { margin: 0; display: grid; gap: 21px; }
+  .buyer-notes dl > div { border-top: 1px solid #aac3dd; padding-top: 16px; }
+  .buyer-notes dt { color: #14385b; font-size: clamp(17px,1.7vw,22px); font-weight: 750; }
+  .buyer-notes dd { color: #344e6a; margin: 7px 0 0; line-height: 1.6; }
+  @media (max-width: 790px) {
+    .buyer-notes__inner { grid-template-columns: minmax(0,1fr); }
+  }
+</style>
+
+<style>
+:global(html[lang="ru"]) .buyer-notes__inner{display:block}
+:global(html[lang="ru"]) .buyer-notes dl{margin-top:26px;display:grid;gap:0}
+:global(html[lang="ru"]) .buyer-notes dl>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:5%;padding:20px 0}
+:global(html[lang="ru"]) .buyer-notes dd{margin:0;font-size:clamp(16px,1.25vw,19px)}
+@media(max-width:740px){:global(html[lang="ru"]) .buyer-notes dl>div{display:block}:global(html[lang="ru"]) .buyer-notes dd{margin-top:10px}}
+</style>

@@ -1,4 +1,5 @@
 ---
+import NewPage from "@/ru/Home.astro";
 import HomePage from "@/pages/index.astro";
 import { translatedLocales } from "@/data/i18n";
 
@@ -12,4 +13,4 @@ export function getStaticPaths() {
 const { locale } = Astro.props;
 ---
 
-<HomePage locale={locale} />
+{locale === "ru" ? <NewPage locale="ru" /> : <HomePage locale={locale} />}

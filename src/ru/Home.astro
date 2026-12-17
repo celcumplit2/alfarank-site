@@ -1,0 +1,458 @@
+---
+import { getImage, Image } from "astro:assets";
+import {directions,findProject} from "./directions";
+import {portfolioIllustrations} from "@/data/portfolio-visuals";
+
+
+import IndustryOrbit from "@/components/IndustryOrbit.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import SystemHero from "./SystemHero.astro";
+import SystemIcon from "@/components/SystemIcon.astro";
+import Layout from "@/layouts/Layout.astro";
+import industryImage from "@/assets/home/industry-system.png";
+import technologyBackdrop from "@/assets/home/technology-backdrop.png";
+import workflowImage from "@/assets/home/workflow-system.png";
+import "@/styles/home-landing.css";
+import "@/styles/home-motion.css";
+import { getLocalizedCollections, localizePath, translateCopy } from "@/data/i18n";
+import type { Locale } from "@/data/i18n";
+
+type Props = {
+  locale?: Locale;
+};
+
+const { locale = "en" } = Astro.props;
+const technologyImage = await getImage({ src: technologyBackdrop, width: 1440, format: "webp", quality: 81 });
+const { home, technologies } = getLocalizedCollections(locale);
+
+const sectors = [
+  ["service-businesses", "Услуги", "Назначить повторный звонок"],
+  ["ecommerce", "Интернет-магазины", "Рассчитать заказ со сборкой"],
+  ["media-content-projects", "Редакции", "Проверить статью перед выпуском"],
+  ["travel", "Туризм", "Проверить необычный тариф"],
+  ["local-business", "Недвижимость", "Найти объект по параметрам"],
+  ["saas-mvp", "Онлайн-сервисы", "Собрать страницу с расчётом"],
+  ["data-heavy-businesses", "Аналитика", "Отобрать освободившиеся домены"]
+] as const;
+const featured=["mobila-moldova","bella-desktop","banki","port07","fido","terra-return"].map(findProject);
+const chapters = [
+  ["capabilities", "Примеры работ"], ["projects", "Демонстрации"],
+  ["solutions", "Задачи клиентов"], ["blueprint", "Путь заказа"],
+  ["tech", "Технологии"], ["industries", "Отрасли"]
+] as const;
+const systemPath=[
+ {title:"Услуги",text:"Что заказать",href:"/cases/#directions"},
+ {title:"Проекты",text:"Посмотреть работы",href:"/cases/#work-projects"},
+ {title:"Демо",text:"Попробовать",href:"/#home-projects"},
+ {title:"О нас",text:"Кто мы",href:"/about/"},
+ {title:"Обсудить",text:"Описать задачу",href:"/start-project/"}
+];
+const commandFieldNodes=directions.map((g,i)=>({
+ slot:i+1,source:g.service,href:g.href,state:"0"+g.order,
+ title:["Сайты","Интернет-магазины","Продажи и CRM","Программы","Мониторинг","WordPress","SEO и локализация","3D и игры"][i],
+ detail:["Поиск по объектам","Заказ мебели","Заявки и звонки","Редакторы и обучение","Цены и домены","Проверка статей","Языковые версии","Модели и симуляторы"][i]
+}));
+
+import { technologyLinks } from "./technology-links";
+import { getTechnologies } from "@/data/i18n";
+const technologyIcons: Record<string, string> = {
+  WordPress: "content",
+  Astro: "space",
+  "Next.js": "web",
+  APIs: "api",
+  "AI models": "ai",
+  "Automation tools": "tools",
+  Scraping: "monitor",
+  "Data processing": "data",
+  "Video generation": "media",
+  Analytics: "ranking",
+  "CRM integrations": "lead",
+  "Cloudflare Pages": "product"
+};
+
+const technologyRadar = getTechnologies("en").slice(0, 12).map((tech, index) => ({
+  tech: technologies[index],
+  slot: index + 1,
+  href: technologyLinks[tech] ?? "/technologies/",
+  icon: technologyIcons[tech] ?? "api"
+}));
+
+const routeEngine=[
+ [2,"Теряются заявки","План контактов","sales-tracker"],
+ [3,"Нужны слайды","Из текста в слайд","say-to-slides"],
+ [4,"Меняются цены","Поиск тарифов","anomaly-ticket"],
+ [5,"Ошибки в статье","Проверка текста","checontai-content-checker"],
+ [7,"Товар трудно описать","3D-модель","furniphotocad"]
+].map(([index,input,output,key])=>{
+ const d=directions[Number(index)];
+ return {input:String(input),output:String(output),icon:d.service.icon,outputHref:findProject(String(key)).href.slice(3)}
+});
+const blueprintStepSeconds=5;
+const blueprintStations=[
+ {title:"Заявка",text:"Покупатель выбирает модель, обивку и сборку.",stat:"Магазин",icon:"commerce"},
+ {title:"Проверка",text:"Система сверяет цену и наличие выбранного варианта.",stat:"Каталог",icon:"data"},
+ {title:"Подтверждение",text:"Менеджер согласует с клиентом время доставки.",stat:"CRM",icon:"lead"},
+ {title:"Доставка",text:"Склад получает состав заказа, адрес и дату.",stat:"Склад",icon:"ranking"}
+];
+---
+<Layout locale={locale} title="Сайты, программы и автоматизация для бизнеса | AlfaRank" description="Разрабатываем сайты, интернет-магазины, CRM и программы для бизнеса. Посмотрите наши проекты и попробуйте их в действии." bodyClass="home-landing ru-original" fullWidth headerTheme="light">
+  <SystemHero eyebrow="AlfaRank" title="Сайты и программы для бизнеса"
+    text="Разрабатываем сайты, интернет-магазины, программы и игры. Помогаем принимать заказы, вести клиентов и обновлять цены автоматически."
+    primaryHref="/start-project/" primaryLabel="Обсудить проект" secondaryHref="/cases/#work-projects" secondaryLabel="Посмотреть проекты" locale={locale} />
+
+  <div class="home-band home-band--orbits home-light" data-home-band="orbits">
+    <section class="section home-decision" aria-labelledby="decision-title">
+      <nav class="chapter-index" id="decision-orbit" aria-labelledby="decision-title" data-no-translate>
+        <h2 id="decision-title">На странице</h2>
+        {chapters.map(([id,label]) => <a href={"#home-"+id}>{label} <span aria-hidden="true">↓</span></a>)}
+      </nav>
+      <nav class="home-flow" id="home-route-triangles" aria-label="Путь от выбора услуги до заявки">
+        {systemPath.map((step, index) => (
+          <a href={localizePath(step.href, locale)}>
+            <div class="home-flow__front">
+              <span>{index + 1}</span>
+              <div class="home-flow__copy">
+                <strong>{translateCopy(locale, step.title)}</strong>
+                <small>{translateCopy(locale, step.text)}</small>
+              </div>
+            </div>
+          </a>
+        ))}
+      </nav>
+    </section>
+  </div>
+
+  <div class="home-band home-band--capabilities home-light" id="home-capabilities" data-no-translate data-home-band="capabilities">
+    <section class="section home-spectrum" aria-labelledby="capability-spectrum-title">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">{translateCopy(locale, "Capabilities")}</p>
+          <h2 id="capability-spectrum-title">Примеры работ</h2>
+        </div>
+        <p>Выберите задачу и посмотрите, как мы её решили.</p>
+      </div>
+
+      <div class="command-field">
+        <div class="command-field__paths" aria-hidden="true"></div>
+        <div class="command-core">
+          <SystemIcon name="tools" />
+          <span>{"Проекты AlfaRank"}</span>
+          <strong>Выберите задачу</strong>
+          <p>Откроется пример из проекта.</p>
+        </div>
+        {commandFieldNodes.map((item) => item.source && (
+          <a class:list={["command-node", `command-node--${item.slot}`]} href={item.href}>
+            <SystemIcon name={item.source.icon} />
+            <span>{translateCopy(locale, item.state)}</span>
+            <h3>{translateCopy(locale, item.title)}</h3>
+            <p>{translateCopy(locale, item.detail)}</p>
+
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <div class="home-band home-band--industries home-light project-belt" id="home-projects" data-home-band="projects" data-no-translate>
+    <section class="section" aria-labelledby="try-title">
+      <div class="section-header"><div><p class="eyebrow">Проекты AlfaRank</p><h2 id="try-title">Попробуйте сами</h2></div><a class="button secondary" href="/ru/cases/#work-projects">Все проекты ↗</a></div>
+      <IndustryOrbit planets={featured.map(p=>({title:p.name,href:p.tryHref,image:portfolioIllustrations[p.art as keyof typeof portfolioIllustrations].image}))}/>
+    </section>
+  </div>
+  <div class="home-band home-band--solutions home-light" data-no-translate id="home-solutions" data-home-band="solutions">
+    <section class="section home-solution-field" id="solution-routes" aria-labelledby="home-solution-title">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">{translateCopy(locale, "Solutions")}</p>
+          <h2 id="home-solution-title">{"Как мы решаем задачи клиентов"}</h2>
+        </div>
+        <p>Найдите свою задачу и откройте пример с тем же номером.</p>
+      </div>
+
+      <div class="route-engine" data-home-motion="solutions">
+        <div class="route-engine__links" aria-hidden="true">
+          {routeEngine.map((_, index) => (
+            <span class:list={["route-engine__link", `route-engine__link--${index + 1}`]} style={{ "--scene-delay": `${index * 2.4}s` }}></span>
+          ))}
+        </div>
+        <div class="route-engine__column">
+          <span class="route-engine__label">{"Задача"}</span>
+          {routeEngine.map((item, index) => (
+            <div class="route-pulse" data-route-pair={index + 1} style={{ "--scene-delay": `${index * 2.4}s` }}>
+              <SystemIcon name={item.icon} />
+              <strong>{translateCopy(locale, item.input)}</strong>
+            </div>
+          ))}
+        </div>
+        <div class="route-engine__core">
+          <SystemIcon name="flow" />
+          <span>{"Как решаем"}</span>
+          <strong class="route-engine__conversion" aria-label={translateCopy(locale, "Problem to system")}>
+            <span>{translateCopy(locale, "Problem")}</span>
+            <span class="route-engine__chevrons" aria-hidden="true">
+              <i></i>
+              <i></i>
+              <i></i>
+            </span>
+            <span>{"Решение"}</span>
+          </strong>
+          <p>{"Каждой задаче соответствует один проект."}</p>
+          <a class="button secondary" href={"/ru/cases/#work-projects"}>{"Все проекты"}</a>
+        </div>
+        <div class="route-engine__column route-engine__column--output">
+          <span class="route-engine__label">{"Пример"}</span>
+          {routeEngine.map((item, index) => (
+            <a class="route-output" data-route-pair={index + 1} href={localizePath(item.outputHref, locale)} style={{ "--scene-delay": `${index * 2.4 + 0.65}s` }}>
+              <strong>{item.output}</strong>
+              <small>{"Открыть пример"}</small>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="home-band home-band--blueprint home-light" id="home-blueprint" data-home-band="blueprint">
+    <section class="section" aria-labelledby="home-blueprint-title">
+      <div class="home-editorial">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">{translateCopy(locale, "System blueprint")}</p>
+            <h2 id="home-blueprint-title">{"Как заказ попадает на склад"}</h2>
+          </div>
+          <p>На примере заказа мебели показываем, как сайт, каталог и CRM передают данные друг другу.</p>
+        </div>
+        <Image
+          class="home-illustration"
+          src={workflowImage}
+          alt=""
+          widths={[420, 760, 1152, 1440]}
+          sizes="(max-width: 760px) calc(100vw - 36px), 60vw"
+          format="webp"
+          quality={91}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="client-blueprint" id="home-blueprint-diagram" data-home-motion="blueprint" data-motion-continue-on-hover style={{ "--blueprint-cycle": `${blueprintStations.length * blueprintStepSeconds}s` }}>
+        <div class="client-blueprint__track" aria-hidden="true"></div>
+        {blueprintStations.map((station, index) => (
+          <article class:list={["client-blueprint__stage", `client-blueprint__stage--${index + 1}`]} style={{ "--scene-delay": `${index * blueprintStepSeconds}s` }}>
+            <div class="client-blueprint__platform">
+              <SystemIcon name={station.icon} />
+            </div>
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <h3>{translateCopy(locale, station.title)}</h3>
+            <p>{translateCopy(locale, station.text)}</p>
+            <small>{translateCopy(locale, station.stat)}</small>
+            {index < blueprintStations.length - 1 && (
+              <span class="client-blueprint__connector" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+              </span>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <div class="home-band home-band--tech" style={{ "--home-radar-image": `url(${technologyImage.src})` }} id="home-tech" data-home-band="tech">
+    <section class="section tech-radar-showcase" aria-labelledby="home-tech-title">
+      <div class="tech-radar-copy">
+        <p class="eyebrow">{translateCopy(locale, "Technology layer")}</p>
+        <h2 id="home-tech-title">{"Какие системы можно соединить"}</h2>
+        <p>Выберите технологию на радаре, чтобы узнать, как мы применяем её в проектах.</p>
+        <div class="section-actions">
+          <a class="button secondary" href={localizePath("/technologies/", locale)}>{translateCopy(locale, "View Technologies")}</a>
+        </div>
+      </div>
+      <div class="tech-radar" aria-label="Technology radar" data-home-motion="radar">
+        <div class="home-radar-sweep" aria-hidden="true"></div>
+        <div class="tech-radar__ring tech-radar__ring--outer"></div>
+        <div class="tech-radar__ring tech-radar__ring--inner"></div>
+        <div class="tech-radar__core">
+          <SystemIcon name="api" />
+          <strong>{translateCopy(locale, "Stack logic")}</strong>
+          <span>{translateCopy(locale, "CMS / AI / Data / APIs / Deploy")}</span>
+        </div>
+        {technologyRadar.map((item) => (
+          <a class:list={["tech-radar__chip", `tech-radar__chip--${item.slot}`]} href={localizePath(item.href, locale)}>
+            <SystemIcon name={item.icon} />
+            <span>{item.tech}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <div class="home-band home-band--industries home-light" id="home-industries" data-home-band="industries">
+    <section class="section sector-index" aria-labelledby="industry-trajectory-title" data-no-translate>
+      <div class="sector-intro">
+        <p class="eyebrow">Отрасли</p>
+        <h2 id="industry-trajectory-title">Что можно упростить в вашей работе</h2>
+        <Image src={industryImage} alt="" widths={[420,760,1152,1440]}
+          sizes="(max-width: 860px) 88vw, 38vw" format="webp" quality={91} loading="lazy" decoding="async" />
+      </div>
+      <nav aria-label="Примеры по отраслям">
+        {sectors.map(([slug,title,task]) => (
+          <a href={"/ru/industries/#"+slug}>
+            <strong>{title}</strong><span>{task}</span><b aria-hidden="true">↗</b>
+          </a>
+        ))}
+      </nav>
+    </section>
+  </div>
+
+  <div class="home-band home-band--start home-light" data-home-band="start">
+    <section class="section split-panel">
+      <div class="glass-panel">
+        <p class="eyebrow">Первая встреча</p>
+        <h2>Что обсудим до начала работы</h2>
+        <p>Расскажите, что хотите сделать. Можно дать ссылку на похожий проект или описать задачу своими словами.</p>
+        <p>Обсудим, что понадобится для первого запуска, сколько это займёт и от чего зависит цена.</p>
+        <div class="section-actions"><a class="button primary" href="/ru/start-project/">Обсудить проект</a><a class="button secondary" href="/ru/about/#team">Кто ведёт проект</a></div>
+      </div><div class="glass-panel"><ul class="feature-list">
+      <li>Кто будет пользоваться системой и с чего начинается работа?</li><li>Откуда поступают данные и куда передать результат?</li><li>Как проверим первый рабочий сценарий вместе с вами?</li></ul></div>
+    </section>
+  </div>
+  <div slot="footer" class="home-footer" data-home-band="footer">
+    <SiteFooter locale={locale} />
+  </div>
+</Layout>
+
+<script>
+  import { connectSectionMotion } from "@/scripts/section-motion";
+
+  const scenes = document.querySelectorAll<HTMLElement>("[data-home-motion]");
+  const activate = (scene: HTMLElement) => {
+    if (scene.dataset.homeMotion === "industries") {
+      import("@/scripts/industry-orbit")
+        .then(({ initIndustryOrbit }) => initIndustryOrbit(scene))
+        .catch(() => { /* Static links stay available. */ });
+      return;
+    }
+    if (scene.dataset.homeMotion === "map") {
+      import("@/scripts/system-map-routing")
+        .then(({ connectSystemMapRoutes }) => connectSystemMapRoutes(scene))
+        .catch(() => { /* Static links stay available. */ });
+    }
+    connectSectionMotion(scene);
+  };
+
+  if ("IntersectionObserver" in window) {
+    const preload = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting || !(entry.target instanceof HTMLElement)) continue;
+        preload.unobserve(entry.target);
+        activate(entry.target);
+      }
+    }, { rootMargin: "240px 0px" });
+    scenes.forEach((scene) => preload.observe(scene));
+  } else {
+    scenes.forEach(activate);
+  }
+</script>
+
+<style is:global>
+.ru-original .project-belt .section{padding-bottom:0}
+.ru-original #project-orbit .market-node{position:relative;isolation:isolate;border-radius:50%;overflow:hidden;padding:0;aspect-ratio:1;display:grid;place-items:center;border:2px solid #f4fcff;background:#badaf5;box-shadow:0 4px 0 #76a5d2,0 20px 28px -9px #173e747d}
+.ru-original #project-orbit[data-orbit-ready] .market-node{position:absolute;width:var(--orbit-diameter);height:var(--orbit-diameter)}
+.ru-original #project-orbit .market-node .orb-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:scale .45s}
+.ru-original #project-orbit .market-node::before{content:none}
+.ru-original #project-orbit .market-node::after{content:"";position:absolute;inset:0;z-index:1;border-radius:50%;background:radial-gradient(ellipse 31% 14% at 34% 13%,#fff9,transparent),radial-gradient(circle at 43% 36%,transparent 39%,#0d468c26 55%,#132b5477 70%,#bceaff 76%),linear-gradient(transparent 48%,#092c5fda 79%,#071c37);box-shadow:inset 4px 6px 9px #fff9,inset -5px -8px 14px #082e6080;pointer-events:none}
+.ru-original #project-orbit .market-node h3{position:absolute;z-index:2;bottom:19%;width:95%;color:white;text-align:center;letter-spacing:-.02em;line-height:1.06;margin:0;font-size:clamp(14px,1.27vw,19px);text-shadow:0 1px 4px #031d43}
+.ru-original #project-orbit .market-node:is(:hover,:focus-visible) .orb-art{scale:1.12}
+.ru-original #project-orbit:not([data-orbit-ready]){display:grid;grid-template-columns:repeat(3,1fr);gap:16px;min-height:auto;padding:20px}
+.ru-original #project-orbit:not([data-orbit-ready]) .market-node{inset:auto;transform:none;width:min(100%,215px);height:auto;justify-self:center}
+.ru-original #project-orbit:not([data-orbit-ready]) .market-trajectory__line{display:none}
+@media(max-width:700px){.ru-original #project-orbit:not([data-orbit-ready]){grid-template-columns:1fr 1fr;padding:8px}.ru-original #project-orbit .market-node h3{font-size:13px}}
+@media(min-width:1261px){
+.ru-original .home-band--map>.system-map{min-height:780px}
+.ru-original .home-band--map .system-map .system-node{inset:auto;width:min(28%,330px)}
+.ru-original .home-band--map .system-map :is(.system-node--data,.system-node--content,.system-node--apis,.system-node--seo){left:3%}
+.ru-original .home-band--map .system-map :is(.system-node--ai,.system-node--crm,.system-node--reports,.system-node--games){right:3%}
+.ru-original .home-band--map .system-map :is(.system-node--data,.system-node--ai){top:11%}
+.ru-original .home-band--map .system-map :is(.system-node--content,.system-node--crm){top:30%}
+.ru-original .home-band--map .system-map :is(.system-node--apis,.system-node--reports){top:49%}
+.ru-original .home-band--map .system-map :is(.system-node--seo,.system-node--games){top:68%}
+}
+@media(min-width:901px){
+.ru-original .home-band--capabilities .command-field{min-height:840px}
+.ru-original .command-field .command-node--8{top:34px;left:50%;transform:translateX(-50%);width:min(360px,31%)}
+.ru-original .command-field .command-node--8::before{left:50%;top:100%;width:2px;height:70px}
+}
+@media(prefers-reduced-motion:reduce){.ru-original #project-orbit .orb-art{transition:none}}
+
+.ru-original #home-tech-title{color:#f4fbff;text-shadow:0 2px 12px #041b37}
+.ru-original .home-band--map .system-node strong{overflow-wrap:normal}
+@media(max-width:560px){.ru-original .home-band--map .system-node{padding-inline:8px;column-gap:6px}.ru-original .home-band--map .system-node strong{font-size:clamp(12px,3.4vw,15px)}}
+@media(max-width:919px){
+.ru-original #project-orbit[data-orbit-ready] .industry-orbit__center{display:grid;width:min(20vw,110px);height:min(20vw,110px);top:50%;left:50%}
+.ru-original #project-orbit[data-orbit-ready] .industry-orbit__mark{--brand-logo-mark-size:36px}}
+@media(min-width:1261px){.ru-original .home-band--map .system-map .system-node{padding:12px 16px;row-gap:5px;max-height:135px}
+.ru-original .home-band--map .system-map :is(.system-node--data,.system-node--seo){left:9%}
+.ru-original .home-band--map .system-map :is(.system-node--ai,.system-node--games){right:9%}}
+
+
+/* The project illustration sits behind the existing orbital controls. */
+.ru-original #project-orbit{
+  background:#081936 url("/images/ru-projects/orbit-sky.webp") center 48% / cover no-repeat;
+  border-color:#305883;
+  box-shadow:0 24px 40px -24px #0b305d99,inset 0 0 52px #03152c88;
+}
+.ru-original #project-orbit::before,.ru-original #project-orbit::after{content:none}
+.ru-original #project-orbit .industry-orbit__near-arc{stroke:#a8e2ffb0;filter:drop-shadow(0 0 4px #55afed)}
+.ru-original #project-orbit .industry-orbit__far-arc{stroke:#b5dbff98}
+.ru-original #project-orbit .industry-orbit__center{
+  top:50%;border-color:#bfecff59;
+  background:radial-gradient(circle,#fff 2%,#ffeedeb3 28%,#ffb46038 50%,transparent 70%);
+}
+.ru-original #project-orbit .industry-orbit__center::before,
+.ru-original #project-orbit .industry-orbit__center::after{border-color:#fff2d982}
+.ru-original #project-orbit .industry-orbit__mark{filter:drop-shadow(0 0 14px #fff5dc)}
+@media(max-width:919px){.ru-original #project-orbit{background-position:center}}
+</style>
+
+<style is:global>
+  .ru-original .home-band--orbits .home-decision{min-height:0;padding-block:clamp(24px,3vw,50px);gap:24px}
+  .ru-original .chapter-index{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;border-block:1px solid #bad3e8;padding:12px 0;scroll-margin-top:90px}
+  .ru-original .chapter-index h2{font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:#456785;margin:0}
+  .ru-original .chapter-index a{display:flex;align-items:center;gap:6px;min-height:44px;color:#113457;font-weight:650;font-size:clamp(14px,1.18vw,18px);text-decoration:none}
+  .ru-original .chapter-index span,.ru-original .chapter-index a:hover{color:#0063bf}
+  .ru-original #home-industries .sector-index{display:grid;grid-template-columns:minmax(0, .81fr) minmax(0,1.19fr);align-items:center;gap:clamp(30px,5vw,86px);padding-block:clamp(44px,6vw,98px);min-height:0}
+  .ru-original .sector-intro h2{font-size:clamp(36px,4.2vw,68px);line-height:1.03;letter-spacing:-.045em;margin:12px 0 24px;color:#102e4e;text-wrap:balance}
+  .ru-original .sector-intro img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+  .ru-original .sector-index nav{border-top:1px solid #a7c6de}
+  .ru-original .sector-index nav a{display:grid;grid-template-columns:1fr 1.48fr auto;align-items:center;gap:14px;padding:clamp(16px,1.55vw,26px) 4px;border-bottom:1px solid #b3cee4;color:#102e4e;text-decoration:none;line-height:1.35}
+  .ru-original .sector-index strong{font-size:clamp(16px,1.3vw,21px)}
+  .ru-original .sector-index nav span{color:#365674;font-size:clamp(15px,1.12vw,18px)}
+  .ru-original .sector-index nav b{font-size:22px;color:#0063bf}
+  .ru-original .sector-index nav a:is(:hover,:focus-visible){background:#dbeefe;color:#0056ad}
+  @media(max-width:1100px){
+    .ru-original .chapter-index{display:grid;grid-template-columns:repeat(3,1fr)}
+    .ru-original .chapter-index h2{grid-column:1/-1}
+    .ru-original .sector-index nav a{grid-template-columns:1fr auto;gap:4px 12px;padding:13px 2px}
+    .ru-original .sector-index nav b{grid-column:2;grid-row:1/3}
+  }
+  @media(max-width:860px){
+    .ru-original #home-industries .sector-index{grid-template-columns:1fr;gap:18px}
+    .ru-original .sector-intro img{max-width:380px;margin-inline:auto}
+  }
+  @media(max-width:620px){.ru-original .chapter-index{grid-template-columns:repeat(2,1fr);gap:0 10px}}
+@media(max-width:760px){
+  .ru-original #home-route-triangles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;justify-items:center;max-width:470px;margin-inline:auto}
+  .ru-original #home-route-triangles a{min-height:0;width:100%;max-width:228px;aspect-ratio:1.12}
+  .ru-original #home-route-triangles a:last-child{grid-column:1/-1;width:50%}
+  .ru-original #home-route-triangles .home-flow__front>span{top:21%;opacity:.6;font-size:clamp(26px,7vw,36px)}
+  .ru-original #home-route-triangles .home-flow__copy strong{font-size:clamp(12px,3.4vw,16px)}
+  .ru-original #home-route-triangles .home-flow__copy small{display:none}
+}
+  .ru-original [data-home-band][id] { scroll-margin-top: 88px; }
+  @media(max-width: 1100px) {
+    .ru-original .route-engine .route-pulse::before,
+    .ru-original .route-engine .route-output::after { display:grid; left:auto; right:12px; }
+    .ru-original .route-engine :is(.route-pulse,.route-output) { padding-right:52px; }
+  }
+</style>

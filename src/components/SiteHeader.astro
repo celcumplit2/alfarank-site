@@ -1,4 +1,5 @@
 ---
+import { directions, context } from "@/ru/directions";
 import BrandLogo from "@/components/BrandLogo.astro";
 import { alternatePaths, localeLabels, locales, localizePath, stripLocaleFromPath, t } from "@/data/i18n";
 import type { Locale } from "@/data/i18n";
@@ -32,13 +33,16 @@ const resourceNavItems = localizeNavItems([
   { label: t(locale, "industries"), href: "/industries/" }
 ]);
 
-const directNavItems = localizeNavItems([
+const directNavItems = locale==="ru" ? [{label:"Проекты",href:"/ru/cases/#work-projects"},{label:"О нас",href:"/ru/about/"}] : localizeNavItems([
   { label: "ALFA Pulse", href: "/alfa-pulse/" },
   { label: newsLabel, href: "/news/" },
   { label: t(locale, "about"), href: "/about/" }
 ]);
 
-const navGroups = [
+const navGroups = locale==="ru" ? [{label:"Что можно заказать",items:[
+ {label:"Все услуги",href:"/ru/cases/#directions"},
+ ...directions.map((d,i)=>({label:["Создание сайтов","Интернет-магазины","Настройка CRM","Разработка программ","Мониторинг цен","Плагины WordPress","SEO-аудит","3D и игры"][i],href:d.orderHref}))
+]}] : [
   {
     label: locale === "ru" ? "Работы" : locale === "ro" ? "Directii" : "Work",
     items: workNavItems
@@ -63,7 +67,7 @@ const languageNames: Record<Locale, string> = {
 };
 ---
 
-<header class="site-header" data-header-theme={theme}>
+<header data-no-translate={locale==="ru"?"":undefined} class="site-header" data-header-theme={theme}>
   <a class="brand" href={homeHref} aria-label={t(locale, "homeAria")}>
     <BrandLogo />
   </a>
@@ -75,7 +79,11 @@ const languageNames: Record<Locale, string> = {
           <span class="site-nav-group__chevron" aria-hidden="true">▾</span>
         </summary>
         <div class="site-nav-group__menu">
-          {group.items.map((item) => <a href={item.href}>{item.label}</a>)}
+          {locale === "ru" ? (
+            <div class="ru-menu-scroll">
+              {group.items.map((item) => <a href={item.href}>{item.label}</a>)}
+            </div>
+          ) : group.items.map((item) => <a href={item.href}>{item.label}</a>)}
         </div>
       </details>
     ))}
@@ -105,7 +113,7 @@ const languageNames: Record<Locale, string> = {
         ))}
       </div>
     </details>
-    <a class="header-cta" href={startProjectHref}>{t(locale, "startProject")}</a>
+    <a class="header-cta" href={startProjectHref}>{locale==="ru"?"Обсудить проект":t(locale, "startProject")}</a>
   </div>
   <details class="mobile-menu">
     <summary>{t(locale, "menu")}</summary>
@@ -140,7 +148,7 @@ const languageNames: Record<Locale, string> = {
           ))}
         </div>
       </details>
-      <a class="mobile-cta" href={startProjectHref}>{t(locale, "startProject")}</a>
+      <a class="mobile-cta" href={startProjectHref}>{locale==="ru"?"Обсудить проект":t(locale, "startProject")}</a>
     </nav>
   </details>
 </header>
@@ -149,10 +157,36 @@ const languageNames: Record<Locale, string> = {
   for (const dropdown of document.querySelectorAll<HTMLDetailsElement>("[data-header-dropdown]")) {
     const trigger = dropdown.querySelector("summary");
 
+    const ruPanel = dropdown.querySelector(".ru-menu-scroll");
+    let closeTimer: number | undefined;
+    const cancelClose = () => window.clearTimeout(closeTimer);
+    if (ruPanel) {
+      let hoverOpened = false;
+      dropdown.addEventListener("pointerenter", (event) => {
+        cancelClose();
+        if(event.pointerType === "mouse" && !dropdown.open){
+          hoverOpened = true;
+          dropdown.open = true;
+        }
+      });
+      trigger?.addEventListener("click", event => {
+        if (event.detail && hoverOpened && dropdown.open) event.preventDefault();
+        hoverOpened = false;
+      });
+      dropdown.addEventListener("focusin", cancelClose);
+      dropdown.addEventListener("toggle", cancelClose);
+    }
+
     dropdown.addEventListener("pointerleave", (event) => {
-      if (event.pointerType === "mouse" && !dropdown.querySelector(":focus-visible")) {
+      if (event.pointerType !== "mouse" || !dropdown.open || dropdown.querySelector(":focus-visible")) return;
+      if (!ruPanel) {
         dropdown.open = false;
+        return;
       }
+      cancelClose();
+      closeTimer = window.setTimeout(() => {
+        if (!dropdown.matches(":hover") && !dropdown.querySelector(":focus-visible")) dropdown.open = false;
+      }, 300);
     });
 
     dropdown.addEventListener("focusout", (event) => {

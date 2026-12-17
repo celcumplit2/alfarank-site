@@ -1,0 +1,18 @@
+{
+  "directory": "/images/cases/responsive",
+  "widths": [
+    400,
+    760,
+    1080
+  ],
+  "sources": [
+    "/images/cases/real-estate-crm.jpg",
+    "/images/cases/pdfka-page-review.jpg",
+    "/images/cases/portfolio/reper-catalog.jpg",
+    "/images/cases/portfolio/mobila-product.jpg",
+    "/images/cases/portfolio/mobila-checkout-pilot.jpg",
+    "/images/cases/bella-desktop-editor.png",
+    "/images/cases/checontai-editorial-evidence.png",
+    "/images/cases/sales-tracker-client-workspace.jpg"
+  ]
+}

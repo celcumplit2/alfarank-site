@@ -8,7 +8,8 @@ type Props = {
   locale?: Locale;
 };
 
-const { locale = "en" } = Astro.props;
+
+const { locale = Astro.url.pathname.startsWith("/ru/")?"ru":"en" } = Astro.props;
 const year = new Date().getFullYear();
 
 const footerCopy = {
@@ -50,12 +51,12 @@ const footerCopy = {
   },
   ru: {
     brandNote: "Цифровые системы, автоматизация, контентная инфраструктура, веб-платформы и процессы данных для бизнес-операций.",
-    coreLabel: "Ядро карты",
-    coreState: "Маршруты активны",
+    coreLabel: "Навигация",
+    coreState: "8 направлений разработки",
     navigation: "Карта сайта",
     capabilities: "Направления работ",
     routes: "Маршруты решений",
-    standard: "Стандартные страницы",
+    standard: "Справка",
     company: "Данные компании",
     contacts: "Прямые каналы",
     contactNote: "Быстрый канал для проектного контекста и партнерских интро.",
@@ -123,7 +124,7 @@ const standardLinks = [
   { label: locale === "ru" ? "Контакты" : locale === "ro" ? "Contact" : "Contact", href: localizePath("/contact/", locale) },
   { label: locale === "ru" ? "Конфиденциальность" : locale === "ro" ? "Confidentialitate" : "Privacy Policy", href: localizePath("/privacy-policy/", locale) },
   { label: locale === "ru" ? "Условия" : locale === "ro" ? "Termeni" : "Terms", href: localizePath("/terms-and-conditions/", locale) },
-  { label: locale === "ru" ? "Куки" : locale === "ro" ? "Cookies" : "Cookies", href: localizePath("/cookie-policy/", locale) },
+  { label: locale === "ru" ? "Файлы cookie" : locale === "ro" ? "Cookies" : "Cookies", href: localizePath("/cookie-policy/", locale) },
   { label: locale === "ru" ? "Карта сайта" : locale === "ro" ? "Harta site" : "Sitemap", href: localizePath("/sitemap/", locale) }
 ];
 
@@ -135,7 +136,14 @@ const companyDetails = [
   { label: footerCopy.jurisdiction, value: "Republic of Moldova" }
 ];
 
-const footerNodes = [
+import {directions,selectedWorks} from "@/ru/directions";
+const isRu=locale==="ru";
+const footerNodes = isRu?[
+ {title:"Разделы сайта",className:"footer-orbit-node--map",links:[["Что можно заказать","cases/#directions"],["Все проекты","cases/#work-projects"],["О нас","about"],["Отрасли","industries"],["Технологии","technologies"]].map(([label,path])=>({label,href:"/ru/"+path+(path.includes("#")?"":"/")}))},
+ {title:"Услуги",className:"footer-orbit-node--capabilities",links:directions.map((d,i)=>({label:["Сайты","Магазины","CRM","Программы","Мониторинг","WordPress","SEO и локализация","3D и игры"][i],href:d.orderHref}))},
+ {title:"Проекты",className:"footer-orbit-node--routes",links:selectedWorks},
+ {title:footerCopy.standard,className:"footer-orbit-node--standard",links:[{label:"Карта сайта",href:"/ru/cases/#site-map"},{label:"ALFA Pulse",href:"/ru/alfa-pulse/"}]}
+]: [
   { title: footerCopy.navigation, className: "footer-orbit-node--map", links: navigationLinks },
   { title: footerCopy.capabilities, className: "footer-orbit-node--capabilities", links: capabilityLinks },
   { title: footerCopy.routes, className: "footer-orbit-node--routes", links: [...routeLinks, ...solutionLinks.slice(0, 2)] },
@@ -143,7 +151,7 @@ const footerNodes = [
 ];
 ---
 
-<footer class="site-footer site-footer--orbit">
+<footer class="site-footer site-footer--orbit" data-no-translate={isRu?"":undefined}>
   <div class="footer-orbit-field" aria-hidden="true">
     <svg viewBox="0 0 1180 620" preserveAspectRatio="none">
       <ellipse class="footer-orbit footer-orbit--outer" cx="585" cy="302" rx="520" ry="214" />
@@ -165,9 +173,9 @@ const footerNodes = [
     </a>
     <span>{footerCopy.coreLabel}</span>
     <h2>{footerCopy.navigation}</h2>
-    <p>{footerCopy.brandNote}</p>
+    <p>{isRu?"Сайты, магазины, программы и 3D для бизнеса. Выберите услугу или начните с примеров работ.":footerCopy.brandNote}</p>
     <div class="footer-orbit-core__actions">
-      <a class="footer-cta" href={localizePath("/start-project/", locale)}>{t(locale, "startProject")}</a>
+      <a class="footer-cta" href={localizePath("/start-project/", locale)}>{isRu?"Обсудить проект":t(locale, "startProject")}</a>
       <a class="footer-mini-link" href={localizePath("/partner-program/", locale)}>{t(locale, "partnerProgram")}</a>
     </div>
     <small><i></i>{footerCopy.coreState}</small>
@@ -207,15 +215,31 @@ const footerNodes = [
 
   <section class="footer-orbit-node footer-orbit-node--contact" aria-label={footerCopy.contacts}>
     <h2>{footerCopy.contacts}</h2>
-    <p>{footerCopy.contactNote}</p>
+    <p>{isRu?"Опишите задачу или пришлите ссылку на пример.":footerCopy.contactNote}</p>
+    {isRu && <a class="footer-mini-link" href="/ru/start-project/#channels">Написать нам ↗</a>}
     <ContactChannels locale={locale} variant="footer" />
   </section>
 
   <div class="footer-meta">
     <span>&copy; {year} AlfaRank</span>
-    <nav aria-label={footerCopy.standard}>
-      {standardLinks.map((item) => <a href={item.href}>{item.label}</a>)}
+    <nav aria-label={isRu ? "Правовые документы" : footerCopy.standard}>
+      {(isRu ? standardLinks.filter(item=>["/ru/privacy-policy/","/ru/terms-and-conditions/","/ru/cookie-policy/"].includes(item.href)) : standardLinks).map((item) => <a href={item.href}>{item.label}</a>)}
     </nav>
     <span>{footerCopy.copyright}</span>
   </div>
 </footer>
+
+<style is:global>
+  .home-footer:has(> .site-footer[data-no-translate]) { container-type:inline-size; }
+  @media(min-width:1101px) {
+    @container (max-width:1250px) {
+      .site-footer[data-no-translate] .footer-orbit-core { left:2%; width:32%; height:auto; min-height:320px; }
+      .site-footer[data-no-translate] .footer-orbit-node--map { left:36%; width:27%; }
+      .site-footer[data-no-translate] .footer-orbit-node--capabilities { right:2%; width:33%; }
+      .site-footer[data-no-translate] .footer-orbit-node--routes { left:36%; width:40%; top:330px; }
+      .site-footer[data-no-translate] .footer-orbit-node--company { left:2%; width:32%; }
+      .site-footer[data-no-translate] .footer-orbit-node--standard { left:36%; width:29%; }
+      .site-footer[data-no-translate] .footer-orbit-node--contact { right:2%; width:31%; }
+    }
+  }
+</style>

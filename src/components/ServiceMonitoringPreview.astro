@@ -1,0 +1,107 @@
+---
+import { responsiveEvidence } from "@/data/service-evidence-images";
+import { localizePath } from "@/data/i18n";
+import type { Locale } from "@/data/i18n";
+
+const { locale } = Astro.props as { locale: Locale };
+const dashboard = localizePath("/cases/data-to-page/anomaly-ticket/", locale);
+const alerts = localizePath("/cases/data-to-page/expired-domains-monitor/", locale);
+const copy = {
+  ru: {
+    report: "Прайс поставщика · учебный пример",
+    scanned: "Позиций вчера", confirmed: "Позиций сегодня",
+    status: [
+      { title: "Как сообщить о снижении цены", description: "Для одного артикула сверяем вес и валюту. Если килограмм сахара подешевел с 20 до 18 MDL, закупщик получит сообщение о снижении на 10 %.", topic: "Перепроверка изменения цены" },
+      { title: "Что делать, если файл не пришёл", description: "Запрос повторится. Если данные не поступят в срок, ответственный получит предупреждение.", topic: "Оповещение о сбое источника" }
+    ],
+    discuss: "Обсудить такой сценарий",
+    alertsTitle: "Загрузка остановлена.",
+    alertsBody: "В файле не хватает 680 позиций. Магазин сохраняет прежние остатки. Ответственный получает имя файла и время следующей проверки.",
+    alertsLink: "Как проверить неполный прайс"
+  },
+  ro: {
+    report: "Anomaly Ticket · verificarea din 2 decembrie 2026",
+    image: "Panoul Anomaly Ticket cu trei tarife reconfirmate",
+    scanned: "Tarife analizate", confirmed: "Confirmate după a doua interogare",
+    reportLink: "Cum sunt reverificate tarifele",
+    status: [
+      { title: "Schimbarea a fost confirmată", description: "În această rulare, trei oferte au fost confirmate printr-o nouă interogare pentru aceeași rută, dată și clasă. Raportul le-a afișat ca reverificate.", topic: "Reverificarea schimbărilor de preț" },
+      { title: "Sursa nu a răspuns", description: "La configurarea monitorizării, marcăm acest caz separat și repetăm verificarea. Dacă sursa rămâne indisponibilă mai mult decât intervalul agreat, persoana responsabilă primește o alertă de eroare.", topic: "Alertă pentru o sursă indisponibilă" }
+    ],
+    discuss: "Discută un scenariu similar",
+    alertsTitle: "Exemplu de notificare în Telegram",
+    alertsBody: "Într-un alt proiect, botul grupează candidații și elimină dublurile. Studiul prezintă verificarea pe date de test.",
+    alertsLink: "Proiectul de monitorizare a domeniilor"
+  },
+  en: {
+    report: "Anomaly Ticket · 2 December 2026 scan",
+    image: "Anomaly Ticket dashboard showing three rechecked fares",
+    scanned: "Fares scanned", confirmed: "Confirmed after a second query",
+    reportLink: "How the fares are rechecked",
+    status: [
+      { title: "Change confirmed", description: "In this run, a second query confirmed three offers for the same routes, dates and cabins. The dashboard showed those offers as rechecked.", topic: "Recheck a price change" },
+      { title: "The source did not respond", description: "In a monitoring setup, record a separate status and retry the check. If the source stays unavailable beyond the agreed interval, notify the person responsible for handling the failure.", topic: "Alert when a data source is unavailable" }
+    ],
+    discuss: "Discuss a similar setup",
+    alertsTitle: "Telegram notification example",
+    alertsBody: "In a separate project, the bot groups candidates into a digest and skips repeats. The case study shows the check with test data.",
+    alertsLink: "Domain monitoring case study"
+  }
+}[locale];
+---
+
+<div class="monitoring-preview" data-monitoring-preview>
+  <figure>
+    <figcaption>{copy.report}</figcaption>
+    <dl>
+      <div><dt>{copy.scanned}</dt><dd>{locale==="ru"?800:449}</dd></div>
+      <div><dt>{copy.confirmed}</dt><dd>{locale==="ru"?120:3}</dd></div>
+    </dl>
+    {"image" in copy && <a class="monitoring-preview__capture" href={dashboard}>
+      <img src="/images/cases/anomaly-ticket-dashboard.jpg" {...responsiveEvidence("/images/cases/anomaly-ticket-dashboard.jpg", "hero")} width="1440" height="1080" alt={copy.image} fetchpriority="high" decoding="sync" />
+      <span>{copy.reportLink} <span aria-hidden="true">↗</span></span>
+    </a>
+  }
+  </figure>
+  <div class="monitoring-preview__states">
+    {copy.status.map(({ title, description, topic }, index) => (
+      <details name="monitoring-state">
+        <summary>{title}</summary>
+        <p>{description}</p>
+        <a href="#service-request" data-service-topic={topic}>{locale === "ru" ? (index === 0 ? "Отслеживать цены" : "Настроить оповещение о сбое") : copy.discuss} <span aria-hidden="true">→</span></a>
+      </details>
+    ))}
+  </div>
+  <div class="monitoring-preview__alert">
+    <p><strong>{copy.alertsTitle}</strong> {copy.alertsBody}</p>
+    <a href={locale==="ru"?"#local-example":alerts}>{copy.alertsLink} <span aria-hidden="true">↗</span></a>
+  </div>
+</div>
+
+<style>
+  .monitoring-preview { min-width: 0; padding: clamp(13px, 2.4vw, 24px); border: 1px solid #44749a; border-radius: 19px; background: linear-gradient(135deg,#041425ed,#073149b3), url('/images/theme/operations-at-dusk.webp') center / cover, #061a30; color: #f4f9ff; box-shadow: 0 25px 55px -38px #112e4acc; }
+  .monitoring-preview figure { margin: 0; }
+  .monitoring-preview figcaption { color: #c8e6fa; font-size: .88rem; font-weight: 740; }
+  .monitoring-preview dl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+  .monitoring-preview dl div { display: flex; flex-direction: column-reverse; gap: 3px; justify-content: flex-end; min-width: 0; padding: 8px 12px; border: 1px solid #426f89; border-radius: 9px; background: #071e30; }
+  .monitoring-preview dt { font-size: .82rem; line-height: 1.35; color: #d4e7f6; }
+  .monitoring-preview dd { margin: 0; color: #aeead6; font-size: clamp(1.55rem, 3vw, 2.25rem); font-weight: 780; line-height: 1; }
+  .monitoring-preview a { color: #bef1ff; font-weight: 750; }
+  .monitoring-preview a:focus-visible { outline: 2px solid #bef1ff; outline-offset: 3px; }
+  .monitoring-preview__capture { display: block; overflow: hidden; border: 1px solid #477993; border-radius: 9px; background: #0d263c; text-decoration: none; }
+  .monitoring-preview__capture img { display: block; width: 100%; height: auto; aspect-ratio: 2.6 / 1; object-fit: cover; object-position: center 49%; }
+  .monitoring-preview__capture > span { display: block; padding: 7px 11px; }
+  .monitoring-preview__capture:hover > span { text-decoration: underline; }
+  .monitoring-preview__states { display: grid; gap: 5px; margin-top: 10px; }
+  .monitoring-preview__states details { border: 1px solid #426f89; border-radius: 8px; background: #0b2639; }
+  .monitoring-preview__states summary { display: flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 11px; cursor: pointer; font-size: .88rem; font-weight: 750; list-style: none; }
+  .monitoring-preview__states summary::-webkit-details-marker { display: none; }
+  .monitoring-preview__states summary::after { margin-inline-start: auto; color: #aeead6; content: "+" / ""; }
+  .monitoring-preview__states details[open] summary::after { content: "−" / ""; }
+  .monitoring-preview__states summary:focus-visible { outline: 2px solid #bef1ff; outline-offset: -2px; border-radius: 7px; }
+  .monitoring-preview__states p { margin: 0; padding: 0 11px; color: #d4e7f6; font-size: .9rem; line-height: 1.45; }
+  .monitoring-preview__states a { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; margin-inline: 11px; font-size: .88rem; }
+  .monitoring-preview__alert { margin-top: 12px; border-inline-start: 2px solid #68c9b3; padding-inline-start: 10px; font-size: .88rem; }
+  .monitoring-preview__alert p { margin: 0 0 5px; color: #d4e7f6; }
+  .monitoring-preview__alert strong { color: #f4f9ff; }
+</style>

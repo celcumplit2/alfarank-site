@@ -1,0 +1,105 @@
+---
+import { getServiceDecisionGuide } from "@/data/service-decision-guides";
+import type { Locale } from "@/data/i18n";
+
+const { slug, locale, formAnchor = "#service-request" } = Astro.props as { slug: string; locale: Locale; formAnchor?: string };
+const guide = getServiceDecisionGuide(slug, locale);
+const labels = {
+  en: { start: "How we start", check: "What we verify", action: "Discuss this option" },
+  ro: { start: "Cum începem", check: "Ce verificăm", action: "Discută această opțiune" },
+  ru: { start: "Когда подходит", check: "Что изменится", action: "Обсудить этот вариант" }
+}[locale];
+---
+
+{guide && (
+  <section class="product-band service-decisions" aria-labelledby="service-decision-title" data-service-decision-guide={slug}>
+    <div class="product-shell service-decisions__inner">
+      <h2 id="service-decision-title">{guide.prompt}</h2>
+      <div class="service-decisions__options">
+        {guide.scenarios.map(({ name, firstStep, check, action }, index) => (
+          locale==="ru"?<section class="scenario">
+            <h3>{name}</h3>
+            <dl><dt>{labels.start}</dt><dd>{firstStep}</dd><dt>{labels.check}</dt><dd>{check}</dd></dl>
+            <a href={formAnchor} class="product-link" data-service-topic={name}>{action ?? labels.action} →</a>
+          </section>:<details open={index === 0}>
+            <summary>{name}</summary>
+            <dl>
+              <div><dt>{labels.start}</dt><dd>{firstStep}</dd></div>
+              <div><dt>{labels.check}</dt><dd>{check}</dd></div>
+            </dl>
+            <a href={formAnchor} class="product-link" data-service-topic={name}>{labels.action} <span aria-hidden="true">→</span></a>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  for (const page of document.querySelectorAll<HTMLElement>("[data-commercial-service]")) {
+    const result = page.querySelector<HTMLInputElement>('input[name="desired_result"]');
+    const status = page.querySelector<HTMLElement>("[data-service-topic-status]");
+    if (!result || !status) continue;
+
+    for (const option of page.querySelectorAll<HTMLAnchorElement>("[data-service-topic]")) {
+      option.addEventListener("click", () => {
+        const name = option.dataset.serviceTopic;
+        if (!name) return;
+        result.value = name;
+        status.textContent = name;
+        status.hidden = false;
+      });
+    }
+  }
+</script>
+
+<style>
+  .service-decisions {
+    background: linear-gradient(115deg,#eaf4ff 0%,#f6faff 50%,#eaf3ff 100%);
+  }
+
+  .service-decisions__inner {
+    display: grid;
+    grid-template-columns: minmax(0,.72fr) minmax(0,1fr);
+    align-items: start;
+    gap: clamp(22px,5vw,72px);
+  }
+
+  .service-decisions h2 {
+    margin: 0;
+    font-size: clamp(32px,4.4vw,61px);
+    line-height: 1.07;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+  }
+
+  .service-decisions details {
+    padding-block: 16px;
+    border-block: 1px solid #b3c8e1;
+    color: #203d60;
+  }
+
+  .service-decisions details + details { border-top: 0; }
+  .service-decisions summary { cursor: pointer; font-size: clamp(18px,2vw,24px); font-weight: 750; line-height: 1.27; }
+  .service-decisions summary:focus-visible { outline: 2px solid #144e9f; outline-offset: 4px; }
+  .service-decisions dl { margin: 18px 0; }
+  .service-decisions dl > div { margin-bottom: 12px; }
+  .service-decisions dt { margin-bottom: 2px; font-weight: 750; }
+  .service-decisions dd { margin: 0; line-height: 1.55; }
+
+  @media (max-width: 790px) {
+    .service-decisions__inner { grid-template-columns: minmax(0,1fr); }
+  }
+</style>
+
+<style>
+:global(html[lang="ru"]) .service-decisions__inner{display:block}
+:global(html[lang="ru"]) .service-decisions h2{font-size:clamp(30px,3.4vw,50px);margin-bottom:1.6rem}
+:global(html[lang="ru"]) .service-decisions__options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(20px,3.4vw,48px)}
+.scenario{display:flex;flex-direction:column;border-top:2px solid #8fb6df;padding-top:18px;min-width:0}
+.scenario h3{font-size:clamp(22px,1.8vw,29px);color:#0b3159;line-height:1.2}
+.scenario dl{flex:1;margin:0 0 1rem}
+.scenario dt{font-weight:700;color:#174879;margin:18px 0 5px;font-size:16px}
+.scenario dd{margin:0;color:#2b4764;font-size:17px;line-height:1.52}
+.scenario a{align-self:start}
+</style>

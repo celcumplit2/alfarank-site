@@ -61,6 +61,7 @@ const technologyMatrix = [
   }
 ];
 
+import {technologyUse,technologyLinks as ruTechnologies} from "@/ru/technology-links";
 const technologyLinks: Record<string, string> = {
   WordPress: "/capabilities/wordpress-api-integrations/",
   Astro: "/technologies/",
@@ -93,8 +94,9 @@ const technologyIcons: Record<string, string> = {
 
 const technologyRadar = baseTechnologies.slice(0, 12).map((tech, index) => ({
   tech: localizedTechnologyLabel(tech),
+  use:locale==="ru"?technologyUse[tech]:undefined,
   slot: index + 1,
-  href: localizePath(technologyLinks[tech] ?? "/technologies/", locale),
+  href: localizePath((locale==="ru"?ruTechnologies:technologyLinks)[tech] ?? "/technologies/", locale),
   icon: technologyIcons[tech] ?? "api"
 }));
 
@@ -125,20 +127,20 @@ const localizedTechnologyMatrix = technologyMatrix.map((group) => ({
   <section class="section tech-radar-showcase tech-radar-showcase--page" aria-labelledby="core-stack-title">
     <div class="tech-radar-copy">
       <h2>{translateCopy(locale, "Core stack")}</h2>
-      <p>{translateCopy(locale, "AlfaRank uses web, CMS, AI, automation, data, and deployment tools as an integrated system layer. The goal is not tool novelty. The goal is reliable implementation that business teams can use and improve.")}</p>
+      <p>{(locale==="ru"?"Выберите инструмент. Под названием указано, какой пример откроется или какую услугу можно обсудить.":translateCopy(locale, "AlfaRank uses web, CMS, AI, automation, data, and deployment tools as an integrated system layer. The goal is not tool novelty. The goal is reliable implementation that business teams can use and improve."))}</p>
     </div>
     <div class="tech-radar tech-radar--wide" aria-label={translateCopy(locale, "Core stack radar")}>
       <div class="tech-radar__ring tech-radar__ring--outer"></div>
       <div class="tech-radar__ring tech-radar__ring--inner"></div>
       <div class="tech-radar__core">
         <SystemIcon name="product" />
-        <strong id="core-stack-title">{translateCopy(locale, "Implementation core")}</strong>
-        <span>{translateCopy(locale, "Tools orbit the workflow")}</span>
+        <strong id="core-stack-title">{(locale==="ru"?"Инструменты":translateCopy(locale, "Implementation core"))}</strong>
+        <span>{(locale==="ru"?"Открыть примеры":translateCopy(locale, "Tools orbit the workflow"))}</span>
       </div>
       {technologyRadar.map((item) => (
         <a class:list={["tech-radar__chip", `tech-radar__chip--${item.slot}`]} href={item.href}>
           <SystemIcon name={item.icon} />
-          <span>{item.tech}</span>
+          <span>{item.tech}</span>{item.use&&<small data-no-translate>{item.use} ↗</small>}
         </a>
       ))}
     </div>
@@ -148,9 +150,9 @@ const localizedTechnologyMatrix = technologyMatrix.map((group) => ({
     <div class="section-header">
       <div>
         <p class="eyebrow">{translateCopy(locale, "Technology matrix")}</p>
-        <h2>{translateCopy(locale, "Technology is grouped by system function.")}</h2>
+        <h2>{(locale==="ru"?"Что за что отвечает":translateCopy(locale, "Technology is grouped by system function."))}</h2>
       </div>
-      <p>{translateCopy(locale, "Each project combines only the layers needed for the business workflow: frontend, CMS, automation, data, AI, analytics, integrations, and deployment.")}</p>
+      <p>{(locale==="ru"?"Пользователь видит страницу. За ней работают редактор, источники данных и сервисы обмена информацией.":translateCopy(locale, "Each project combines only the layers needed for the business workflow: frontend, CMS, automation, data, AI, analytics, integrations, and deployment."))}</p>
     </div>
     <div class="technology-matrix">
       {localizedTechnologyMatrix.map((group) => (
@@ -174,16 +176,17 @@ const localizedTechnologyMatrix = technologyMatrix.map((group) => ({
   <section class="section split-panel">
     <div class="glass-panel">
       <p class="eyebrow">{translateCopy(locale, "Selection logic")}</p>
-      <h2>{translateCopy(locale, "The stack follows the workflow.")}</h2>
-      <p>{translateCopy(locale, "AlfaRank does not start with a preferred tool list. The project starts with the business process, then the stack is selected around content models, users, data sources, automation points, integrations, hosting, and measurement.")}</p>
+      <h2>{(locale==="ru"?"Как выбираем технологии":translateCopy(locale, "The stack follows the workflow."))}</h2>
+      <p>{(locale==="ru"?"Сначала выясняем, кто обновляет сайт, как часто меняются данные и какие системы должны обмениваться ими.":translateCopy(locale, "AlfaRank does not start with a preferred tool list. The project starts with the business process, then the stack is selected around content models, users, data sources, automation points, integrations, hosting, and measurement."))}</p>
     </div>
     <div class="glass-panel">
       <ul class="feature-list">
-        <li>{translateCopy(locale, "Static-first delivery when speed and reliability matter.")}</li>
-        <li>{translateCopy(locale, "CMS-backed publishing when teams need editorial control.")}</li>
-        <li>{translateCopy(locale, "API-first integration when business systems need to exchange state.")}</li>
-        <li>{translateCopy(locale, "Data and AI layers only when the workflow has clear inputs and review logic.")}</li>
+        <li>{(locale==="ru"?"Для страниц, которые редко меняются, заранее готовим HTML.":translateCopy(locale, "Static-first delivery when speed and reliability matter."))}</li>
+        <li>{(locale==="ru"?"Для ежедневных публикаций даём редактору доступ к CMS.":translateCopy(locale, "CMS-backed publishing when teams need editorial control."))}</li>
+        <li>{(locale==="ru"?"Каталог, склад и CRM обмениваются изменениями через API.":translateCopy(locale, "API-first integration when business systems need to exchange state."))}</li>
+        <li>{(locale==="ru"?"Для автоматической обработки определяем источник данных и способ проверки результата.":translateCopy(locale, "Data and AI layers only when the workflow has clear inputs and review logic."))}</li>
       </ul>
     </div>
   </section>
 </Layout>
+<style>.tech-radar__chip small{display:block;font-size:13px;font-weight:500;line-height:1.25;text-transform:none;letter-spacing:normal;overflow-wrap:anywhere}</style>

@@ -1,0 +1,149 @@
+---
+import { responsiveEvidence } from "@/data/service-evidence-images";
+import type { Locale } from "@/data/i18n";
+import { localizePath } from "@/data/i18n";
+import { getServiceWalkthrough } from "@/data/service-walkthroughs";
+
+const { locale, slug } = Astro.props as { locale: Locale; slug: string };
+const walkthrough = getServiceWalkthrough(slug, locale);
+const openCase = { ru: "Посмотреть проект", ro: "Vezi proiectul", en: "View the case study" }[locale];
+const discuss = walkthrough?.variant === "store"
+  ? { ru: "Обсудить мой магазин", ro: "Discută despre magazinul tău", en: "Discuss my store" }[locale]
+  : { ru: "Обсудить такой процесс", ro: "Discută un flux similar", en: "Discuss a similar workflow" }[locale];
+---
+
+{walkthrough && (
+  <section class="case-walkthrough" data-case-walkthrough={walkthrough.variant} aria-label={walkthrough.label}>
+    <div class="case-walkthrough__top">
+      <p>{walkthrough.label}</p>
+      <div class="case-walkthrough__controls" data-walkthrough-controls role="group" aria-label={walkthrough.label} hidden>
+        {walkthrough.frames.map((frame, index) => (
+          <button type="button" data-walkthrough-select={index} aria-controls={slug + "-frame-" + index} aria-pressed={index === 0 ? "true" : "false"}>
+            <span aria-hidden="true">{index + 1}</span>{frame.title}
+          </button>
+        ))}
+      </div>
+    </div>
+    {walkthrough.frames.map((frame, index) => (
+      <figure id={slug + "-frame-" + index} class="case-walkthrough__frame" data-walkthrough-frame hidden={index !== 0}>
+        {frame.keyFields && <dl class="case-walkthrough__key-fields" aria-label={frame.keyFields.label} data-walkthrough-key-fields>
+          {frame.keyFields.fields.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+        </dl>}
+        <a class="case-walkthrough__picture" href={locale==="ru" && frame.project.includes("sales-tracker") ? "#workflow-title" : localizePath(frame.project, locale)}>
+          <img src={frame.image} {...responsiveEvidence(frame.image, "hero")} width={frame.width} height={frame.height} alt={frame.alt}
+            loading={index === 0 ? "eager" : "lazy"} fetchpriority={index === 0 ? "high" : "low"} decoding="async" />
+        </a>
+        <figcaption>
+          <p>{frame.description}</p>
+          <a href={locale==="ru" && frame.project.includes("sales-tracker") ? "#workflow-title" : localizePath(frame.project, locale)}>{locale==="ru"&&frame.project.includes("sales-tracker")?"Посмотреть схему":openCase} <span aria-hidden="true">↗</span></a>
+          {frame.topic && <a href="#service-request" data-service-topic={frame.topic} class="case-walkthrough__request">
+            {discuss} <span aria-hidden="true">→</span>
+          </a>}
+        </figcaption>
+      </figure>
+    ))}
+  </section>
+)}
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-case-walkthrough]")) {
+    const controls = root.querySelector<HTMLElement>("[data-walkthrough-controls]");
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-walkthrough-select]")];
+    const frames = [...root.querySelectorAll<HTMLElement>("[data-walkthrough-frame]")];
+    if (!controls || buttons.length !== frames.length) continue;
+
+    controls.hidden = false;
+    for (const [index, button] of buttons.entries()) {
+      button.addEventListener("click", () => {
+        const image = frames[index].querySelector<HTMLImageElement>("[src]");
+        if (image) image.loading = "eager";
+        for (const [other, frame] of frames.entries()) {
+          frame.hidden = other !== index;
+          buttons[other].setAttribute("aria-pressed", String(other === index));
+        }
+      });
+    }
+  }
+</script>
+
+<style>
+  .case-walkthrough {
+    --walk-ink: #eefaff;
+    --walk-copy: #c4d9ed;
+    --walk-tint: #8cc9ec;
+    --walk-edge: #487cb080;
+    --walk-paper: #101c32;
+    --walk-art: url('/images/theme/service-crm-stage.webp');
+    min-width: 0;
+    overflow: hidden;
+    padding: clamp(13px, 2vw, 25px);
+    border: 1px solid var(--walk-edge);
+    border-radius: 17px;
+    background: var(--walk-paper) var(--walk-art) center / cover;
+    color: var(--walk-ink);
+    box-shadow: 0 24px 55px -38px #0b2348c0;
+  }
+
+  .case-walkthrough[data-case-walkthrough="store"] {
+    --walk-ink: #15372e;
+    --walk-copy: #365849;
+    --walk-tint: #205b44;
+    --walk-edge: #a8c5b9;
+    --walk-paper: #eef5f0;
+    --walk-art: linear-gradient(155deg, #f8fbf8 15%, #edf5ef 67%, #e0f1e9);
+    box-shadow: 0 24px 55px -38px #174f3f94;
+  }
+
+  .case-walkthrough__top > p { margin: 0 0 9px; color: var(--walk-copy); font-size: .87rem; font-weight: 740; }
+  .case-walkthrough [hidden] { display: none; }
+  .case-walkthrough__controls { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 11px; }
+  .case-walkthrough__controls button {
+    padding: 5px 11px;
+    min-height: 44px;
+    border: 1px solid var(--walk-edge);
+    border-radius: 8px;
+    color: var(--walk-ink);
+    background: var(--walk-paper);
+    cursor: pointer;
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 700;
+  }
+  .case-walkthrough__controls button span { margin-inline-end: 6px; opacity: .85; font-variant-numeric: tabular-nums; }
+  .case-walkthrough__controls button[aria-pressed="true"] { background: var(--walk-tint); border-color: var(--walk-tint); color: #10263b; }
+  .case-walkthrough[data-case-walkthrough="store"] button[aria-pressed="true"] { color: #fff; }
+  .case-walkthrough :is(button, a):focus-visible { outline: 2px solid var(--walk-tint); outline-offset: 2px; }
+  .case-walkthrough__frame { margin: 0; }
+  .case-walkthrough__key-fields { display: grid; grid-template-columns: minmax(0,.72fr) minmax(0,1fr) minmax(0,1.25fr); gap: 7px; margin: 0 0 10px; }
+  .case-walkthrough__key-fields > div { min-width: 0; padding: 7px 9px; border: 1px solid #527193; border-radius: 7px; background: #132b44; }
+  .case-walkthrough__key-fields dt { color: #c4d9ed; font-size: .76rem; }
+  .case-walkthrough__key-fields dd { color: #f2f9ff; font-size: .88rem; line-height: 1.28; font-weight: 740; margin: 3px 0 0; }
+  .case-walkthrough figcaption .case-walkthrough__request { display: inline-flex; min-height: 40px; align-items: center; gap: 5px; }
+  .case-walkthrough__picture { display: block; overflow: hidden; border-radius: 10px; }
+  .case-walkthrough__picture img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    height: auto;
+    object-fit: cover;
+    object-position: center 25%;
+    border-radius: inherit;
+  }
+  .case-walkthrough[data-case-walkthrough="store"] .case-walkthrough__picture {
+    border: 1px solid #b5cec2;
+    background: #fbfbf7;
+  }
+  .case-walkthrough[data-case-walkthrough="store"] img { object-fit: contain; }
+  .case-walkthrough[data-case-walkthrough="store"] .case-walkthrough__key-fields > div { border-color: #a8c5b9; background: #f7fbf8; }
+  .case-walkthrough[data-case-walkthrough="store"] .case-walkthrough__key-fields dt { color: #365849; }
+  .case-walkthrough[data-case-walkthrough="store"] .case-walkthrough__key-fields dd { color: #15372e; }
+  .case-walkthrough figcaption { display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: space-between; align-items: baseline; margin-top: 10px; }
+  .case-walkthrough figcaption p { margin: 0; color: var(--walk-copy); flex: 1 1 35ch; }
+  .case-walkthrough figcaption a { color: var(--walk-tint); text-underline-offset: .18em; font-weight: 700; }
+
+  @media (max-width: 540px) {
+    .case-walkthrough__controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .case-walkthrough__controls button { padding-inline: 4px; }
+    .case-walkthrough figcaption { font-size: .9rem; }
+  }
+</style>

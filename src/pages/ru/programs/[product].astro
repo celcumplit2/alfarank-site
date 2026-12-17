@@ -1,4 +1,5 @@
 ---
+import StudioViewer from "@/components/StudioViewer.astro";
 import Layout from '@/layouts/Layout.astro';
 import SiteFooterBand from '@/components/SiteFooterBand.astro';
 import ProductLeadForm from '@/components/ProductLeadForm.astro';
@@ -55,6 +56,7 @@ const asset = name => '/series-media/'+name;
      {points.length>0 && <div class={['level','campaign','process','photo','speed','integration','production'].includes(id)?'route-list':'program-points'}>{points.map(([label,copy],index)=>
       <article><h3>{label}</h3><p>{copy}</p></article>
      )}</div>}
+     {p.type==='video'&&id==='gallery'&&<p class="product-lead">Выберите пример, чтобы открыть галерею VIDORIX в новой вкладке. Нажмите на обложку для запуска. Закройте плеер и выберите следующий ролик.</p>}
      {p.type==='video'&&id==='gallery'&&<div class="series-clips"><figure class="series-clip">
  <div class="clip-window">
   <a href="https://www.vidorix.app/examples#:~:text=Fitnessone" target="_blank" rel="noopener" aria-label="Смотреть: Реклама · Fitnessone в галерее VIDORIX">
@@ -117,7 +119,18 @@ const asset = name => '/series-media/'+name;
   </section>
 
   <script is:inline src="/series/workshops.js" defer></script>
-  {p.faq?.length>0 && <section class="product-band product-white program-section" id="questions"><div class="product-shell"><h2>Вопросы о {p.name}</h2><div class="program-faq">{p.faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>}
+  {p.faq?.length>0 && <section class="product-band product-white program-section" id="questions"><div class="product-shell"><h2>Вопросы о {p.name}</h2><div class="program-faq">{p.faq.map(([q,a])=><div class="answer-row"><h3>{q}</h3><p>{a}</p></div>)}</div></div></section>}
+  {p.type==='furniture'&&<section id="sofa" class="product-band product-ice program-section" data-no-translate>
+    <div class="product-shell sofa-preview">
+      <div><p class="product-kicker">3D-каталог · пример карточки</p>
+        <h2>Как диван выглядит с другой обивкой?</h2>
+        <p>Поверните диван, смените ткань и сравните варианты с одного ракурса. Стрелка возвращает исходный вид.</p>
+        <p>Для этого примера диван смоделирован вручную. Здесь можно проверить, как будет работать просмотр на сайте.</p>
+        <a class="product-link" href="#contact">Обсудить свой каталог ↓</a>
+      </div>
+      <StudioViewer locale="ru" furniture />
+    </div>
+  </section>}
   <section id="contact" class="product-band product-ice product-contact-band program-section">
    <div class="product-shell program-contact">
     <div><h2>Обсудим {p.name}</h2><p>Выберите задачу и добавьте контекст, с которого стоит начать.</p>
@@ -126,6 +139,10 @@ const asset = name => '/series-media/'+name;
    </div>
   </section>
  </article>}
- <SiteFooterBand />
+ <SiteFooterBand slot="footer" locale="ru" />
  <script is:inline src="/series/programs.js" defer></script>
 </Layout>
+
+<style>
+.sofa-preview{display:grid;grid-template-columns: minmax(0, .85fr) minmax(0,1.15fr);align-items:center;gap:4vw;color:#17385f}#sofa .sofa-preview>div:first-child p{color:#193e60!important;margin:1.1em 0;line-height:1.5}#sofa{scroll-margin-top:84px}@media(max-width:900px){.sofa-preview{grid-template-columns:100%}}
+</style>

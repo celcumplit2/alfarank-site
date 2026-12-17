@@ -15,6 +15,7 @@ type Props = {
 
 const { offer, locale, product, projectType, submitLabel, requestTitle, commentPlaceholder } = Astro.props;
 const route = Astro.url.pathname;
+const brief=locale==="ru" && offer==="project-brief";
 const formVariant = "product:" + offer;
 
 const copy = {
@@ -62,7 +63,7 @@ const copy = {
   <input type="hidden" name="locale" value={locale} />
   <input type="hidden" name="project_type" value={projectType} />
   <input type="hidden" name="business_problem" value={(requestTitle ?? copy.request) + " " + product} />
-  <input type="hidden" name="desired_result" value={(requestTitle ?? copy.request) + " " + product} />
+  <slot name="result"><input type="hidden" name="desired_result" value={(requestTitle ?? copy.request) + " " + product} /></slot>
   <input type="hidden" name="desired_output" value={product} />
   <input type="hidden" name="referrer" />
   <input type="hidden" name="lead_channel" />
@@ -75,12 +76,13 @@ const copy = {
     <input id={offer + "-website"} name="company_website" tabindex="-1" autocomplete="off" />
   </div>
 
+  {brief && <slot/>}
   <div class="product-form-grid">
     <label>{copy.name}<input name="name" autocomplete="name" maxlength="150" required /></label>
-    <label>{copy.company}<input name="company" autocomplete="organization" maxlength="200" required /></label>
+    <label>{copy.company}{brief&&" (по желанию)"}<input name="company" autocomplete="organization" maxlength="200" required={!brief} /></label>
   </div>
   <label>{copy.email}<input type="email" name="email" autocomplete="email" maxlength="254" required /></label>
-  <label>{copy.comment} <small>{copy.optional}</small><textarea name="contact_details" rows="3" maxlength="1500" placeholder={commentPlaceholder ?? copy.placeholder}></textarea></label>
+  <label>{brief?"Задача":copy.comment} {!brief&&<small>{copy.optional}</small>}<textarea required={brief} name="contact_details" rows="3" maxlength="1500" placeholder={commentPlaceholder ?? copy.placeholder}></textarea></label>
   <label class="product-consent">
     <input name="consent" type="checkbox" required />
     <span>{copy.consent} <a href={localizePath("/privacy-policy/", locale)} target="_blank" rel="noopener">{copy.privacy}</a></span>
@@ -109,6 +111,7 @@ const copy = {
 
     form.addEventListener("formdata", (event) => {
       const comment = event.formData.get("contact_details");
+      if(form.dataset.conversionForm==="product:project-brief") event.formData.set("business_problem",String(comment||"").trim());
       if (typeof comment === "string" && comment.trim()) {
         event.formData.set("business_problem", comment.trim());
       }

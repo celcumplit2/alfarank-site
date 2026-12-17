@@ -1,0 +1,9 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import {directions} from "./directions";
+import Showcase from "./Showcase.astro";
+const group=directions.find(g=>g.id===Astro.props.id);
+---
+<Layout locale="ru" title={(group?.title??"Проекты AlfaRank в действии")+" | AlfaRank"} description={group?.lead??"Сайты, программы, CRM, интерактивные модели и игры. Выберите задачу и попробуйте решение на примере."} alternateLocales={group&&[4,8].includes(group.order)?["ru"]:undefined} fullWidth>
+<Showcase group={group}/>
+</Layout>

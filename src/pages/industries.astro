@@ -1,4 +1,7 @@
 ---
+import {industryWork} from "@/ru/industry-work";
+import {findProject} from "@/ru/directions";
+import Exhibit from "@/ru/Exhibit.astro";
 import CardGrid from "@/components/CardGrid.astro";
 import PageHero from "@/components/PageHero.astro";
 import SystemIcon from "@/components/SystemIcon.astro";
@@ -14,6 +17,17 @@ type Props = {
 const { locale = "en" } = Astro.props;
 const industries = getIndustries(locale);
 
+const examples:Record<string,string>={
+ "data-heavy-businesses":"В тестовой сводке домен catalog.example попал на ручную проверку истории. При следующем запуске бот находит запись в журнале отправок и исключает её из повторной рассылки.",
+ "media-content-projects":"В учебной статье о поиске квартир редактор заменяет «значительно улучшить поиск» на «выберите район и цену». В ChecontAI можно посмотреть, где автор видит отмеченный фрагмент.",
+ "service-businesses":"Пример карточки в Sales Tracker. За повторный контакт отвечает менеджер продаж. Следующий звонок назначен на 18 декабря в 11:00. До звонка нужно согласовать с инженером дату выезда.",
+ "travel":"Anomaly Ticket находит необычную цену и запрашивает её повторно. Здесь показана проверка тарифа. Бронирование и оплата проходят отдельно у продавца билета.",
+ "agencies":"Агентство собирает отчёт по всем кампаниям. В личном кабинете каждый клиент видит только свои расходы и заявки.",
+ "local-business":"На сайте недвижимости выберите район и откройте объект рядом с нужным адресом. Для местной услуги путь похожий — выбрать ближайший филиал и отправить заявку на запись.",
+ "saas-mvp":"В Bella Desktop можно посмотреть, как устроена работа в редакторе. Регистрация и права доступа в этот пример не входят. Их проектируем отдельно для вашего сервиса."
+,
+ ecommerce:"В магазине Mobila Moldova выберите модель и проверьте цену. Затем посмотрите, как выбранная комплектация переходит в заказ."
+};
 const priorityIndustries = [
   {
     title: "Service businesses",
@@ -49,7 +63,7 @@ const priorityIndustries = [
   }
 ].map((industry) => ({
   ...industry,
-  title: translateCopy(locale, industry.title),
+  title: locale==="ru"?industryWork[industry.href.split("/")[2]][1]:translateCopy(locale, industry.title),
   href: localizePath(industry.href, locale),
   signal: translateCopy(locale, industry.signal),
   systems: industry.systems.map((system) => translateCopy(locale, system)),
@@ -83,18 +97,18 @@ const priorityIndustries = [
   <section class="section industry-priority">
     <div class="section-header">
       <div>
-        <p class="eyebrow">{translateCopy(locale, "Priority industry routes")}</p>
-        <h2>{translateCopy(locale, "Start with the business model, then map the system.")}</h2>
+        <p class="eyebrow">{(locale==="ru"?"Примеры работы":translateCopy(locale, "Priority industry routes"))}</p>
+        <h2>{(locale==="ru"?"Где начинается работа с клиентом":translateCopy(locale, "Start with the business model, then map the system."))}</h2>
       </div>
-      <p>{translateCopy(locale, "The strongest industry pages translate repeated business needs into concrete system patterns: lead flow, catalog operations, publishing, product interfaces, monitoring, and integrations.")}</p>
+      <p>{(locale==="ru"?"В магазине клиент выбирает товар. В сервисной компании оставляет заявку. От первого действия зависит, какие данные нужно передать дальше.":translateCopy(locale, "The strongest industry pages translate repeated business needs into concrete system patterns: lead flow, catalog operations, publishing, product interfaces, monitoring, and integrations."))}</p>
     </div>
 
     <div class="growth-signal-funnel">
       <article class="growth-signal-funnel__core">
         <SystemIcon name="map" />
-        <span>{translateCopy(locale, "Growth signal funnel")}</span>
-        <strong>{translateCopy(locale, "Market context becomes system scope.")}</strong>
-        <p>{translateCopy(locale, "Every industry route is treated as a live business signal: demand, catalog, content, product, data, and operational pressure.")}</p>
+        <span>{(locale==="ru"?"Отрасли":translateCopy(locale, "Growth signal funnel"))}</span>
+        <strong>{(locale==="ru"?"Первый шаг клиента":translateCopy(locale, "Market context becomes system scope."))}</strong>
+        <p>{(locale==="ru"?"Выберите знакомый сценарий и посмотрите, как связать сайт с работой команды.":translateCopy(locale, "Every industry route is treated as a live business signal: demand, catalog, content, product, data, and operational pressure."))}</p>
       </article>
       {priorityIndustries.map((industry, index) => (
         <a class:list={["industry-route", `industry-route--${index + 1}`]} href={industry.href}>
@@ -116,15 +130,70 @@ const priorityIndustries = [
     <div class="section-header">
       <div>
         <p class="eyebrow">{translateCopy(locale, "Industry catalog")}</p>
-        <h2>{translateCopy(locale, "All current industry contexts")}</h2>
+        <h2>{(locale==="ru"?"Восемь отраслей":translateCopy(locale, "All current industry contexts"))}</h2>
       </div>
-      <p>{translateCopy(locale, "Each industry now has a profile page with system fit, likely build paths, and a project intake route.")}</p>
+      <p>{(locale==="ru"?"Раскройте отрасль, чтобы увидеть пример проекта и задачи команды.":translateCopy(locale, "Each industry now has a profile page with system fit, likely build paths, and a project intake route."))}</p>
     </div>
-    <CardGrid items={industries.map((item) => ({
+    {locale==="ru"?<div class="industry-examples" data-no-translate>
+      {industries.map(item=>{
+        const [key,title,...steps]=industryWork[item.slug], work=findProject(key);
+        return <details id={item.slug} name="industry" class="sector">
+          <summary><span class="art"><Exhibit id={key} size={420}/></span>
+            <span><strong>{title}</strong><small>{work.name} · {work.need}</small></span>
+          </summary>
+          <div class="sector-body">
+            <div><p>{examples[item.slug]}</p>
+              <a href={work.href}>{item.slug==="local-business"?"Сайт для недвижимости":work.name} ↗</a>
+              {item.slug==="agencies"&&<a href="/ru/solutions/automate-lead-processing/#workflow-title">Заявки и продажи в CRM ↗</a>}
+            </div>
+            <ol>{steps.map(step=><li>{step}</li>)}</ol>
+          </div>
+          <a class="button primary" href={"/ru/start-project/?offer=industry-"+item.slug+"&landing_page=/ru/industries/%23"+item.slug}>Обсудить задачу</a>
+        </details>
+      })}
+    </div>:<CardGrid items={industries.map((item) => ({
       title: item.title,
       icon: item.icon,
       summary: item.summary,
       href: localizePath(`/industries/${item.slug}/`, locale)
-    }))} />
+    }))} />}
   </section>
 </Layout>
+<style>
+.industry-examples{max-width:1120px;margin:auto}
+.sector{scroll-margin-top:100px;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.sector summary{display:grid;grid-template-columns:clamp(92px,13vw,158px) 1fr 32px;gap:3vw;align-items:center;cursor:pointer;list-style:none}
+.sector summary::-webkit-details-marker{display:none}
+.sector summary:after{content:"+";font-size:32px}
+.sector[open] summary:after{content:"−"}
+.sector summary strong{display:block;font-size:clamp(20px,2.3vw,36px);line-height:1.12}
+.sector summary small{display:block;margin-top:6px;font-size:clamp(13px,1.25vw,17px)}
+.sector .art{aspect-ratio:1;display:block;position:relative;transition:transform .25s}
+.sector .art :global(img.exhibit){position:absolute;inset:0;width:100%;height:100%;max-width:100%;object-fit:contain;transform:none}
+.sector summary:hover .art{transform:scale(1.08)}
+.sector[open]{padding-bottom:2rem}
+.sector-body{display:grid;grid-template-columns:2fr 3fr;gap:5%;font-size:clamp(16px,1.35vw,20px);line-height:1.5;margin:1rem 0}
+.sector-body p,.sector-body ol{margin:0}
+.sector-body li{margin-bottom:.6rem}
+.sector-body a{display:block;margin-top:1em;text-decoration:underline;text-underline-offset:.25em}
+@media(max-width:700px){.sector summary{grid-template-columns:72px 1fr 20px;padding:1rem 0}.sector-body{display:block}.sector-body ol{margin-top:1.2rem;padding-left:1.2em}}
+</style>
+<script>
+function showIndustry(){
+  const current=document.getElementById(location.hash.slice(1));
+  if(current instanceof HTMLDetailsElement && current.matches(".sector")){
+    current.open=true;
+    requestAnimationFrame(()=>current.scrollIntoView({block:"start"}));
+  }
+}
+document.querySelectorAll<HTMLDetailsElement>(".sector").forEach(panel=>{
+  panel.addEventListener("toggle",()=>{
+    if(panel.open){
+      history.replaceState(null,"","#"+panel.id);
+      if(panel.getBoundingClientRect().top<82)panel.scrollIntoView({block:"start"});
+    }else if(location.hash==="#"+panel.id)history.replaceState(null,"",location.pathname+location.search);
+  });
+});
+window.addEventListener("hashchange",showIndustry);
+showIndustry();
+</script>

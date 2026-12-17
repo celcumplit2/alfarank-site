@@ -1,0 +1,119 @@
+---
+import { getImage, Image } from "astro:assets";
+import { projects } from "./directions";
+import { commercialServices, servicesCopy } from "@/data/services";
+import SystemMap from "@/components/SystemMap.astro";
+import { localizePath, translateCopy } from "@/data/i18n";
+import type { Locale } from "@/data/i18n";
+import heroImage from "@/assets/home/alfarank-system-core.png";
+import mapBackdrop from "@/assets/home/mission-control-backdrop.png";
+
+type Props = {
+  eyebrow?: string;
+  title: string;
+  text: string;
+  primaryHref?: string;
+  primaryLabel?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+  locale?: Locale;
+};
+
+const {
+  eyebrow,
+  title,
+  text,
+  primaryHref,
+  primaryLabel,
+  secondaryHref,
+  secondaryLabel,
+  locale = "en"
+} = Astro.props;
+
+const localizedEyebrow = eyebrow ? translateCopy(locale, eyebrow) : undefined;
+const localizedTitle = translateCopy(locale, title);
+const localizedText = translateCopy(locale, text);
+const localizedPrimaryLabel = primaryLabel ? translateCopy(locale, primaryLabel) : primaryLabel;
+const localizedSecondaryLabel = secondaryLabel ? translateCopy(locale, secondaryLabel) : secondaryLabel;
+const titlePrefix = {
+  en: "Digital systems",
+  ro: "Sisteme digitale",
+  ru: "Сайты и программы"
+}[locale];
+const titleTail = localizedTitle.startsWith(`${titlePrefix} `)
+  ? localizedTitle.slice(titlePrefix.length + 1)
+  : "";
+const titleLead = titleTail ? titlePrefix : localizedTitle;
+const lastWordStart = titleTail.lastIndexOf(" ") + 1;
+const mapImage = await getImage({ src: mapBackdrop, width: 1440, format: "webp", quality: 81 });
+
+const mapCopy = {
+  en: { heading: "Explore our services", detail: "Select a service to see completed projects", action: "Discuss a project", types: "Services and project examples" },
+  ro: { heading: "Explorează serviciile", detail: "Alege un serviciu pentru a vedea proiecte realizate", action: "Discută proiectul", types: "Servicii și proiecte realizate" },
+  ru: { heading: "Что можно заказать", detail: "Выберите услугу", action: "Обсудить проект", types: "Услуги и выполненные проекты" }
+}[locale];
+const mapKeys=["data","ai","content","crm","apis","reports","seo","games"];
+const modules=commercialServices.map((service,index)=>({
+ key:mapKeys[index],
+ title:["Сайты","Магазины","CRM","Программы","Мониторинг","WordPress","SEO","3D и игры"][index],
+ meta:["Веб-сервисы","Каталоги","Заявки","Для команд","Данные","Плагины","Локализация","Модели"][index],
+ state:"0"+(index+1),icon:service.icon,href:localizePath(service.path,locale)
+}));
+const telemetry = [
+  { label: servicesCopy[locale].services, value: String(commercialServices.length), href: "/cases/#directions" },
+  { label: servicesCopy[locale].projects, value: String(projects.length), href: "/cases/#work-projects" },
+  { label: mapCopy.action, value: "↗", href: "/start-project/" }
+].map((item) => ({ ...item, href: localizePath(item.href, locale) }));
+---
+
+<section class="home-band--hero home-light" aria-labelledby="system-hero-title" data-home-band="hero" data-no-translate>
+  <div class="home-hero-inner">
+    <div class="system-hero__copy">
+      {localizedEyebrow && <p class="eyebrow">{localizedEyebrow}</p>}
+      <h1 id="system-hero-title">
+        <span class="system-hero__line">{titleLead}{titleTail && (
+          <>{" "}<span class="home-hero-accent">{titleTail.slice(0, lastWordStart)}<span class="home-hero-word">{titleTail.slice(lastWordStart)}</span></span></>
+        )}</span>
+      </h1>
+      <p class="hero-text">{localizedText}</p>
+      {(primaryHref || secondaryHref) && (
+        <div class="hero-actions">
+          {primaryHref && <a class="button primary" href={localizePath(primaryHref, locale)}>{localizedPrimaryLabel}</a>}
+          {secondaryHref && <a class="button secondary" href={localizePath(secondaryHref, locale)}>{localizedSecondaryLabel}</a>}
+        </div>
+      )}
+    </div>
+    <Image
+      class="home-hero-image"
+      src={heroImage}
+      alt=""
+      widths={[420, 760, 1152, 1536]}
+      sizes="(max-width: 760px) calc(100vw - 44px), 52vw"
+      format="webp"
+      quality={90}
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </div>
+</section>
+
+<slot name="services" />
+
+<div class="home-band home-band--map" style={{ "--home-map-image": `url(${mapImage.src})` }} data-home-band="map" data-no-translate>
+  <SystemMap
+    signals
+    label={mapCopy.types}
+    statusLabel={mapCopy.heading}
+    statusDetail={mapCopy.detail}
+    core={{
+      icon: "product",
+      title: "AlfaRank",
+      description: mapCopy.detail,
+      status: servicesCopy[locale].services,
+      href: localizePath("/cases/#directions", locale)
+    }}
+    modules={modules}
+    telemetry={telemetry}
+  />
+</div>

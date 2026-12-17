@@ -1,0 +1,56 @@
+---
+import ProductLeadForm from "@/components/ProductLeadForm.astro";
+const {crm=false}=Astro.props;
+const product=crm?"CRM для недвижимости":"Сайт для недвижимости";
+const intents=crm?[
+ ["Подключить Reper","Нужен готовый кабинет для агентов, объектов и показов.","Сколько агентов в команде и откуда нужно перенести базу?"],
+ ["Заказать свою CRM","Нужны свои этапы сделки, права доступа или интеграции.","Как вы ведёте сделки сейчас и что хотите изменить?"]
+]:[
+ ["Запустить сайт на Reper","Нужен готовый каталог с поиском, карточками и заявками.","Сколько объектов в каталоге и где они хранятся?"],
+ ["Заказать свой сайт","Нужны свой дизайн, фильтры или интеграция с вашей CRM.","Какие объекты вы продаёте и с чем нужно связать сайт?"]
+];
+---
+<section class="product-band product-ice product-contact-band" id="contact" data-property-request data-product={product} data-no-translate aria-labelledby="contact-title">
+ <div class="product-shell product-contact-layout">
+  <div>
+   <p class="product-eyebrow">{product}</p>
+   <h2 id="contact-title">{crm?"Как вы хотите вести сделки?":"Какой сайт нужен агентству?"}</h2>
+   <div class="program-intents" role="group" aria-label="Цель обращения">
+   {intents.map(([action,detail,hint],i)=><button type="button" data-choice={action} data-hint={hint} aria-pressed={i===0?"true":"false"}><strong>{action}</strong><span>{detail}</span></button>)}
+   </div>
+  </div>
+  <ProductLeadForm offer={crm?"real-estate-crm":"reper-real-estate-website"} locale="ru" product={product} projectType={product+" · "+intents[0][0]} submitLabel={intents[0][0]} requestTitle={intents[0][0]} commentPlaceholder={intents[0][2]} />
+ </div>
+</section>
+<script>
+for(const section of document.querySelectorAll<HTMLElement>('[data-property-request]')){
+ const form=section.querySelector('form')!;
+ const buttons=section.querySelectorAll<HTMLButtonElement>('[data-choice]');
+ function select(button:HTMLButtonElement){
+  for(const option of buttons)option.setAttribute('aria-pressed',String(option===button));
+  const intent=button.dataset.choice!;
+  for(const name of ['project_type','desired_result','desired_output','business_problem']){
+   const field=form.elements.namedItem(name) as HTMLInputElement;
+   field.value=section.dataset.product+' · '+intent;
+  }
+  form.querySelector('textarea')!.placeholder=button.dataset.hint!;
+  const submit=form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+  submit.textContent=intent+' ↗';
+ }
+ buttons.forEach(button=>button.addEventListener('click',()=>select(button)));
+ select(buttons[0]);
+ for(const link of document.querySelectorAll<HTMLAnchorElement>('#scale [data-product-topic]')){
+  link.addEventListener('click',()=>{
+   form.querySelector('textarea')!.placeholder='Что требуется по направлению «'+link.dataset.productTopic+'»?';
+  });
+ }
+}
+</script>
+<style>
+.program-intents{display:grid;gap:12px;margin-top:24px}
+.program-intents button{position:relative;display:grid;gap:5px;padding:16px 18px 16px 46px;font:inherit;text-align:left;background:#eff7ff;color:#1b3f66;border:1px solid #9ebcde;border-radius:4px;cursor:pointer}
+.program-intents button:before{content:"";position:absolute;top:20px;left:16px;width:16px;height:16px;border-radius:50%;border:1px solid #2767ad;background:#fff}
+.program-intents button[aria-pressed=true]{background:#d1e7fb;border-color:#2767ad}
+.program-intents button[aria-pressed=true]:before{background:#1259a4;box-shadow:inset 0 0 0 3px white}
+.program-intents span{font-size:15px;line-height:1.45}
+</style>

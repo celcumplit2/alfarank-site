@@ -1,0 +1,284 @@
+---
+import {directions} from "@/ru/directions";
+import Showcase from "@/ru/Showcase.astro";
+import CaseProof from "@/ru/CaseProof.astro";
+import LocalGuide from "@/ru/LocalGuide.astro";
+import guides from "@/ru/guides.json";
+import {destination} from "@/ru/destination";
+import Layout from "@/layouts/Layout.astro";
+import ProductLeadForm from "@/components/ProductLeadForm.astro";
+import SiteFooterBand from "@/components/SiteFooterBand.astro";
+import ServiceAdditionalProjects from "@/components/ServiceAdditionalProjects.astro";
+import ServiceCatalogueProject from "@/components/ServiceCatalogueProject.astro";
+import ServiceCaseWalkthrough from "@/components/ServiceCaseWalkthrough.astro";
+import ServiceBuyerQuestions from "@/components/ServiceBuyerQuestions.astro";
+import ServiceDecisionGuide from "@/components/ServiceDecisionGuide.astro";
+import ServiceWebsiteProjects from "@/components/ServiceWebsiteProjects.astro";
+import ServiceDocumentPreview from "@/components/ServiceDocumentPreview.astro";
+import ServiceMonitoringPreview from "@/components/ServiceMonitoringPreview.astro";
+import ServicePluginPreview from "@/components/ServicePluginPreview.astro";
+import ServiceSeoPreview from "@/components/ServiceSeoPreview.astro";
+import ServiceSeoArchive from "@/components/ServiceSeoArchive.astro";
+import { getServiceBrief } from "@/data/service-briefs";
+import ServiceProjects from "@/components/ServiceProjects.astro";
+import ServiceGalleryBackground from "@/components/ServiceGalleryBackground.astro";
+import { getPriorityServiceDetails } from "@/data/priority-service-details";
+import { getServiceHandoff } from "@/data/service-handoffs";
+import { getServiceShareCard } from "@/data/service-share-cards";
+import { getServiceIntent } from "@/data/service-intent";
+import { getCommercialService, getServiceCatalogueBreadcrumb, serviceGuides, servicesCopy } from "@/data/services";
+import indexableCases from "@/data/indexable-cases.json";
+import { localizePath } from "@/data/i18n";
+import type { Locale } from "@/data/i18n";
+import "@/styles/product-landing.css";
+
+const { slug, locale } = Astro.props as { slug: string; locale: Locale };
+const service = getCommercialService(slug);
+if (!service) throw new Error("Unknown commercial service: " + slug);
+const group=locale==="ru"?directions.find(g=>g.service.slug===slug):undefined;
+const local=group?guides[group.order-1]:undefined;
+const seo = getServiceIntent(slug, locale);
+const detailSections = getPriorityServiceDetails(slug, locale) ?? [];
+const estimate = detailSections.find(({ placement }) => placement === "request");
+const details = detailSections.filter(({ placement }) => placement !== "request");
+const copy = servicesCopy[locale];
+const guide = serviceGuides[slug];
+const isWeb = slug === "web-product-development";
+const hasCaseWalkthrough = slug === "ecommerce-systems" || slug === "automate-lead-processing";
+const ruSeo=locale==="ru" && slug==="seo-content-infrastructure";
+const projectRoutes=ruSeo?["/cases/wp-plugins/checontai-content-checker/"] as const:service.projects;
+const [firstRoute] = projectRoutes;
+const brief = getServiceBrief(slug, locale);
+const handoff = getServiceHandoff(slug, locale);
+const first = indexableCases[firstRoute];
+const title = seo?.heading ?? service.title[locale];
+const heading = local?.headingService ?? brief?.displayTitle ?? title;
+const shareCard = ruSeo ? undefined : getServiceShareCard(slug, locale, heading);
+const breadcrumb = getServiceCatalogueBreadcrumb(locale, heading, Astro.site);
+const structuredData = seo
+  ? [{ ...seo.structuredData, ...(local ? { description:local.description } : {}), name: heading, url: new URL(localizePath(service.path, locale), Astro.site).href }, breadcrumb.structuredData]
+  : breadcrumb.structuredData;
+const formCopy = {
+  en: { heading: "Tell us what you want to build", description: "Describe the result you need. A link to your current website or a short example helps us understand the task.", submit: "Send your request" },
+  ro: { heading: "Spune-ne ce vrei să construiești", description: "Descrie rezultatul de care ai nevoie. Un link către site-ul actual sau un exemplu ne ajută să înțelegem cererea.", submit: "Trimite cererea" },
+  ru: { heading: "Расскажите о своей задаче", description: "Опишите нужный результат. Ссылка на текущий сайт, систему или похожий пример поможет нам понять задачу.", submit: "Отправить заявку" }
+}[locale];
+const estimateFormCopy: Partial<Record<string, Record<Locale, { heading: string; placeholder: string }>>> = {
+  "web-product-development": {
+    ru: { heading: "Какой сайт вам нужен?", placeholder: "Например, нужен сайт компании на двух языках с каталогом и заявками." },
+    ro: { heading: "Hai să discutăm despre site-ul tău", placeholder: "De exemplu, un site bilingv cu un catalog și un formular de ofertă." },
+    en: { heading: "Let’s discuss your website", placeholder: "For example, a bilingual company site with a catalogue and enquiry form." }
+  },
+  "ecommerce-systems": {
+    ru: { heading: "Как устроен ваш каталог?", placeholder: "Например, стол 120 или 160 см. Остатки по каждому размеру подтверждает склад." },
+    ro: { heading: "Hai să discutăm despre magazinul tău", placeholder: "De exemplu, un catalog cu variante și transferul comenzilor în sistemul de gestiune." },
+    en: { heading: "Let’s discuss your online store", placeholder: "For example, a product catalogue with variants and orders sent to your inventory system." }
+  },
+  "automate-lead-processing": {
+    ru: { heading: "Где теряются обращения?", placeholder: "Например, в нашей CRM после передачи сделки коллеге пропадает срок звонка." },
+    ro: { heading: "Hai să discutăm despre automatizarea vânzărilor", placeholder: "De exemplu, cererile vin din două canale, iar responsabilii sunt repartizați manual." },
+    en: { heading: "Let’s discuss your sales workflow", placeholder: "For example, enquiries come in from two channels and owners are assigned manually." }
+  },
+  "build-internal-tools": {
+    en: { heading: "Discuss your team’s workflow", placeholder: "For example, requests in a spreadsheet need to be checked and sent for approval." },
+    ro: { heading: "Hai să discutăm despre fluxul echipei tale", placeholder: "De exemplu, cererile dintr-un tabel trebuie verificate și trimise spre aprobare." },
+    ru: { heading: "Что приходится делать вручную?", placeholder: "Например, закупки меняют цену в Excel, руководитель утверждает скидку, менеджер выпускает два прайса." },
+  },
+  "build-data-monitoring-system": {
+    en: { heading: "Discuss what you need to monitor", placeholder: "For example, a Telegram alert when a supplier changes a product price." },
+    ro: { heading: "Hai să discutăm ce vrei să monitorizezi", placeholder: "De exemplu, o alertă pe Telegram când furnizorul schimbă prețul unui produs." },
+    ru: { heading: "О каком изменении вам важно узнать?", placeholder: "Например, товар A12 вчера стоил 20 MDL, сегодня — 18 MDL. Закупщику нужно узнать об этом до 9 утра." },
+  },
+  "wordpress-api-integrations": {
+    en: { heading: "Discuss your WordPress integration", placeholder: "For example, an editor needs to send a reviewed WordPress post to another system." },
+    ro: { heading: "Hai să discutăm integrarea cu WordPress", placeholder: "De exemplu, după verificare, editorul trebuie să trimită articolul din WordPress către alt sistem." },
+    ru: { heading: "Что добавить в WordPress?", placeholder: "Например, форма на двух языках должна передавать код филиала в CRM." },
+  },
+  "seo-content-infrastructure": {
+    en: { heading: "Discuss your technical SEO issue", placeholder: "For example, some language pages stopped appearing in Google after a migration." },
+    ro: { heading: "Hai să analizăm problema ta de SEO tehnic", placeholder: "De exemplu, după migrare, o parte dintre paginile în română au dispărut din Google." },
+    ru: { heading: "Какую страницу не находят клиенты?", placeholder: "Например, по запросу «ремонт кофемашин Кишинёв» открывается главная вместо /ru/remont/." },
+  }
+};
+const estimateForm = estimateFormCopy[slug]?.[locale];
+const headings = {
+  en: { result: "What you get and how to check it", guide: "Work from brief to launch" },
+  ro: { result: "Ce primești și cum verifici", guide: "De la cerere la lansare" },
+  ru: { result: "Что получите и как это проверить", guide: "От задачи до запуска" }
+}[locale];
+---
+
+<Layout title={(local?.title ?? seo?.title ?? title) + " | AlfaRank"} description={local?.description ?? seo?.description ?? service.description[locale]}
+  image={shareCard?.image ?? first.image} imageMeta={shareCard?.imageMeta} locale={locale} structuredData={structuredData} bodyClass="product-page" fullWidth headerTheme="light" runtimeLocalization={false}>
+  <div data-commercial-service={slug} data-ru-direction={group?.order} data-no-translate>
+    <section class="product-band product-ice service-hero" aria-labelledby="service-title">
+      <div class="product-shell service-hero__layout">
+        <div class="product-hero-copy">
+          <a class="product-eyebrow" href={breadcrumb.href}>{breadcrumb.label}</a>
+          <h1 id="service-title">{heading}</h1>
+          <p class="product-lead">{local?.promise ?? seo?.summary ?? service.description[locale]}</p>
+          <div class="product-actions">
+            <a class="product-button" href="#service-request">{local?.action ?? copy.request}</a>
+            <a class="product-link" href={group&&group.order!==7?group.order===6?"#editor-example":"#select-example":ruSeo?"#audit-report":"#service-projects"}>{local?.example??copy.examples} <span aria-hidden="true">↓</span></a>
+          </div>
+          {local&&<div class="example-jump"><a href="#local-example">{local.shortcut} ↓</a></div>}
+        </div>
+        {isWeb && <ServiceWebsiteProjects locale={locale} preview />}
+        {hasCaseWalkthrough && <ServiceCaseWalkthrough locale={locale} slug={slug} />}
+        {slug === "build-internal-tools" && <ServiceDocumentPreview locale={locale} />}
+        {slug === "build-data-monitoring-system" && <ServiceMonitoringPreview locale={locale} />}
+        {slug === "wordpress-api-integrations" && <ServicePluginPreview locale={locale} />}
+        {slug === "seo-content-infrastructure" && <ServiceSeoPreview locale={locale} />}
+      </div>
+    </section>
+
+    {brief && (
+      <section class="product-band product-white service-products" aria-labelledby="service-delivery-title">
+        <div class="product-shell">
+          <h2 id="service-delivery-title">{local?.check??headings.result}</h2>
+          <ul class="service-delivery-list" data-service-deliverables>
+            {brief.deliverables.map(({ title, check }) => (
+              <li><h3>{title}</h3><p>{check}</p></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    {ruSeo && local && <section class="product-band product-white" id="audit-report" style="scroll-margin-top:88px">
+      <div class="product-shell service-explanation">
+        <p class="product-eyebrow">{local.scopeLabel}</p>
+        {local.scope?.map(({heading,text})=><section><h2>{heading}</h2><p>{text}</p></section>)}
+      </div>
+    </section>}
+    {group&&group.order!==7&&<div id={group.order===6?"editor-example":"select-example"} style="scroll-margin-top:82px"><Showcase group={group}/></div>}
+    <section class="product-band product-dark service-gallery" id="service-projects" aria-labelledby="service-projects-title">
+      <ServiceGalleryBackground slug={slug} />
+      <div class="product-shell">
+        {isWeb ? <ServiceWebsiteProjects locale={locale} /> : (
+          <>
+            <div class="product-head"><h2 id="service-projects-title">{local?["","От выбора товара до обновления остатков","Работа с клиентом в CRM","Как проверить документ до выпуска","Примеры проверки тарифов и доменов","Как читать отчёт ChecontAI","Когда местоположение меняет предложение"][group!.order-1]:copy.examples}</h2></div>
+            {group&&[3,5,6].includes(group.order)?<><CaseProof order={group.order}/>{group.order===3&&<ServiceProjects routes={projectRoutes.filter(route=>!route.includes("sales-tracker"))} locale={locale}/>}</>:!ruSeo&&<ServiceProjects routes={group?.order===4?projectRoutes.filter(route=>!route.includes("/fido/")):projectRoutes} locale={locale} />}
+
+          </>
+        )}
+        {(isWeb || slug === "ecommerce-systems") && <ServiceAdditionalProjects locale={locale} website={isWeb} />}
+        {((isWeb && locale !== "ru") || slug === "ecommerce-systems") && <ServiceCatalogueProject locale={locale} />}
+        {slug === "seo-content-infrastructure" && <ServiceSeoArchive locale={locale} />}
+      </div>
+    </section>
+
+    <ServiceDecisionGuide locale={locale} slug={slug} />
+
+    <div class="product-band product-white">
+      <div class="product-shell service-explanation">
+        {!ruSeo&&<p class="product-eyebrow">{local?.scopeLabel ?? headings.guide}</p>}
+        {!ruSeo&&(local?.scope??details).map(({ heading, text }) => (
+          <section><h2>{heading}</h2><p>{text}</p></section>
+        ))}
+        {handoff && (
+          <p class="service-handoff" data-service-handoff>
+            {handoff.context} <a class="product-link" href={destination(handoff.path, locale)}>{handoff.link}</a>
+          </p>
+        )}
+        {guide && group?.order!==6 && <a class="product-link" href={ruSeo?"#local-example":localizePath(guide.path, locale)}>{ruSeo?"Как выбрать страницу для местного запроса":guide.title[locale]} <span aria-hidden="true">→</span></a>}
+      </div>
+    </div>
+
+    {group&&<LocalGuide order={group.order}/>}
+    <ServiceBuyerQuestions locale={locale} slug={slug} title={local?.questionsTitle} />
+
+    <section class="product-band product-ice" id="service-request" aria-labelledby="service-request-title">
+      <div class:list={["product-shell", "product-contact-layout", { "service-request--with-estimate": estimate }]}>
+        <div>
+          <h2 id="service-request-title">{estimateForm?.heading ?? formCopy.heading}</h2>
+          <p class="product-lead">{local?.requestIntro ?? formCopy.description}</p>
+          <p class="selected-service-topic" data-service-topic-status role="status" hidden></p>
+        </div>
+        <ProductLeadForm offer={slug} locale={locale} product={service.title[locale]} projectType={service.title[locale]}
+          submitLabel={formCopy.submit} requestTitle={copy.request}
+          commentPlaceholder={estimateForm?.placeholder} />
+        {estimate && (
+          <div class="service-request__estimate" data-service-estimate>
+            <h3>{estimate.heading}</h3>
+            <p>{estimate.text}</p>
+          </div>
+        )}
+      </div>
+    </section>
+  </div>
+  <SiteFooterBand slot="footer" locale={locale} />
+</Layout>
+
+<style>
+  .service-request__estimate { min-width: 0; align-self: start; padding: clamp(15px,2.5vw,24px); background: #f6faff; border: 1px solid #bdcfe3; border-radius: 12px; }
+  .service-request__estimate h3 { color: #143b64; margin: 0 0 8px; font-size: clamp(1.1rem,2vw,1.35rem); }
+  .service-request__estimate p { color: #365776; margin: 0; line-height: 1.6; }
+  @media (min-width: 791px) {
+    .service-request--with-estimate { grid-template-rows: auto 1fr; row-gap: 20px; }
+    .service-request--with-estimate :global(.product-form) { grid-column: 2; grid-row: 1 / span 2; }
+  }
+  .service-handoff { margin: 0; color: #365574; max-width: 72ch; }
+  .service-hero { padding-block: clamp(27px, 4.4vw, 66px); background: linear-gradient(125deg,#fbfdff 13%,#eff6ff 74%,#e3effc); }
+  .service-hero__layout { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: clamp(24px,4vw,66px); align-items: center; }
+  .service-hero .product-hero-copy h1 { margin-top: 12px; max-width: 16ch; font-size: clamp(40px,5.2vw,76px); letter-spacing: -.045em; line-height: 1.06; text-wrap: balance; }
+  :global(html[lang="ru"]) [data-commercial-service="ecommerce-systems"] .service-hero .product-hero-copy h1 { font-size: clamp(34px,4.15vw,62px); }
+  .service-hero .product-hero-copy .product-lead { margin-top: 18px; max-width: 49ch; }
+  .service-hero .product-actions { margin-top: 22px; }
+  @media (min-width: 1024px) {
+    :global(html[lang="en"]) [data-commercial-service="wordpress-api-integrations"] .service-hero h1 {
+      max-width: none;
+      font-size: clamp(46px,4.05vw,62px);
+    }
+  }
+  @media (min-width: 791px) and (max-height: 820px) {
+    [data-commercial-service="wordpress-api-integrations"] .service-hero .product-hero-copy {
+      align-self: start;
+      padding-block-start: clamp(12px,5vh,41px);
+    }
+  }
+  .service-products { padding-block: clamp(30px,4vw,60px); }
+  .service-delivery-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(12px, 2vw, 25px); margin: 18px 0 0; padding: 0; list-style: none; }
+  .service-delivery-list li { min-width: 0; padding: clamp(15px, 2vw, 24px); border: 1px solid #c5d8ec; border-top: 3px solid #396dbb; border-radius: 11px; background: #f2f7fd; }
+  .service-delivery-list h3 { color: #173c64; margin: 0 0 7px; font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.2; }
+  .service-delivery-list p { color: #365675; margin: 0; line-height: 1.55; }
+  @media (max-width: 790px) {
+    .service-hero__layout { grid-template-columns: minmax(0,1fr); }
+    .service-hero .product-hero-copy h1 { font-size: clamp(34px,8.5vw,56px); }
+    .service-delivery-list { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  }
+  .selected-service-topic { margin-top: 12px; padding-left: 11px; border-left: 3px solid #1b61b2; color: #183b66; font-weight: 700; }
+  .service-explanation { display: grid; gap: 26px; }
+  @media (max-width: 359px) {
+    :global(html[lang="ru"]) [data-commercial-service="ecommerce-systems"] .service-hero .product-hero-copy h1 { font-size: clamp(27px,9.375vw,34px); }
+  }
+  .service-explanation section { max-width: 78ch; }
+  .service-explanation h2 { font-size: clamp(24px, 3.5vw, 38px); }
+  .service-explanation p { margin: 10px 0 0; line-height: 1.65; }
+</style>
+
+<style>
+[data-ru-direction] .service-hero .product-hero-copy h1{max-width:none;font-size:clamp(36px,4.5vw,68px);overflow-wrap:normal;line-height:1.04}
+[data-ru-direction] .product-hero-copy .product-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+[data-ru-direction] .product-hero-copy .product-link{font-size:16px;min-height:42px;display:inline-flex;align-items:center;gap:.3em}
+[data-ru-direction] .service-hero .product-hero-copy p:not(.product-lead){color:#253f60;margin-top:1rem;line-height:1.55}
+[data-ru-direction] .product-hero-copy .example-jump{display:flex;align-items:baseline;gap:.5em;margin-top:17px;font-size:16px;line-height:1.45;flex-wrap:wrap;color:#395675}
+[data-ru-direction] .example-jump a{color:#144b99;font-weight:650;text-underline-offset:.25em;text-decoration:underline}
+[data-ru-direction] .service-explanation{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 5%;align-items:start}
+[data-ru-direction] .service-explanation>section{border-top:2px solid #a0c6e7;padding-top:22px;max-width:none}
+[data-ru-direction] .service-explanation>section>p{color:#294866;font-size:clamp(17px,1.25vw,20px);line-height:1.6}
+[data-ru-direction] .service-explanation h2{font-size:clamp(26px,2.2vw,36px);text-wrap:balance;letter-spacing:-.032em}
+[data-ru-direction] .service-explanation>:not(section){grid-column:1/-1}
+[data-ru-direction] .service-explanation>.service-handoff{color:#27496c;font-size:17px;max-width:90ch}
+[data-ru-direction] .service-gallery .product-shell>p.product-lead{color:#d3e6ff}
+[data-ru-direction] .service-gallery .product-lead a.product-link{color:#a3e4ff;text-decoration:underline;text-underline-offset:.22em}
+[data-ru-direction] :is(#service-projects,#service-request){scroll-margin-top:80px}
+@media(max-width:790px){
+[data-ru-direction] .service-explanation{grid-template-columns:100%;gap:20px}
+[data-ru-direction] .service-hero .product-hero-copy h1{font-size:clamp(29px,8.55vw,50px);overflow-wrap:break-word}
+[data-ru-direction] .product-hero-copy .product-actions{gap:8px 14px}
+[data-ru-direction] .product-hero-copy .product-link{font-size:15px}
+[data-ru-direction] .product-hero-copy .example-jump{margin-top:10px;font-size:15px}
+[data-ru-direction] .service-hero__layout{gap:15px}
+}
+</style>

@@ -1,0 +1,74 @@
+---
+import type { Locale } from "@/data/i18n";
+
+const { locale } = Astro.props as { locale: Locale };
+const copy = {
+  ru: {
+    title: "Smart.md — обновление цен и остатков в OpenCart",
+    role: "Один и тот же товар у двух поставщиков может называться по-разному. При импорте в OpenCart позиции из прайс-листов сопоставляли с карточками Smart.md. Это позволяло обновлять цену и количество товара в существующей карточке.",
+    steps: ["Загрузить прайс-листы поставщиков", "Найти соответствия в каталоге", "Обновить цену и наличие товара"],
+    live: "Открыть магазин Smart.md",
+    source: "Описание работы",
+    topic: "Обновление каталога, цен и остатков",
+    action: "Обсудить обновление каталога"
+  },
+  ro: {
+    title: "Smart.md — dezvoltarea unui magazin existent",
+    role: "Andrei Pasat a lucrat la dezvoltarea catalogului Smart.md pe OpenCart. A gestionat importul sortimentului de la furnizori, corelarea produselor și actualizarea prețurilor și stocurilor.",
+    steps: ["Date de la furnizori", "Corelarea produselor", "Prețuri și stocuri actualizate"],
+    live: "Deschide Smart.md",
+    source: "Descrierea contribuției",
+    topic: "Actualizarea catalogului, prețurilor și stocurilor",
+    action: "Discută actualizarea catalogului"
+  },
+  en: {
+    title: "Smart.md — improving an existing online store",
+    role: "Andrei Pasat worked on the Smart.md catalogue on OpenCart. His responsibilities included importing supplier assortments, matching products, and updating prices and stock.",
+    steps: ["Supplier data", "Product matching", "Price and stock updates"],
+    live: "Visit Smart.md",
+    source: "Read about the contribution",
+    topic: "Catalogue, price and stock updates",
+    action: "Discuss a catalogue update"
+  }
+}[locale];
+---
+
+<article class="catalogue-project" aria-labelledby="smart-case-title" data-catalogue-project>
+  <div>
+    <h3 id="smart-case-title">{copy.title}</h3>
+    <p>{copy.role}</p>
+    <div class="catalogue-project__references">
+      <a href="https://www.smart.md/">{copy.live} <span aria-hidden="true">↗</span></a>
+      {locale !== "ru" && <a href="https://freelancehunt.com/showcase/work/smart-md-internet-magazin-na-opencart/2111380.html">{copy.source} <span aria-hidden="true">↗</span></a>}
+    </div>
+  </div>
+  <div class="catalogue-project__workflow">
+    <ol>{copy.steps.map(step => <li>{step}</li>)}</ol>
+    <a class="product-button" href="#service-request" data-service-topic={copy.topic}>{copy.action} <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+
+<style>
+  .catalogue-project {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    align-items: center;
+    gap: clamp(16px, 3vw, 44px);
+    margin-top: clamp(16px, 2.7vw, 32px);
+    padding: clamp(18px, 3vw, 36px);
+    border: 1px solid #6f9abc;
+    border-radius: 16px;
+    background: linear-gradient(142deg, #f7faff, #e8f3fc);
+    color: #14304d;
+  }
+  .catalogue-project h3 { margin: 0 0 10px; color: #14304d; font-size: clamp(1.25rem, 2.35vw, 2rem); line-height: 1.18; }
+  .catalogue-project p { margin: 0; color: #34546f; line-height: 1.6; }
+  .catalogue-project__references { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin-top: 7px; }
+  .catalogue-project__references a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: #144885; font-weight: 700; }
+  .catalogue-project__workflow { min-width: 0; }
+  .catalogue-project ol { display: grid; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
+  .catalogue-project li { padding: 8px 12px; border: 1px solid #a7bfd4; border-inline-start: 3px solid #2a61a6; border-radius: 5px; background: #fff; color: #14304d; font-weight: 700; }
+  .catalogue-project .product-button { width: fit-content; max-width: 100%; }
+  .catalogue-project a:focus-visible { outline: 2px solid #164c86; outline-offset: 4px; }
+  @media (max-width: 740px) { .catalogue-project { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,134 @@
+---
+import {directions,projects,findProject} from "./directions";
+import Exhibit from './Exhibit.astro';
+import SiteMap from "./SiteMap.astro";
+import Directory from './Directory.astro';
+import './gallery.css';
+const {group:g}=Astro.props as {group?:typeof directions[number]};
+
+const list=g?g.ids.filter((_,i)=>![3,4].includes(g.order)||i<2).map((key,i)=>{
+ const project=findProject(key);
+ if(g.order!==7||i!==0)return project;
+ const audit=g.orderHref+"#seo-audit";
+ return {...project,name:"Языковые версии",type:"Техническое SEO",need:"Сравнить адреса страницы на трёх языках",description:"На примере страницы об интернет-магазинах проверьте основной адрес, ссылки между версиями и наличие страницы в карте сайта.",action:"Открыть проверку",href:audit,tryHref:audit};
+}):projects;
+const themes=[
+ ['Как макет','становится сайтом','Посмотрите, как FIDO собирает страницу из макета Figma. Затем проверьте на готовом сайте недвижимости, удобно ли выбрать район, найти квартиру и записаться на просмотр.'],
+ ['Карточка товара','и корзина','Сравните два примера из магазина мебели. У шкафа важны габариты, у заказа стола — отдельная стоимость доставки и сборки.'],
+ ['Рабочий день','менеджера','На снимке Sales Tracker найдите дату следующего контакта. В кейсе агентства посмотрите, как связаны запрос покупателя, квартира и показ.'],
+ ['Готовые редакторы','для предложений','В Bella Desktop можно сверстать страницу прайса, в SayToSlides — исправить слайд. Если цена проходит согласование в нескольких отделах, отдельно настроим права и историю изменений.'],
+ ['Как проверяем','другие источники','Для авиабилета повторно запрашиваем тариф. В сводке доменов исключаем повторы. На витрине после обновления проверяем, видна ли кнопка покупки с телефона.'],
+ ['Проверка текста','в WordPress','В черновике говорится, что фильтр улучшает поиск. Посмотрите, как редактор заменяет обещание короткой инструкцией по выбору квартиры.'],
+ ['Проверка','перед публикацией','Сначала сравните адреса русской, румынской и английской версий страницы. Затем посмотрите, как редактор проверяет текст в WordPress.'],
+ ['Модели и игры','в браузере','В модели шкафа можно изменить ширину и раздвинуть детали. В игровых проектах сравните три задачи — точный бросок, управление краном и планирование ресурсов.']
+];
+const [first,last,intro]=g?themes[g.order-1]:['Наши','проекты','Здесь собраны сайты, магазины, программы и игры, которые мы создали. Выберите категорию или откройте проект, чтобы посмотреть, как он работает.'];
+const scenarios=g?.order===2?[
+ ['Шкаф','Карточка шкафа','/images/cases/portfolio/mobila-product.jpg','В карточке шкафа BRICO указаны размеры и цена 5 650 MDL.'],
+ ['Стол и сборка','Доставка и сборка стола','/images/cases/portfolio/mobila-checkout-pilot.jpg','В примере со столом выбрана доставка с подъёмом и сборкой за 1 000 MDL.'],
+ ['Итог','Заказ стола','/images/cases/portfolio/mobila-checkout-pilot.jpg','Стол за 4 250 MDL вместе с услугой стоит 5 250 MDL. Покупатель оставляет телефон для подтверждения.']
+]:g?.order===6?[
+ ['Текст','Статья в редакторе','','Автор обещает улучшить поиск, но не объясняет как.'],
+ ['Проверка','Панель ChecontAI','/images/cases/portfolio/checontai-editor.jpg','Слово «значительно» не объясняет, что можно выбрать.'],
+ ['Редактура','Решение автора','/images/cases/portfolio/checontai-editor.jpg','После правки читатель знает, с чего начать поиск.']
+]:[];
+if(g?.order===1)list.reverse();
+const panels=scenarios.length?scenarios.map(([label,need,src,note])=>({...list[0],label,need,src,note})):list.map(p=>({...p,label:p.name,src:'',note:''}));
+const actions:Record<number,string[]>={
+ 1:["Собрать страницу","Найти объект"],
+ 4:["Собрать страницу","Собрать слайд"],
+ 5:["Тариф снизился","Домен освободился","Кнопка вышла за экран"],
+ 8:["Модель товара","Маршрут банок","Порт 07","Terra Return"]
+};
+const crmExamples=["Рассмотреть карточку клиента","Посмотреть, как агент назначает показ"];
+const monitoringExamples=["Как подтвердили тариф","Посмотреть сводку доменов","Посмотреть проверку на телефоне"];
+const situations=['Следующий контакт','Показ объекта'];
+---
+<div class="atlas" data-no-translate>
+<section class:list={['mast',g?'theme-'+g.order:'flagship']}>
+<div class="wrap lead">
+ <div class="pitch">
+ <a class="ey" href={g?'/ru/cases/#directions':'/ru/'}>{g?'← Направления　 /　 0'+g.order:'AlfaRank　 /　 Главная'}</a>
+ {g?<h2>{first} <em>{last}</em></h2>:<h1>{first} <em>{last}</em></h1>}
+ <p>{intro}</p>
+ <div class="links"><a class="go" href={g?g.order===8?"#contact":"#service-request":"#work-projects"}>{g?"Обсудить задачу":"Выбрать проект"} ↓</a>
+ <a class="act" href={g?g.order===8?"#game-examples":"#service-projects":"#directions"}>{g?g.order===8?"К примерам игр":g.order===6?"Экран плагина":g.order===3?"Карта CRM":"К примерам":"Что можно заказать"} ↓</a></div>
+ </div>
+ {g?<div class="deck" data-deck>
+ {panels.map((p,i)=><div class="slide" hidden={i!==0}>
+ <div class="sculpture">
+ {p.src?<div class="focus-shot"><img src={p.src} alt={p.need} loading={i?'lazy':'eager'}/></div>:<Exhibit id={p.key} eager={i===0} size={1000}/>}
+ </div>
+ {g.order===6&&<div class="editorial-proof" data-no-translate><small>Учебный пример · {['Черновик','Что уточнить?','Правка автора'][i]}</small>
+ {i===0?'Фильтр позволяет значительно улучшить поиск квартир.':i===1?<>Фильтр позволяет <mark>значительно улучшить</mark> поиск квартир.</>:'Выберите район и цену, чтобы увидеть подходящие квартиры.'}</div>}
+ <a href={g.order===3&&i===0?"#tracker-screen":g.order===6?"#plugin-screen":g.order===2?p.href+["#mobila-product-proof","#mobila-checkout-proof","#mobila-order"][i]:p.tryHref}><small>0{i+1}　/　{p.name}</small><strong>{g.order===3?crmExamples[i]:g.order===5?monitoringExamples[i]:g.order===6?"Рассмотреть экран плагина":p.need} ↗</strong>{p.note&&<span>{p.note}</span>}</a>
+ </div>)}
+ <div class="choices">{panels.map((p,i)=><button type="button" aria-pressed={String(i===0)}>{g.order===3?situations[i]:actions[g.order]?.[i]??p.label}</button>)}</div>
+ </div>:<div class="studio">
+ <div class="plinth"></div><Exhibit id="catalog" size={1200} eager/>
+ {['mobila-moldova','bella-desktop','terra-return'].map((id,i)=><a href={findProject(id).tryHref}><small>0{i+1}</small> {['Магазин','Редактор','Игра'][i]} ↗</a>)}
+ </div>}
+</div>
+</section>
+{!g&&<>
+<Directory/>
+<section class="wrap works" id="work-projects"><h2 id="programs">Все проекты</h2>
+<form class="filters" data-filter>
+<select data-native-select aria-label="Категория проекта" name="area"><option value="">Все категории</option>{directions.map((d,i)=><option value={d.id}>{["Сайты","Магазины","CRM","Программы","Мониторинг","WordPress","SEO и языки","3D и игры"][i]}</option>)}</select>
+<select data-native-select name="tech" aria-label="Технология"><option value="">Все технологии</option>{[...new Set(list.flatMap(p=>p.tech))].map(t=><option>{t}</option>)}</select>
+<label><input type="checkbox" name="app"/> Программы</label><label><input type="checkbox" name="demo"/> Можно попробовать</label>
+<button type="reset">Сбросить</button><output aria-live="polite"></output></form>
+<div class="rows">{list.map((p,i)=><article data-wide={(list.length===2||list.length===4||list.length===5&&i<2||list.length>6&&i%5<2)||undefined} data-solo={list.length===1||undefined} data-app={String(p.href.includes("/programs/"))} data-demo={String(p.interactive||p.key==="reper-real-estate-website")} data-area={directions.filter(d=>d.ids.includes(p.key)).map(d=>d.id).join("|")} data-tech={p.tech.join("|")}>
+<a class="print" href={p.href} aria-label={p.name}><Exhibit id={p.key} proof={false} size={740}/></a>
+<div><small>{p.type} · {p.name}</small><h3><a href={p.href}>{p.need}</a></h3><p>{p.description}</p>
+<a class="act" href={p.tryHref}>{p.action} ↗</a></div>
+</article>)}</div></section>
+<section class="closing"><div class="wrap">
+<h2>Хотите похожий проект?</h2>
+<div><p>{"Укажите название проекта и расскажите, что нужно сделать для вас. Если похожего примера нет, просто опишите задачу."}</p>
+<a class="go" href="/ru/start-project/">{"Обсудить проект"} →</a>
+<a class="act" href="#directions">Все услуги</a>
+</div></div></section>
+<SiteMap/>
+</>}
+</div>
+<script>
+for(const deck of document.querySelectorAll<HTMLElement>('[data-deck]')){
+ const slides=deck.querySelectorAll<HTMLElement>('.slide'),tabs=deck.querySelectorAll('button');
+ let at=0,seen=false,fixed=false;
+ function show(n:number){at=n; slides.forEach((el,i)=>el.hidden=i!==n);tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)))}
+ tabs.forEach((b,i)=>{b.onfocus=()=>{fixed=true;show(i)};b.onclick=()=>{fixed=true;show(i)}});
+ new IntersectionObserver(([e])=>seen=e.isIntersecting).observe(deck);
+ if(tabs.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(seen&&!fixed&&!document.hidden&&!deck.matches(':hover,:focus-within'))show((at+1)%tabs.length)},5800);
+}
+for(const f of document.querySelectorAll<HTMLFormElement>('[data-filter]')){
+ const q=new URLSearchParams(location.search);
+ for(const el of f.querySelectorAll('input,select')){if(el instanceof HTMLInputElement)el.checked=q.has(el.name)||(el.name==='app'&&location.hash==='#programs');else if(q.has(el.name))el.value=q.get(el.name)!}
+ function filter(){
+ const values=[...new FormData(f)].map(([k,v])=>[k,String(v)]);let count=0;
+ for(const row of document.querySelectorAll<HTMLElement>('.rows article')){
+ row.hidden=!values.every(([k,v])=>!v||row.dataset[k]?.split('|').includes(v==='on'?'true':v));if(!row.hidden)count++;
+ }
+ const visible=[...document.querySelectorAll<HTMLElement>('.atlas .rows article:not([hidden])')];
+ visible.forEach((row,i)=>{
+
+   row.toggleAttribute('data-solo',count===1);
+   row.toggleAttribute('data-wide',count%3===1 ? i<4 : count%3===2 ? i<2 : false);
+ });
+ f.querySelector('output')!.value=count?'Найдено проектов — '+count:'Совпадений нет. Снимите один из фильтров.';
+ for(const k of ['app','demo','tech','area'])q.delete(k);for(const [k,v] of values)if(v)q.set(k,v);
+ history.replaceState(null,'',location.pathname+(q.size?'?'+q:'')+(location.hash==='#programs'?'#work-projects':location.hash));
+ }
+ f.onchange=filter;f.onsubmit=e=>e.preventDefault();f.onreset=()=>setTimeout(filter);filter();
+}
+</script>
+
+<style>
+.atlas .editorial-proof{position:relative;z-index:2;line-height:1.36;font-size:clamp(17px,1.45vw,23px);padding:1rem 0;border-top:1px solid currentColor}
+.editorial-proof small{display:block;opacity:.74;margin-bottom:.45rem;font-size:.77rem}
+.editorial-proof mark{background:#b9efff;color:#092744}
+.atlas .deck .slide:has(.editorial-proof)>a{position:relative;inset:auto;transform:none;display:grid;width:100%;box-sizing:border-box}
+</style>
+<style>
+#work-projects{scroll-margin-top:92px}
+</style>

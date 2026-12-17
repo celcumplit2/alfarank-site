@@ -1,0 +1,24 @@
+---
+import {Image} from 'astro:assets';
+import {portfolioIllustrations as art} from '@/data/portfolio-visuals';
+import chess from '@/programs/assets/chess-hero-cutout.webp';
+import {findProject} from './directions';
+import {getPortfolioCapture, portfolioProjects} from '@/data/portfolio-projects';
+const {id, proof=false, eager=false, size=760}=Astro.props;
+const item=id==='catalog'?null:findProject(id);
+const key=item?.art;
+const illustration=id==='catalog'?art.catalog:key&&key!=='reper'?art[key]:null;
+const story=portfolioProjects.find(p=>p.art===key);
+const capture=story&&key!=='reper'?getPortfolioCapture(story):undefined;
+const extras:Record<string,string>={
+ 'reper-real-estate-website':'/images/cases/portfolio/reper-catalog.jpg',
+ 'chess-companion':chess.src,
+ 'infographic-engine':'/series-media/infographic-example.webp',
+ vidorix:'/series-media/vidorix-gallery.webp',
+ 'bella-desktop':'/program-assets/bella-editor-poster.jpg',
+ 'say-to-slides':'/series-media/pdfka-page-review.jpg'
+};
+const src=extras[id]??capture?.src??'/images/ru-projects/'+id+'.jpg';
+const loading=eager?'eager':'lazy';
+---
+{illustration&&!proof?<Image src={illustration.image} width={size} loading={loading} alt={illustration.alt} class:list={['exhibit',{screen:['banki','port07'].includes(id)}]}/>:<img class:list={['exhibit',{screen:id!=='chess-companion'}]} loading={loading} src={src} alt={capture?.alt??item?.name}/>}

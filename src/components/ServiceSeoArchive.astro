@@ -1,0 +1,79 @@
+---
+import type { Locale } from "@/data/i18n";
+
+const { locale } = Astro.props as { locale: Locale };
+const source = "https://freelancehunt.com/ua/showcase/work/energy5-lokalni-storinki-energetichnih-poslug/2111398.html";
+const copy = {
+  ru: {
+    role: "Выбор услуг по адресу клиента",
+    summary: "В каталоге Energy5 посетитель вводил почтовый индекс США и видел тарифы для своего района. Для тех, кто искал установку зарядной станции для электромобиля, были отдельные страницы с описанием услуги.",
+    steps: ["ZIP-код или регион", "Локальная страница", "Тариф или услуга"],
+    note: "Так работал каталог до обновления Energy5. В Молдове похожая задача возникает, когда условия обслуживания зависят от населённого пункта. Если меняется только название города, достаточно одной страницы с перечнем зон.",
+    evidence: "Посмотреть описание работы",
+    action: "Обсудить структуру моего сайта",
+    topic: "Структура локальных страниц и каталога"
+  },
+  ro: {
+    role: "Structura site-ului pentru căutare",
+    summary: "Andrei Pasat a lucrat la paginile locale Energy5 și la catalogul pe coduri poștale din SUA. Acestea legau regiunea vizitatorului de tariful sau serviciul relevant. Un grup separat de pagini răspundea căutărilor despre instalarea stațiilor de încărcare pentru vehicule electrice.",
+    steps: ["Cod poștal sau regiune", "Pagină locală", "Tarif sau serviciu"],
+    note: "Exemplu istoric din portofoliul personal. Energy5 și-a actualizat între timp site-ul.",
+    evidence: "Vezi descrierea lucrării",
+    action: "Discută structura site-ului tău",
+    topic: "Structura paginilor locale și a catalogului"
+  },
+  en: {
+    role: "Search architecture for local pages",
+    summary: "Andrei Pasat worked on Energy5’s local pages and US ZIP-code catalogue. These connected each visitor’s region with a relevant rate or service. A separate set of pages covered searches for electric vehicle charging installations.",
+    steps: ["ZIP code or region", "Local landing page", "Rate or service"],
+    note: "Historical work from Andrei’s personal portfolio. Energy5 has since updated its website.",
+    evidence: "Read the portfolio entry",
+    action: "Discuss my site structure",
+    topic: "Local landing page and catalogue structure"
+  }
+}[locale];
+---
+
+<article class="seo-archive" data-seo-archive aria-labelledby="seo-archive-title">
+  <div class="seo-archive__copy">
+    <p class="seo-archive__role">{copy.role}</p>
+    <h3 id="seo-archive-title">Energy5</h3>
+    <p>{copy.summary}</p>
+    <p class="seo-archive__note">{copy.note}</p>
+    <div class="seo-archive__links">
+      {locale !== "ru" && <a href={source}>{copy.evidence} <span aria-hidden="true">↗</span></a>}
+      <a href="#service-request" data-service-topic={copy.topic}>{copy.action} <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <ol class="seo-archive__steps">
+    {copy.steps.map((step) => <li>{step}</li>)}
+  </ol>
+</article>
+
+<style>
+  .seo-archive {
+    display: grid;
+    grid-template-columns: minmax(0,1.18fr) minmax(0,.82fr);
+    align-items: center;
+    gap: clamp(20px,4vw,54px);
+    margin-top: 18px;
+    padding: clamp(20px,3vw,36px);
+    border: 1px solid #9cae83;
+    border-radius: 13px;
+    background: #f5f8ef;
+    color: #243819;
+  }
+  .seo-archive__copy h3 { margin: 4px 0 9px; color: #243819; font-size: clamp(1.5rem,3vw,2.2rem); }
+  .seo-archive__copy p { margin: 0; color: #3f5235; line-height: 1.55; }
+  .seo-archive__copy .seo-archive__role { font-size: .85rem; font-weight: 750; }
+  .seo-archive__copy .seo-archive__note { margin-top: 10px; font-size: .88rem; }
+  .seo-archive__links { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 5px 0 -5px; }
+  .seo-archive__links a { display: inline-flex; gap: 5px; min-height: 44px; align-items: center; color: #27522b; font-size: .92rem; font-weight: 750; }
+  .seo-archive__links a:focus-visible { outline: 2px solid #27522b; outline-offset: 3px; }
+  .seo-archive__steps { display: grid; gap: 10px; margin: 0; padding: 0 0 0 25px; border-inline-start: 1px solid #a3ad8a; }
+  .seo-archive__steps li { padding: 10px 13px; border: 1px solid #c6d1b4; border-radius: 7px; background: #fff; color: #243819; font-weight: 690; }
+
+  @media (max-width: 750px) {
+    .seo-archive { grid-template-columns: minmax(0,1fr); }
+  }
+</style>

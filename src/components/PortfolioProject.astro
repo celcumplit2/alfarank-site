@@ -1,5 +1,8 @@
 
 ---
+import RealEstateOffice from "@/ru/RealEstateOffice.astro";
+import PropertyRequest from "@/ru/PropertyRequest.astro";
+import {destination} from "@/ru/destination";
 import GameServices from "@/components/GameServices.astro";
 import GameBusiness from "@/components/GameBusiness.astro";
 import PlayableCase from "@/components/PlayableCase.astro";
@@ -11,7 +14,6 @@ import ProductEvidence from "@/components/ProductEvidence.astro";
 import SystemMap from "@/components/SystemMap.astro";
 import SystemIcon from "@/components/SystemIcon.astro";
 import { mobilaPortfolioStudy } from "@/data/mobila-portfolio-study";
-import { localizePath } from "@/data/i18n";
 import { getPortfolioCapture, getPortfolioEvidence, getPortfolioProject, portfolioGroups, portfolioProjects } from "@/data/portfolio-projects";
 import { portfolioIllustrations } from "@/data/portfolio-visuals";
 import "@/styles/product-landing.css";
@@ -24,22 +26,25 @@ const evidence = getPortfolioEvidence(project);
 const proof = evidence.ru;
 const capture = getPortfolioCapture(project);
 const illustration = portfolioIllustrations[project.art];
+import { directions, context, findProject } from "@/ru/directions";
+const area=context(Astro.url.pathname).group;
 const group = portfolioGroups[project.group];
 const offer = project.route.split("/").filter(Boolean).at(-1)!;
+const propertyCRM=offer==="real-estate-crm";
 const live = "product" in evidence && "open" in proof ? { href: evidence.product, label: proof.open } : undefined;
-const related = "related" in evidence && "relatedLabel" in proof ? { href: localizePath(evidence.related, "ru"), label: proof.relatedLabel } : undefined;
-const next = portfolioProjects.filter((entry) => entry.group === project.group && entry.route !== project.route);
+const related = "related" in evidence && "relatedLabel" in proof ? { href: destination(evidence.related, "ru"), label: proof.relatedLabel } : undefined;
+const next = area?.ids.map(findProject).filter(entry=>entry.href!==Astro.url.pathname&&entry.detail!==Astro.url.pathname)??[];
 const salesModules = offer === "sales-tracker" ? [
   { key: "data", title: "Компания", state: "Карточка", meta: "Контакты и источник", icon: "data" },
   { key: "ai", title: "Стадия", state: "Воронка", meta: "Где клиент сейчас", icon: "flow" },
   { key: "content", title: "Действия", state: "История", meta: "Последние контакты", icon: "content" },
-  { key: "crm", title: "Ответственный", state: "Менеджер", meta: "Кто ведёт клиента", icon: "lead" },
+  { key: "crm", title: "Менеджер", state: "Продажи", meta: "Кто ведёт клиента", icon: "lead" },
   { key: "apis", title: "Вложения", state: "Материалы", meta: "Файлы по действиям", icon: "api" },
   { key: "reports", title: "Рабочий список", state: "Фильтры", meta: "Отбор по сегменту и статусу", icon: "monitor" }
 ].map((item) => ({ ...item, href: "#evidence" })) : [];
 ---
 <Layout
-  title={(study?.metaTitle ?? proof.title) + " | AlfaRank"}
+  title={(propertyCRM?"CRM для недвижимости — объекты, клиенты и показы":study?.metaTitle ?? proof.title) + " | AlfaRank"}
   description={project.lead}
   image={capture.src}
   ogType="article"
@@ -50,20 +55,21 @@ const salesModules = offer === "sales-tracker" ? [
   headerTheme="light"
 >
   <div class="work-project" data-no-translate>
-    <div class="product-shell work-path">
+    {!propertyCRM&&<div class="product-shell work-path">
       <a href="/ru/cases/">Работы</a><span aria-hidden="true">/</span>
-      <a href={"/ru/cases/#" + project.group}>{group.title}</a>
-    </div>
+      <a href={area?.order===6?area.orderHref:area?.href??"/ru/cases/"}>{area?.title??group.title}</a>
+    </div>}
 
     <ProductHero
-      eyebrow={project.name}
+      eyebrow={propertyCRM?"Кабинет агента · Пример Reper":project.name}
       headline={project.title[0]}
       headlineEnd={project.title[1]}
       description={project.lead}
       image={illustration.image}
       imageAlt={illustration.alt}
+      interfaceShot={"playable" in evidence?undefined:capture}
       primary={{ href: "#contact", label: project.cta }}
-      secondary={{ href: "#evidence", label: "playable" in evidence ? "Попробовать игру" : study ? "Посмотреть путь покупателя" : live ? "Смотреть в работе" : "Посмотреть интерфейс" }}
+      secondary={offer==="terra-return"&&live?{href:live.href,label:"Открыть игру"}:{ href: "#evidence", label: "playable" in evidence ? "Попробовать игру" : study ? "Посмотреть путь покупателя" : live ? "Смотреть в работе" : "Посмотреть интерфейс" }}
     />
 
     <section class="product-band product-white product-strength" id="solution" aria-labelledby="solution-title">
@@ -133,9 +139,15 @@ const salesModules = offer === "sales-tracker" ? [
     <section class="product-band product-dark product-media-band" id="evidence" aria-labelledby="evidence-title">
       <div class="product-shell">
         <div class="product-head">
-          <div><p class="product-eyebrow">{project.name} в работе</p><h2 id="evidence-title">{study?.demo.title ?? proof.result[0]}</h2></div>
-          <p class="product-lead">{study?.demo.summary ?? proof.result[1]}</p>
+          <div><p class="product-eyebrow">{propertyCRM?"Кабинет агента":project.name} в работе</p><h2 id="evidence-title">{study?.demo.title ?? proof.result[0]}</h2></div>
+          <p class="product-lead">{offer==="anomaly-ticket"?"Архивный снимок за 12 декабря, 14:34 GMT+2. Из 449 тарифов три прошли повторную проверку. Цены на снимке относятся к этому сеансу.":offer==="expired-domains-monitor"?"Тестовая запись catalog.example получила статус candidate_review. Историю домена нужно проверить вручную. При повторном запуске бот пропускает уже отправленную запись.":study?.demo.summary ?? proof.result[1]}</p>
         </div>
+        {offer==="checontai-content-checker"&&<div id="editor-example" data-no-translate>
+          <p>Учебный пример · текст над фильтром квартир</p>
+          <details open><summary>01　Черновик</summary><p>Фильтр позволяет <mark>значительно улучшить</mark> поиск квартир.</p></details>
+          <details><summary>02　Что уточнить?</summary><p>«Значительно улучшить» — оценка без пояснения. Какие параметры можно задать и что изменится в выдаче?</p></details>
+          <details open><summary>03　Правка автора</summary><p>Выберите район и цену, чтобы увидеть подходящие квартиры.</p></details>
+        </div>}
         {study ? (
           <div class="work-case-pair">
             <section id={study.demo.productId} aria-labelledby="mobila-demo-product">
@@ -145,6 +157,10 @@ const salesModules = offer === "sales-tracker" ? [
             <section id={study.demo.checkoutId} aria-labelledby="mobila-demo-checkout">
               <h3 id="mobila-demo-checkout">02. Посчитать доставку и сборку</h3>
               <ProductEvidence {...study.demo.checkout} />
+              <div id="mobila-order" style="scroll-margin-top:110px;margin-top:1.5rem">
+                <h3>03. Подтвердить заказ по телефону</h3>
+                <p>Стол стоит 4 250 MDL. Вместе с доставкой, подъёмом и сборкой за 1 000 MDL получается 5 250 MDL. Покупатель оставляет телефон, чтобы менеджер подтвердил наличие и итоговую сумму до оплаты.</p>
+              </div>
             </section>
           </div>
         ) : "playable" in evidence ? (
@@ -152,7 +168,7 @@ const salesModules = offer === "sales-tracker" ? [
         ) : <ProductEvidence {...capture} />}
         <div class="product-actions work-demo-links">
           {study ? <a class="product-button" href={study.demo.openHref} target="_blank" rel="noopener">{study.demo.openLabel} <span aria-hidden="true">↗</span></a> : live && <a class="product-button" href={live.href} target="_blank" rel="noopener">{live.label} <span aria-hidden="true">↗</span></a>}
-          {related && <a class="product-link" href={related.href}>{related.label} <span aria-hidden="true">↗</span></a>}
+          {related && <a class="product-link" href={related.href}>{propertyCRM?"Сайт для недвижимости":related.label} <span aria-hidden="true">↗</span></a>}
         </div>
       </div>
     </section>
@@ -175,18 +191,19 @@ const salesModules = offer === "sales-tracker" ? [
         </div>
       </section>
     )}
+    {propertyCRM&&<RealEstateOffice/>}
     {next.length > 0 && (
       <section class="product-band product-white work-related" aria-labelledby="related-title">
         <div class="product-shell">
           <h2 id="related-title">Ещё по этому направлению</h2>
           <div class="product-actions">
-            {next.map((entry) => <a class="product-button product-button-outline" href={entry.landing ?? localizePath(entry.route, "ru")}>{entry.name} <span aria-hidden="true">↗</span></a>)}
+            {next.map((entry) => <a class="product-button product-button-outline" href={entry.href}>{entry.name} <span aria-hidden="true">↗</span></a>)}
           </div>
         </div>
       </section>
     )}
 
-    <section class="product-band product-ice product-contact-band" id="contact" aria-labelledby="contact-title">
+    {propertyCRM?<PropertyRequest crm/>:<section class="product-band product-ice product-contact-band" id="contact" aria-labelledby="contact-title">
       <div class="product-shell product-contact-layout">
         <div>
           <p class="product-eyebrow">Обсудить проект с AlfaRank</p>
@@ -196,14 +213,22 @@ const salesModules = offer === "sales-tracker" ? [
         <ProductLeadForm
           offer={offer}
           product={project.name}
-          projectType={group.title}
+          projectType={area?.title??group.title}
           submitLabel={project.cta}
           requestTitle="Хочу обсудить проект по примеру"
           commentPlaceholder="Пара слов о задаче или ссылка на то, с чем вы уже работаете"
           locale="ru"
         />
       </div>
-    </section>
+    </section>}
   </div>
   <SiteFooterBand slot="footer" locale="ru" />
 </Layout>
+
+<style>
+#editor-example{margin:0 0 2.6rem;scroll-margin-top:110px;color:#eef7ff}
+#editor-example details{border-top:1px solid #95caff57;padding:1rem 0}
+#editor-example summary{font-size:1.1rem;color:#9ddaff;cursor:pointer}
+#editor-example details p{font-size:clamp(18px,1.6vw,26px);line-height:1.4;margin:.6rem 0 0}
+#editor-example mark{background:#b9efff;color:#092744}
+</style>

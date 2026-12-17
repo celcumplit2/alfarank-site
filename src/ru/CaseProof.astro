@@ -1,0 +1,46 @@
+---
+import {getPortfolioCapture,getPortfolioEvidence,portfolioProjects} from "@/data/portfolio-projects";
+import ProductEvidence from "@/components/ProductEvidence.astro";
+import SystemMap from "@/components/SystemMap.astro";
+const {order}=Astro.props;
+const entries = [
+ [3,"sales-tracker","tracker-screen","Что видит менеджер перед звонком","После звонка менеджер сохраняет итог разговора и назначает срок следующего контакта. Коллега увидит, что уже обещано клиенту."],
+ [5,"anomaly-ticket","fare","Когда низкую цену стоит перепроверить","Anomaly Ticket сравнивает предложение с медианой цен для того же маршрута и класса. Если при повторном запросе тариф исчез, оснований для уведомления уже нет. Забронировать и оплатить билет можно у продавца."],
+ [5,"expired-domains-monitor","domains","Почему домен попал в сводку","В учебной сводке домен catalog.example помечен для ручной проверки. Перед регистрацией нужно посмотреть, что раньше размещалось по этому адресу. В следующей сводке тот же домен не появится повторно."],
+ [6,"checontai-content-checker","plugin-screen","Где редактор видит замечания","Панель Evidence показывает фразу вместе с соседними предложениями. Так редактор отличает лишний повтор от названия товара или термина."]
+] as const;
+const salesModules = [
+  { key: "data", title: "Компания", state: "Карточка", meta: "Контакты и источник", icon: "data" },
+  { key: "ai", title: "Стадия", state: "Воронка", meta: "Где клиент сейчас", icon: "flow" },
+  { key: "content", title: "Действия", state: "История", meta: "Последние контакты", icon: "content" },
+  { key: "crm", title: "Менеджер", state: "Продажи", meta: "Кто ведёт клиента", icon: "lead" },
+  { key: "apis", title: "Вложения", state: "Материалы", meta: "Файлы по действиям", icon: "api" },
+  { key: "reports", title: "Рабочий список", state: "Фильтры", meta: "Отбор по сегменту и статусу", icon: "monitor" }
+].map((item) => ({ ...item, href: "#tracker-screen" }));
+---
+{order===3&&<div id="workflow-title" class="tracker"><h3>Sales Tracker · от контакта до следующего действия</h3>
+  <p>Все узлы схемы ведут к одному снимку Sales Tracker. На нём видны данные, с которыми менеджер работает перед звонком.</p>
+  <SystemMap label="Карта Sales Tracker" statusLabel="Sales Tracker" statusDetail="Рабочая карточка" core={{title:"Следующее действие",description:"Что и когда сделать по клиенту",status:"У команды на виду",icon:"product",href:"#tracker-screen"}} modules={salesModules} telemetry={[]}/>
+</div>}
+{entries.filter(([n])=>n===order).map(([,key,id,title,example])=>{
+ const project=portfolioProjects.find(item=>item.route.endsWith("/"+key+"/"))!;
+ const evidence=getPortfolioEvidence(project), proof=evidence.ru;
+ return <article class="case-proof" id={id}>
+  <div><p class="product-eyebrow">{project.name}</p><h3>{title}</h3><p>{example}</p>
+   {order===5&&<details><summary>Как устроена проверка</summary><p>{proof.method[1]}</p></details>}
+   {"product" in evidence&&"open" in proof&&<a class="product-link" href={evidence.product} target="_blank" rel="noopener">{proof.open} ↗</a>}
+  </div>
+  <ProductEvidence {...getPortfolioCapture(project)}/>
+ </article>
+})}
+<style>
+.tracker,.case-proof{scroll-margin-top:98px;margin-block:2.4rem}
+.case-proof{display:grid;grid-template-columns: minmax(0,4fr) minmax(0,6fr);gap:4vw;align-items:center;border-top:1px solid #88c3ff55;padding:2.5rem 0}
+.case-proof h3,.tracker h3{font-size:clamp(25px,2.3vw,38px);line-height:1.12;color:white}
+.case-proof p,.tracker p{font-size:clamp(16px,1.25vw,20px);line-height:1.5;color:#d4e6fa;margin:1rem 0}
+.case-proof summary,.case-proof a{color:#a6dcff;cursor:pointer}
+.case-proof details{margin:1rem 0}
+.case-proof :global(figure){margin:0;min-width:0}
+.case-proof :global(img){max-width:100%;height:auto}
+@media(max-width:850px){.case-proof{grid-template-columns:100%}}
+</style>

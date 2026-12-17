@@ -1,0 +1,47 @@
+---
+import {directions,projects} from './directions';
+import Exhibit from './Exhibit.astro';
+import SystemIcon from '@/components/SystemIcon.astro';
+const {services=false}=Astro.props;
+const names=['Сайты и сервисы','Магазины','Продажи и CRM','Программы','Мониторинг','WordPress','SEO и языки','3D и игры'];
+const verbs=['Найти объект и записаться на просмотр','Выбрать комплектацию и оформить заказ','Довести разговор до следующего шага','Собрать страницу, слайд или урок','Проверить сигнал до отправки уведомления','Проверить статью прямо в редакторе','Проверить адреса и текст перед публикацией','Повернуть модель или сыграть партию'];
+---
+<section id="directions" class:list={['routes',{services}]} data-no-translate>
+  <div class="wrap">
+    <div class="directory-head">
+      <div><p class="ey">{services?'Услуги AlfaRank':'Каталог проектов'}</p>
+      {services?<h1>Что нужно <em>разработать?</em></h1>:<h2>Что можно заказать?</h2>}</div>
+      <a class="act" href={services?'/ru/cases/':'#work-projects'}>{services?'Смотреть проекты ↗':`Все проекты (${projects.length}) ↓`}</a>
+    </div>
+    <div class="rack">
+      <nav aria-label={services?'Услуги':'Направления проектов'}>
+        {directions.map((d,i)=><><a class="rail" data-service-slug={services?d.service.slug:undefined} href={d.orderHref} data-on={String(i===0)}>
+          <small>0{d.order}</small><SystemIcon name={d.service.icon}/><strong>{names[i]}<b>{services?d.service.description.ru:verbs[i]}</b></strong><i><Exhibit id={d.ids[0]} size={320}/></i><span>↗</span>
+        </a>{services&&<a class="mobile-examples" href={d.href} aria-label={"Примеры работ · "+d.title}>Примеры работ ↗</a>}</>)}
+      </nav>
+      <div class="panorama">
+        {directions.map((d,i)=><div class="sample" hidden={i!==0}>
+          <div class="object"><Exhibit id={d.ids[0]} eager={services&&i===0}/></div>
+          <div class="legend"><p class="ey">0{d.order} / 08　 {d.title}</p>
+          <h3>{services?d.service.title.ru:verbs[i]}</h3>
+          <p>{d.service.description.ru}</p>
+          <div class="links"><a class="go" href={d.orderHref}>Об услуге ↗</a><a class="act" href={d.href}>Пример ↗</a></div></div>
+        </div>)}
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+for(const rack of document.querySelectorAll('.rack')){
+ const links=rack.querySelectorAll<HTMLAnchorElement>('.rail'),views=rack.querySelectorAll<HTMLElement>('.sample');
+ function select(i:number){views.forEach((v,n)=>{v.hidden=n!==i;links[n].dataset.on=String(i===n)})}
+ links.forEach((a,i)=>{a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')select(i)});a.addEventListener('focus',()=>select(i))});
+}
+</script><style>
+.mobile-examples{display:none}
+@media(max-width:780px){
+:global(.atlas) .routes.services nav .rail{border-bottom:0;padding-bottom:0}
+:global(.atlas) .routes.services .mobile-examples{display:flex;align-items:center;min-height:44px;padding-left:calc(28% + 14px);font-size:15px;font-weight:700;color:#0b5194;border-bottom:1px solid #b9d0e6}
+}
+</style>
+<style>#directions{scroll-margin-top:88px}</style>

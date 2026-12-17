@@ -15,22 +15,22 @@ const { locale = "en" } = Astro.props;
 const startProjectHref = localizePath("/start-project/", locale);
 const operatingPrinciples = [
   {
-    title: translateCopy(locale, "Business pressure"),
-    state: translateCopy(locale, "Input"),
+    title: (locale==="ru"?"Руководитель проекта":translateCopy(locale, "Business pressure")),
+    state: locale==="ru"?"01 · Задача":translateCopy(locale, "Input"),
     icon: "lens",
-    text: translateCopy(locale, "Projects start from the process that needs to become faster, clearer, measurable, or automated.")
+    text: (locale==="ru"?"Согласует с вами, кому должна прийти заявка, какие данные нужны и как проверить результат.":translateCopy(locale, "Projects start from the process that needs to become faster, clearer, measurable, or automated."))
   },
   {
-    title: translateCopy(locale, "System design"),
-    state: translateCopy(locale, "Map"),
+    title: (locale==="ru"?"Дизайнер интерфейса":translateCopy(locale, "System design")),
+    state: locale==="ru"?"02 · Прототип":translateCopy(locale, "Map"),
     icon: "flow",
-    text: translateCopy(locale, "The work becomes interfaces, content models, automations, APIs, data flows, dashboards, and publishing systems.")
+    text: (locale==="ru"?"Собирает прототип формы и показывает, как менеджер увидит заявку в CRM.":translateCopy(locale, "The work becomes interfaces, content models, automations, APIs, data flows, dashboards, and publishing systems."))
   },
   {
-    title: translateCopy(locale, "Launch output"),
-    state: translateCopy(locale, "Operate"),
+    title: (locale==="ru"?"Разработчик":translateCopy(locale, "Launch output")),
+    state: locale==="ru"?"03 · Запуск":translateCopy(locale, "Operate"),
     icon: "monitor",
-    text: translateCopy(locale, "The first version must make a practical business output visible enough to improve.")
+    text: (locale==="ru"?"Подключает форму к CRM и вместе с менеджером проверяет, что тестовая заявка попала к нужному сотруднику.":translateCopy(locale, "The first version must make a practical business output visible enough to improve."))
   }
 ];
 ---
@@ -48,15 +48,17 @@ const operatingPrinciples = [
     primaryLabel={translateCopy(locale, "Start a Project")}
     locale={locale}
     visual={aboutHeroVisual}
+    secondaryHref={locale==="ru"?"#team":undefined}
+    secondaryLabel={locale==="ru"?"Кто ведёт проект":undefined}
   />
 
-  <section class="section">
+  <section class="section" id={locale==="ru"?"team":undefined}>
     <div class="about-operating-console ar-system-block">
       <article class="about-operating-console__core ar-system-core">
         <SystemIcon name="product" />
-        <span>{translateCopy(locale, "Operating principles")}</span>
-        <strong>{translateCopy(locale, "Business problem to working system.")}</strong>
-        <p>{translateCopy(locale, "Projects move through scope, prototype, implementation, integration, launch, and measurement.")}</p>
+        <span>{(locale==="ru"?"Команда проекта":translateCopy(locale, "Operating principles"))}</span>
+        <strong>{(locale==="ru"?"Кто за что отвечает":translateCopy(locale, "Business problem to working system."))}</strong>
+        <p>{(locale==="ru"?"На примере заявки с сайта видно, как команда готовит запуск. По вопросам проекта вы общаетесь с руководителем.":translateCopy(locale, "Projects move through scope, prototype, implementation, integration, launch, and measurement."))}</p>
         <a class="button secondary" href={startProjectHref}>{translateCopy(locale, "Start a project")}</a>
       </article>
 

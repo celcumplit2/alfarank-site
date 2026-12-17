@@ -1,29 +1,30 @@
 ---
+import {Image} from "astro:assets";
 import BrandLogo from "@/components/BrandLogo.astro";
 import SystemIcon from "@/components/SystemIcon.astro";
 
 type Props = {
-  planets: { href: string; icon?: string; title: string; text: string }[];
+  planets: { href: string; icon?: string; title: string; text?: string; image?: ImageMetadata }[];
 };
 
 const { planets } = Astro.props;
 ---
 
-<div class="market-trajectory industry-orbit" id="industry-orbit" data-home-motion="industries">
+<div class="market-trajectory industry-orbit" id={planets[0]?.image?"project-orbit":"industry-orbit"} data-home-motion="industries">
   <div class="market-trajectory__line" aria-hidden="true"></div>
   <svg class="industry-orbit__track" aria-hidden="true" focusable="false">
     <path class="industry-orbit__far-arc" />
     <path class="industry-orbit__near-arc" />
   </svg>
   <div class="industry-orbit__center" aria-hidden="true">
-    <BrandLogo class="industry-orbit__mark" markOnly />
+    <BrandLogo class={planets[0]?.image?"industry-orbit__mark project-orbit-mark":"industry-orbit__mark"} markOnly />
   </div>
 
   {planets.map((planet, index) => (
     <a class:list={["market-node", "market-node--" + (index + 1)]} href={planet.href}>
-      <SystemIcon name={planet.icon} />
+      {planet.image ? <Image src={planet.image} width={480} format="webp" loading="lazy" alt="" class="orb-art"/> : <SystemIcon name={planet.icon} />}
       <h3>{planet.title}</h3>
-      <p>{planet.text}</p>
+      {planet.text&&<p>{planet.text}</p>}
     </a>
   ))}
 </div>

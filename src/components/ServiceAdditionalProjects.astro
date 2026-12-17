@@ -1,0 +1,255 @@
+---
+import { localizePath } from "@/data/i18n";
+import { responsiveEvidence } from "@/data/service-evidence-images";
+import indexableCases from "@/data/indexable-cases.json";
+import type { Locale } from "@/data/i18n";
+
+type Props = { locale: Locale; website: boolean };
+const { locale, website } = Astro.props;
+const labels = {
+  ru: {
+    ownType: "Каталог проектов",
+    ownRole: "На сайте AlfaRank мы связали два способа поиска. Заказчик выбирает направление, например создание магазина. Посетитель, который уже знает продукт, открывает его по названию в каталоге.",
+    ownAlt: "Предыдущая версия каталога AlfaRank",
+    ownLink: "Выбрать направление",
+    archive: website ? "Как посетитель находит нужную информацию" : "Как покупатель выбирает аккумулятор",
+    site: "Открыть пример",
+    portfolio: ""
+  },
+  ro: {
+    ownType: "Site-ul nostru",
+    ownRole: "Am construit site-ul în română, rusă și engleză. Vizitatorii aleg un serviciu, deschid proiectul asociat și trimit cererea cu detaliile relevante.",
+    ownAlt: "Catalogul AlfaRank cu trei servicii și linkuri către proiecte",
+    ownLink: "Deschide catalogul de servicii",
+    archive: "Din portofoliul lui Andrei Pasat",
+    site: "Vezi exemplul",
+    portfolio: "Lucrarea în portofoliu"
+  },
+  en: {
+    ownType: "Our own website",
+    ownRole: "We built the site in English, Romanian and Russian. Visitors can choose a service, see a related case study and submit an enquiry with the relevant context.",
+    ownAlt: "The AlfaRank catalogue showing three services and links to completed projects",
+    ownLink: "Open the service catalogue",
+    archive: "From Andrei Pasat’s portfolio",
+    site: "Open the example",
+    portfolio: "Portfolio entry"
+  }
+}[locale];
+const alfaServices = {
+  name: "Alfa Services",
+  preview: "/images/cases/portfolio/service-archive-alfa-services.webp",
+  alt: {
+    ru: "Страница Alfa Services с поиском специалиста по городу и виду работ",
+    ro: "Pagina Alfa Services cu căutare după oraș și tipul lucrării",
+    en: "Alfa Services page with search by city and type of work"
+  },
+  site: "https://services.infobon.md/?lang=ro",
+  portfolio: "https://freelancehunt.com/showcase/work/alfa-services-katalog-uslug/2111374.html",
+  summary: {
+    ru: "Поиск по городу и услуге подходит для каталога исполнителей. Выберите город в Молдове и вид работ, затем сравните услуги местных компаний.",
+    ro: "Catalog de servicii și specialiști din Moldova. Vizitatorul alege o categorie și un oraș, apoi deschide profilul companiei pentru detalii despre lucrări.",
+    en: "A directory of services and specialists in Moldova. Visitors choose a category and city, then open a provider’s profile for details about their work."
+  }
+};
+const happyBaby = {
+  name: "HappyBaby.md",
+  preview: "/images/cases/portfolio/service-archive-happybaby.webp",
+  alt: {
+    ru: "Дорожные карты HappyBaby с переходами к памяткам по этапам",
+    ro: "Planurile HappyBaby cu acces la ghiduri pentru fiecare etapă",
+    en: "HappyBaby roadmaps with links to guidance by stage"
+  },
+  site: "https://happybaby.md/roadmaps/",
+  portfolio: "https://freelancehunt.com/showcase/work/happybaby-md-sayt-dlya-roditeley/2111393.html",
+  summary: {
+    ru: "Вместо поиска по названию статьи родители выбирают этап на дорожной карте. Откройте один из этапов и посмотрите, как с ним связаны памятки.",
+    ro: "Site informativ pentru părinți. Materialele sunt organizate pe etape, astfel încât ghidul potrivit poate fi găsit în planul aferent.",
+    en: "An information site for parents. Guides are organised by stage so visitors can find the relevant material through a roadmap."
+  }
+};
+const niket = {
+  name: "NIKET.md",
+  preview: "/images/cases/portfolio/service-archive-niket.webp",
+  alt: {
+    ru: "Карточка аккумулятора NIKET с фотографией, артикулом и ценой",
+    ro: "Fișa unui acumulator NIKET cu fotografie, cod și preț",
+    en: "NIKET battery listing with product photo, item code and price"
+  },
+  site: "https://niket.md/catalog/akkumulyatory/akkumulyator-berga-basic-block-60ah-bb-h5r-60-bbh5r",
+  portfolio: "https://freelancehunt.com/showcase/work/niket-md-katalog-zapchastey-avtotovarov/2111394.html",
+  summary: {
+    ru: "Товар ищут по модели, а совместимость проверяют по характеристикам. В карточке BERGA Basic Block артикул, цена и параметры собраны рядом с фотографией.",
+    ro: "Catalog de produse auto. Cumpărătorul alege o categorie și deschide fișa cu codul produsului, prețul și caracteristicile.",
+    en: "An automotive product catalogue. Buyers can move from the relevant category to a product page with a SKU, price and specifications."
+  }
+};
+const anomalyCase = indexableCases["/cases/data-to-page/anomaly-ticket/"];
+const anomaly = {
+  name: "Anomaly Ticket",
+  preview: anomalyCase.image,
+  alt: { ru: anomalyCase.ru.alt, ro: anomalyCase.ro.alt, en: anomalyCase.en.alt },
+  site: anomalyCase.product,
+  portfolio: anomalyCase.portfolio,
+  summary: {
+    ru: "Как понять, действительно ли билет дешевле обычного? Сервис сопоставляет найденную цену с другими тарифами на том же маршруте и в том же классе перелёта.",
+    ro: "Serviciu web public pentru consultarea tarifelor aeriene. Vizitatorul vede ofertele reverificate și comparațiile de preț după rută și clasă.",
+    en: "A public web service for exploring airfares. Visitors can see rechecked offers and price comparisons by route and cabin."
+  }
+};
+const zoology = {
+  name: "Zoology.md",
+  preview: "/images/cases/portfolio/service-archive-zoology.webp",
+  alt: {
+    ru: "Страница ущелья Тринка в каталоге Zoology.md с фотографией и временем в пути",
+    ro: "Pagina defileului Trinca din catalogul Zoology.md, cu fotografie și durata călătoriei",
+    en: "The Trinca Gorge page in the Zoology.md directory, showing a photograph and travel time"
+  },
+  site: "https://zoology.md/place/defileul-trinca/",
+  portfolio: "https://freelancehunt.com/pl/showcase/work/zoologia-md-katalog-miejsc-przyrodniczych/2111392.html",
+  summary: {
+    ru: "В каталоге маршрутов от выбора места переходят к планированию поездки. На странице ущелья Тринка можно найти точку подъезда, время в пути и файл GPX.",
+    ro: "Catalog de locuri naturale din Moldova. Vizitatorii găsesc locuri după raion sau tip și deschid fișa cu hartă, punct de acces și traseu GPX.",
+    en: "A directory of natural sites in Moldova. Visitors find places by district or type and open a location page with a map, access point and GPX route."
+  }
+};
+const businessClass = {
+  name: "BusinessClass.Services",
+  preview: "/images/cases/portfolio/service-archive-business-class.webp",
+  alt: {
+    ru: "Маршрут Ньюарк — Порту на BusinessClass.Services и форма поиска рейса с полями дат",
+    ro: "Ruta Newark–Porto pe BusinessClass.Services, alături de formularul de căutare cu datele zborului",
+    en: "The Newark to Porto route on BusinessClass.Services beside a flight search form with date fields"
+  },
+  site: "https://businessclass.services/en/dl/ewr-to-opo",
+  portfolio: "https://freelancehunt.com/ua/showcase/work/businessclass-services-platforma-podorozhey-tehnologiy/2110617.html",
+  summary: {
+    ru: "На странице рейсов из Ньюарка в Порту уже выбраны аэропорты вылета и прилёта. Пассажиру остаётся указать даты и класс перелёта, чтобы начать поиск.",
+    ro: "Platformă de căutare a zborurilor. Vizitatorul găsește destinația după țară sau aeroport, deschide pagina rutei și alege datele și clasa de zbor.",
+    en: "A flight search platform. Visitors find a destination by country or airport, open a route page and choose travel dates and cabin class."
+  }
+};
+const siteActions = new Map([
+  [alfaServices.site, "Найти специалиста"],
+  [happyBaby.site, "Открыть памятки по этапам"],
+  [niket.site, "Посмотреть аккумулятор"],
+  [anomaly.site, "Сравнить тарифы"],
+  [zoology.site, "Посмотреть маршрут к ущелью"],
+  [businessClass.site, "Открыть рейсы Ньюарк — Порту"]
+]);
+const entries = website ? (locale==="ru" ? [alfaServices, happyBaby, zoology] : [alfaServices, happyBaby, zoology, niket, businessClass, anomaly]) : [niket];
+---
+
+{website && locale!=="ru" && (
+  <article class="additional-projects__own" data-owned-website>
+    <img src={`/images/cases/portfolio/alfarank-catalogue-${locale}.webp`} width="920" height="474"
+      alt={labels.ownAlt} loading="lazy" decoding="async" />
+    <div class="additional-projects__copy">
+      <p class="additional-projects__type">{labels.ownType}</p>
+      <h3>AlfaRank</h3>
+      <p>{labels.ownRole}</p>
+      <a href={localizePath("/capabilities/", locale)}>{labels.ownLink} <span aria-hidden="true">→</span></a>
+    </div>
+  </article>
+)}
+<section class:list={["additional-projects__archive", { "additional-projects__archive--website": website }]} aria-labelledby="additional-projects-title" data-ru-work={locale==="ru"&&website?"":undefined} data-author-projects>
+  <h3 id="additional-projects-title">{labels.archive}</h3>
+  {locale==="ru"&&website&&<div class="archive-pager">
+    <output aria-live="polite">1 / {entries.length}</output>
+    <button type="button" aria-label="Предыдущая работа">←</button><button type="button" aria-label="Следующая работа">→</button>
+  </div>}
+  <ul>
+    {entries.map((entry) => {
+      const action = locale === "ru" ? siteActions.get(entry.site) ?? labels.site : labels.site;
+      return (
+      <li>
+        {website && <img class="additional-projects__preview" src={entry.preview} {...responsiveEvidence(entry.preview, "catalogue")}
+          width="868" height="518" alt={entry.alt[locale]} loading="lazy" decoding="async" />}
+        <div class="additional-projects__entry">
+          <h4>{entry.name}</h4>
+          <p>{locale === "ru" && !website
+            ? "В каталоге NIKET.md можно сверить характеристики BERGA Basic Block с параметрами старого аккумулятора. Если остались вопросы, покупатель может назвать продавцу точный артикул из карточки."
+            : entry.summary[locale]}</p>
+          <div class="additional-projects__links">
+            <a href={entry.site} aria-label={`${action} — ${entry.name}`} data-project-site>{action} <span aria-hidden="true">↗</span></a>
+            {locale !== "ru" && <a href={entry.portfolio} aria-label={`${labels.portfolio} — ${entry.name}`} data-project-portfolio>{labels.portfolio} <span aria-hidden="true">↗</span></a>}
+          </div>
+        </div>
+      </li>
+    );})}
+  </ul>
+</section>
+
+<style>
+  .additional-projects__own {
+    display: grid;
+    grid-template-columns: minmax(0,1.12fr) minmax(0,.88fr);
+    align-items: center;
+    overflow: hidden;
+    margin-top: clamp(14px,2.7vw,34px);
+    border: 1px solid #86adcf;
+    border-radius: 16px;
+    background: #eff6fd;
+    color: #163858;
+  }
+
+  .additional-projects__own img { display: block; width: 100%; height: auto; }
+  .additional-projects__copy { min-width: 0; padding: clamp(17px,3vw,39px); }
+  .additional-projects__copy h3 { margin: 4px 0 8px; color: #143454; font-size: clamp(1.4rem,2.7vw,2.2rem); }
+  .additional-projects__copy p { color: #365772; margin: 0; line-height: 1.55; }
+  .additional-projects__copy .additional-projects__type { color: #285284; font-size: .85rem; font-weight: 750; }
+  .additional-projects__copy a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 8px; color: #144c91; font-weight: 750; }
+  .additional-projects__archive { margin-top: clamp(25px,4vw,52px); }
+  .additional-projects__archive h3 { margin: 0 0 11px; color: #f4f9ff; font-size: clamp(1.25rem,2vw,1.7rem); }
+  .additional-projects__archive ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,285px),1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
+  .additional-projects__archive li { min-width: 0; overflow: hidden; border: 1px solid #597e9c; border-radius: 11px; background: #142d46; }
+  .additional-projects__preview { display: block; width: 100%; height: auto; aspect-ratio: 868 / 518; object-fit: cover; object-position: top; border-bottom: 1px solid #597e9c; }
+  .additional-projects__entry { padding: 15px 19px 10px; }
+  .additional-projects__archive h4 { color: #f4f9ff; margin: 0 0 6px; font-size: 1.1rem; }
+  .additional-projects__archive p { color: #d6e7f5; margin: 0; line-height: 1.55; }
+  .additional-projects__links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .additional-projects__links a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: #c1e5ff; font-size: .9rem; font-weight: 700; }
+  .additional-projects__archive a:focus-visible { outline: 2px solid #c1e5ff; outline-offset: 3px; }
+  .additional-projects__own a:focus-visible { outline: 2px solid #144c91; outline-offset: 3px; }
+  @media (min-width: 1050px) {
+    .additional-projects__archive--website ul { grid-template-columns: repeat(6,minmax(0,1fr)); }
+    .additional-projects__archive--website li { grid-column: span 2; }
+  }
+  @media (max-width: 760px) { .additional-projects__own { grid-template-columns: minmax(0,1fr); } }
+</style>
+
+<style>
+.archive-pager{display:none}
+@media(max-width:760px){
+ .additional-projects__archive[data-ru-work] .archive-pager{display:flex;align-items:center;gap:12px;margin-block:16px}
+ .archive-pager button{background:#17385a;color:#fff;border:1px solid #6993b6;width:44px;height:44px;cursor:pointer;border-radius:50%;font-size:21px}
+ .archive-pager button:disabled{opacity:.44;cursor:default}
+ .archive-pager output{margin-right:auto;color:#cff0ff;font-size:16px}
+ .additional-projects__archive[data-ru-work] ul{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#76c6fc #153657;padding-bottom:12px}
+ .additional-projects__archive[data-ru-work] li{scroll-snap-align:start;flex:0 0 100%}
+}
+</style>
+<script>
+for(const section of document.querySelectorAll<HTMLElement>('[data-ru-work]')){
+ const list=section.querySelector('ul')!;
+ const controls=section.querySelector<HTMLElement>('.archive-pager')!;
+ const [prev,next]=Array.from(controls.querySelectorAll('button'));
+ const status=controls.querySelector('output')!;
+ const cards=Array.from(list.children) as HTMLElement[];
+ const current=()=>cards.reduce((best,card,i)=>Math.abs(card.getBoundingClientRect().left-list.getBoundingClientRect().left)<Math.abs(cards[best].getBoundingClientRect().left-list.getBoundingClientRect().left)?i:best,0);
+ function update(){
+  const i=current();
+  status.textContent=(i+1)+' / '+cards.length;
+  prev.disabled=i===0;
+  next.disabled=i===cards.length-1;
+ }
+ function move(delta:number){
+  const card=cards[current()+delta];
+  if(card)list.scrollTo({left:card.offsetLeft-cards[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ }
+ prev.onclick=()=>move(-1);
+ next.onclick=()=>move(1);
+ list.addEventListener('scroll',update,{passive:true});
+ new ResizeObserver(update).observe(list);
+ update();
+}
+</script>

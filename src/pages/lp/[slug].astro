@@ -1,4 +1,5 @@
 ---
+import {destination} from "@/ru/destination";
 import PageHero from "@/components/PageHero.astro";
 import ContactChannels from "@/components/ContactChannels.astro";
 import LeadAssurance from "@/components/LeadAssurance.astro";
@@ -23,7 +24,16 @@ export function getStaticPaths() {
   }));
 }
 
-const { offer, locale = "en" } = Astro.props as Props;
+const { offer:original, locale = "en" } = Astro.props as Props;
+const introductions:Record<string,string[]>={
+  'automate-lead-processing':['Продажи и CRM','Заявки с сайта сразу попадают к менеджеру','Собираем обращения с сайта и из рекламы в одной очереди. У каждой заявки есть источник, ответственный и время следующего контакта.','Сотрудник видит, с чем обратился клиент и кто должен ответить.','Это помогает, когда одни обращения дублируются, а другие остаются в почте без ответа.','Подключаем одну форму и проверяем, как она назначает менеджера.','Смотрим время до первого ответа и число заявок без ответственного.','Повторная отправка формы не должна создавать лишнюю задачу.'],
+  'ecommerce-feed-system':['Интернет-магазины','Цены и остатки в каталоге','Связываем витрину с товарной базой. Проверяем, что изменения цены, наличия и комплектации доходят до нужной карточки.','Менеджер видит, какие товары обновились и где остались расхождения.','Так можно найти пропущенные изменения до того, как покупатель оформит заказ.','Берём одну категорию, сопоставляем артикулы и проверяем выгрузку.','Сравниваем цены и наличие на сайте с записями в товарной базе.','Несовпадение артикулов можно заметить до массового обновления.'],
+  'wordpress-crm-integration':['WordPress и CRM','Из формы WordPress в карточку клиента','Подключаем формы и плагины WordPress к CRM. Сохраняем контакты, источник обращения и выбранную услугу.','Сотруднику больше не нужно копировать данные из почты в CRM.','Проверяем, что происходит при повторной отправке и при временном сбое связи.','Связываем одну форму с полями карточки клиента.','Проверяем, все ли поля дошли до CRM и назначен ли ответственный.','Отдельно проверяем пропущенные записи и возможные дубли.'],
+  'ai-content-workflow':['Редакция и публикация','От черновика до публикации','Собираем исходные материалы, готовим черновик с помощью ИИ и передаём его редактору на проверку.','Редактор видит, что уже проверено и какие фрагменты ещё требуют внимания.','Решение о публикации остаётся за человеком.','Проходим на одном материале путь от источника до предпросмотра в редакторе.','Сравниваем время подготовки и число правок до согласования.','Отмечаем утверждения, для которых не хватает источников.']
+};
+const intro=locale==='ru'?introductions[original.slug]:null;
+const offer=intro?{...original,eyebrow:intro[0],title:intro[1],summary:intro[2]}:original;
+
 const sourcePath = localizePath(`/lp/${offer.slug}/`, locale);
 const title = `${offer.title} | AlfaRank`;
 const siteUrl = Astro.site ?? new URL("https://alfarank.com");
@@ -33,11 +43,17 @@ const isLeadOffer = offer.slug === "automate-lead-processing";
 const isContentOffer = offer.slug === "ai-content-workflow";
 const isCommerceOffer = offer.slug === "ecommerce-feed-system";
 const isWordPressOffer = offer.slug === "wordpress-crm-integration";
+const ruSample=locale==="ru"&&(isContentOffer||isCommerceOffer||isWordPressOffer);
+const ruIntake=ruSample||(locale==="ru"&&isLeadOffer);
+import {examples} from "@/ru/campaign-examples";
+const example=locale==="ru"?examples[offer.slug as keyof typeof examples]:undefined;
+const articleSteps=[["Тема","Какие размеры нужны покупателю перед заказом дивана?","Задача статьи"],["Источник", "Проверяем, есть ли размеры в описании товара.", "Карточка производителя"], ["Черновик", "Выделяем утверждение о ширине двери.", "Вопрос автору"], ["Проверка", "Сверяем размеры упаковки и проёма.", "Решение редактора"], ["Выпуск", "Смотрим, как инструкция выглядит на телефоне.", "Предпросмотр"], ["Обновление", "Назначаем повторную проверку при смене модели.", "Дата пересмотра"]];
+const sampleAction=isLeadOffer?"Обсудить приём заявок":isContentOffer?"Обсудить статью":isCommerceOffer?"Проверить выгрузку":"Обсудить поля формы";
 const editorCase = "/cases/wp-plugins/checontai-content-checker/";
 const localizationCase = "/cases/content-systems/lang-localization/";
 const casesByOffer: Partial<Record<string, (keyof typeof indexableCases)[]>> = {
   "wordpress-crm-integration": [editorCase],
-  "ai-content-workflow": ["/cases/content-systems/moldstud-editorial-release/", editorCase, localizationCase],
+  "ai-content-workflow": locale==="ru"?[editorCase]:["/cases/content-systems/moldstud-editorial-release/", editorCase, localizationCase],
   "automate-lead-processing": ["/cases/workflow-systems/sales-tracker/"]
 };
 const linkedCaseRoutes = casesByOffer[offer.slug] ?? [];
@@ -64,10 +80,10 @@ const landingHeadings = {
     firstScope: "Primul scope practic"
   },
   ru: {
-    traffic: "Обещание кампании",
-    firstBuild: "Первый объем сборки",
-    proof: "Доказательство до и после",
-    firstScope: "Практичный первый объем"
+    traffic: "Что изменится в работе",
+    firstBuild: "Что входит в первую версию",
+    proof: "Как сравнить результат",
+    firstScope: "С чего начать"
   }
 }[locale];
 
@@ -88,9 +104,9 @@ const landingFitCopy = {
   },
   ru: {
     eyebrow: "Для каких задач",
-    title: "Кому подходит этот маршрут",
+    title: "Кому это подходит",
     pressure: "Когда это нужно",
-    output: "Что становится видимым",
+    output: "Какой результат увидите",
     next: "С чего начать"
   }
 }[locale];
@@ -246,40 +262,40 @@ const structuredData = [
     title={offer.title}
     text={offer.summary}
     primaryHref="#landing-intake"
-    primaryLabel={translateCopy(locale, "Request This System")}
-    secondaryHref={localizePath(offer.relatedLinks[0]?.href ?? "/solutions/", locale)}
-    secondaryLabel={offer.relatedLinks[0]?.label ?? translateCopy(locale, "Related Solution")}
+    primaryLabel={(locale==="ru"?"Обсудить проект":translateCopy(locale, "Request This System"))}
+    secondaryHref={destination(offer.relatedLinks[0]?.href ?? "/solutions/", locale)}
+    secondaryLabel={locale==="ru"?"Об услуге":offer.relatedLinks[0]?.label ?? translateCopy(locale, "Related Solution")}
     locale={locale}
     visual={landingOfferHeroVisual(offer)}
   />
 
   <section class="section traffic-brief" aria-labelledby="traffic-brief-title">
     <article class="traffic-brief__promise">
-      <p class="eyebrow">{translateCopy(locale, "Paid traffic brief")}</p>
+      <p class="eyebrow">{(locale==="ru"?"Задача":translateCopy(locale, "Paid traffic brief"))}</p>
       <h2 id="traffic-brief-title">{landingHeadings.traffic}</h2>
-      <p>{offer.trafficReady.promise}</p>
-      <p>{offer.trafficReady.trigger}</p>
+      <p>{intro?.[3]??offer.trafficReady.promise}</p>
+      <p>{intro?.[4]??offer.trafficReady.trigger}</p>
       <div class="section-actions">
-        <a class="button primary" href="#landing-intake">{translateCopy(locale, "Request this route")}</a>
-        <a class="button secondary" href={localizePath(offer.relatedLinks[0]?.href ?? "/solutions/", locale)}>{translateCopy(locale, "See related route")}</a>
+        <a class="button primary" href="#landing-intake">{(locale==="ru"?"Обсудить проект":translateCopy(locale, "Request this route"))}</a>
+        <a class="button secondary" href={destination(offer.relatedLinks[0]?.href ?? "/solutions/", locale)}>{(locale==="ru"?"Подробнее об услуге":translateCopy(locale, "See related route"))}</a>
       </div>
     </article>
 
     <div class="traffic-brief__signals" aria-label="Landing page conversion brief">
       <article>
         <SystemIcon name="tools" />
-        <span>{translateCopy(locale, "First scope")}</span>
-        <p>{offer.trafficReady.firstScope}</p>
+        <span>{(locale==="ru"?"Первая версия":translateCopy(locale, "First scope"))}</span>
+        <p>{intro?.[5]??offer.trafficReady.firstScope}</p>
       </article>
       <article>
         <SystemIcon name="ranking" />
-        <span>{translateCopy(locale, "Proof metric")}</span>
-        <p>{offer.trafficReady.proofMetric}</p>
+        <span>{(locale==="ru"?"Как оценить результат":translateCopy(locale, "Proof metric"))}</span>
+        <p>{intro?.[6]??offer.trafficReady.proofMetric}</p>
       </article>
       <article>
         <SystemIcon name="monitor" />
-        <span>{translateCopy(locale, "Risk removed")}</span>
-        <p>{offer.trafficReady.riskRemoved}</p>
+        <span>{(locale==="ru"?"Какую ошибку исключаем":translateCopy(locale, "Risk removed"))}</span>
+        <p>{intro?.[7]??offer.trafficReady.riskRemoved}</p>
       </article>
     </div>
   </section>
@@ -290,7 +306,7 @@ const structuredData = [
         <p class="eyebrow">{landingFitCopy.eyebrow}</p>
         <h2 id="landing-fit-title">{landingFitCopy.title}</h2>
       </div>
-      <p>{offer.audience}</p>
+      <p>{example?.audience??offer.audience}</p>
     </div>
 
     <div class="landing-problem-grid">
@@ -298,22 +314,22 @@ const structuredData = [
         <SystemIcon name={offer.icon} />
         <h3>{landingFitCopy.pressure}</h3>
         <ul>
-          {offer.painPoints.map((point) => <li>{point}</li>)}
+          {(example?.issues??offer.painPoints).map((point) => <li>{point}</li>)}
         </ul>
       </article>
       <article>
         <SystemIcon name="ranking" />
         <h3>{landingFitCopy.output}</h3>
         <ul>
-          {offer.outcomes.map((outcome) => <li>{outcome}</li>)}
+          {(example?.results??offer.outcomes).map((outcome) => <li>{outcome}</li>)}
         </ul>
       </article>
       <article>
         <SystemIcon name="flow" />
         <h3>{landingFitCopy.next}</h3>
-        <p>{locale === "en" ? `Send the current workflow, traffic source, tools, and the first result you need from ${offerOutput}. AlfaRank can scope the smallest useful version from that context.` : translateCopy(locale, "Send the current workflow, traffic source, tools, and the first result you need. AlfaRank can scope the smallest useful version from that context.")}</p>
+        <p>{example?example.material:locale === "en" ? `Send the current workflow, traffic source, tools, and the first result you need from ${offerOutput}. AlfaRank can scope the smallest useful version from that context.` : translateCopy(locale, "Send the current workflow, traffic source, tools, and the first result you need. AlfaRank can scope the smallest useful version from that context.")}</p>
         <div class="landing-link-stack">
-          {offer.relatedLinks.map((link) => <a href={localizePath(link.href, locale)}>{link.label}</a>)}
+          {offer.relatedLinks.map((link) => <a href={destination(link.href, locale)}>{link.label}</a>)}
         </div>
       </article>
     </div>
@@ -322,38 +338,37 @@ const structuredData = [
   <section class="section landing-system" aria-labelledby="landing-system-title">
     <div class="section-header">
       <div>
-        <p class="eyebrow">{translateCopy(locale, "System offer")}</p>
+        <p class="eyebrow">{example?"Первый этап":translateCopy(locale, "System offer")}</p>
         <h2 id="landing-system-title">{landingHeadings.firstBuild}</h2>
       </div>
-      <p>{locale === "en" ? `This offer is specific enough for campaign traffic, but still flexible enough to shape around the buyer's current tools, constraints, and ${primaryOutcome}.` : translateCopy(locale, "This offer is specific enough for campaign traffic, but still flexible enough to shape around the buyer's current tools, constraints, and target outcome.")}</p>
+      <p>{locale==="ru"&&isLeadOffer?"Проследим путь одной заявки от формы до первого ответа. Время в примере учебное. Ваши сроки согласуем отдельно.":ruSample?(isContentOffer?"Возьмём одну статью. Проверим спорное утверждение и покажем, что меняет редактор перед публикацией.":isCommerceOffer?"Сверим модель, цену и валюту из выгрузки с карточкой шкафа в магазине Mobila Moldova.":"Отправим тестовую заявку и проверим, что менеджер видит контакт и задачу в одной записи."):locale === "en" ? `This offer is specific enough for campaign traffic, but still flexible enough to shape around the buyer's current tools, constraints, and ${primaryOutcome}.` : translateCopy(locale, "This offer is specific enough for campaign traffic, but still flexible enough to shape around the buyer's current tools, constraints, and target outcome.")}</p>
     </div>
 
     {isLeadOffer && (
       <div class="lead-reactor landing-live-block">
         <div class="lead-reactor__sources">
-          <span>{translateCopy(locale, "Incoming sources")}</span>
-          {leadSources.map((source) => (
+          <span>{locale==="ru"?"Откуда приходят заявки":translateCopy(locale, "Incoming sources")}</span>
+          {leadSources.map((source,index) => (
             <a href="#landing-intake">
               <SystemIcon name={source.icon} />
-              <strong>{translateCopy(locale, source.label)}</strong>
-              <small>{translateCopy(locale, "Lead input")}</small>
+              <strong>{locale==="ru"?["Форма на сайте","Реклама","Почта","Рекомендация"][index]:translateCopy(locale, source.label)}</strong>
+              <small>{locale==="ru"?"Обсудить подключение":translateCopy(locale, "Lead input")}</small>
             </a>
           ))}
         </div>
         <article class="lead-reactor__core">
           <SystemIcon name="lead" />
-          <span>{offer.formProjectType}</span>
-          <strong>{translateCopy(locale, "Lead reactor")}</strong>
-          <p>{offer.desiredOutput}</p>
-          <small>{translateCopy(locale, "Source -> qualify -> route -> respond")}</small>
+          <span>{locale==="ru"?"Учебный пример":offer.formProjectType}</span>
+          <strong>{locale==="ru"?"Первый ответ через 8 минут":translateCopy(locale, "Lead reactor")}</strong>
+          {locale==="ru"?<div class="field-sample" data-no-translate><p>10:00 · Клиент запросил демонстрацию CRM.</p><p>10:02 · CRM назначила менеджера.</p><p>10:08 · Менеджер предложил клиенту два времени для встречи.</p><a href="#landing-intake">Оставить короткую заявку ↓</a></div>:<><p>{offer.desiredOutput}</p><small>{translateCopy(locale, "Source -> qualify -> route -> respond")}</small></>}
         </article>
         <div class="lead-reactor__actions">
-          <span>{translateCopy(locale, "Activated outputs")}</span>
-          {leadActions.map((action) => (
-            <a href={action.href}>
+          <span>{locale==="ru"?"Действия менеджера":translateCopy(locale, "Activated outputs")}</span>
+          {leadActions.map((action,index) => (
+            <a href={locale==="ru"?["/ru/lp/wordpress-crm-integration/","/ru/solutions/automate-lead-processing/","/ru/solutions/automate-lead-processing/#workflow-title","#landing-intake"][index]:action.href}>
               <SystemIcon name={action.icon} />
-              <strong>{translateCopy(locale, action.label)}</strong>
-              <small>{translateCopy(locale, "Output")}</small>
+              <strong>{locale==="ru"?["Завести контакт","Определить приоритет","Назначить звонок","Обсудить задачу"][index]:translateCopy(locale, action.label)}</strong>
+              <small>{locale==="ru"?["WordPress и CRM","Автоматизация","Sales Tracker","Короткая заявка"][index]:translateCopy(locale, "Output")}</small>
             </a>
           ))}
         </div>
@@ -364,17 +379,20 @@ const structuredData = [
       <div class="content-factory landing-live-block">
         <article class="content-factory__core">
           <SystemIcon name="content" />
-          <span>{offer.formProjectType}</span>
-          <strong>{translateCopy(locale, "Content factory rail")}</strong>
-          <p>{offer.desiredOutput}</p>
+          <span>{locale==="ru"?"Пример · Статья о выборе дивана":offer.formProjectType}</span>
+          <strong>{locale==="ru"?"Как проверить размер дивана":translateCopy(locale, "Content factory rail")}</strong>
+          {locale==="ru"?<div class="field-sample" data-no-translate>
+          <p>Черновик · «Диван пройдёт в любую дверь».</p><p>Проверка · В описании нет размеров упаковки. Редактор убирает обещание.</p><p>В статью · «Перед заказом сравните ширину дверного проёма с размерами упаковки».</p>
+          </div>:<p>{offer.desiredOutput}</p>}
+          {ruSample&&<a class="button secondary" href="#landing-intake">{sampleAction}</a>}
         </article>
         <div class="content-factory__rail">
           {contentRail.map((station, index) => (
             <a class="factory-station" href={station.href} style={`--station-index: "${String(index + 1).padStart(2, "0")}";`}>
               <SystemIcon name={station.icon} />
-              <strong>{translateCopy(locale, station.label)}</strong>
-              <p>{translateCopy(locale, station.text)}</p>
-              <small>{translateCopy(locale, station.detail)}</small>
+              <strong>{example?articleSteps[index][0]:translateCopy(locale, station.label)}</strong>
+              <p>{example?articleSteps[index][1]:translateCopy(locale, station.text)}</p>
+              <small>{example?articleSteps[index][2]:translateCopy(locale, station.detail)}</small>
             </a>
           ))}
         </div>
@@ -385,14 +403,16 @@ const structuredData = [
       <div class="commerce-control landing-live-block">
         <article class="commerce-control__core">
           <SystemIcon name="commerce" />
-          <span>{offer.formProjectType}</span>
-          <strong>{translateCopy(locale, "Commerce control deck")}</strong>
-          <p>{offer.desiredOutput}</p>
-          <a class="button secondary" href="#landing-intake">{translateCopy(locale, "Request system plan")}</a>
+          <span>{locale==="ru"?"Пример · Карточка BRICO":offer.formProjectType}</span>
+          <strong>{locale==="ru"?"Из строки в карточку":translateCopy(locale, "Commerce control deck")}</strong>
+          {locale==="ru"?<div class="field-sample" data-no-translate>
+          <code>model,price,currency<br/>BRICO,5650,MDL</code><p>Модель → BRICO<br/>Цена → 5 650 MDL</p><a href="/images/cases/portfolio/mobila-product.jpg">Сверить со снимком карточки ↗</a>
+          </div>:<p>{offer.desiredOutput}</p>}
+          <a class="button secondary" href="#landing-intake">{ruSample?sampleAction:translateCopy(locale, "Request system plan")}</a>
           <div class="commerce-control__metrics">
-            <small>{translateCopy(locale, "Feed status")}</small>
-            <small>{translateCopy(locale, "Catalog QA")}</small>
-            <small>{translateCopy(locale, "Ops report")}</small>
+            <small>{locale==="ru"?"Выгрузка":translateCopy(locale, "Feed status")}</small>
+            <small>{locale==="ru"?"Проверка":translateCopy(locale, "Catalog QA")}</small>
+            <small>{locale==="ru"?"Отчёт":translateCopy(locale, "Ops report")}</small>
           </div>
         </article>
         <div class="commerce-control__zones">
@@ -411,10 +431,12 @@ const structuredData = [
       <div class="platform-blueprint landing-live-block">
         <article class="platform-blueprint__copy">
           <SystemIcon name="api" />
-          <span>{offer.formProjectType}</span>
-          <strong>{translateCopy(locale, "Platform blueprint")}</strong>
-          <p>{offer.desiredOutput}</p>
-          <a class="button secondary" href="#landing-intake">{translateCopy(locale, "Request system plan")}</a>
+          <span>{locale==="ru"?"Пример · Заявка из WordPress":offer.formProjectType}</span>
+          <strong>{locale==="ru"?"Из формы в CRM":translateCopy(locale, "Platform blueprint")}</strong>
+          {locale==="ru"?<div class="field-sample" data-no-translate>
+          <p>name → Имя контакта<br/>email → Почта контакта<br/>business_problem → Задача в заявке</p><p>Например, текст «Хочу подключить форму WordPress к CRM» попадёт в задачу менеджера.</p>
+          </div>:<p>{offer.desiredOutput}</p>}
+          <a class="button secondary" href="#landing-intake">{ruSample?sampleAction:translateCopy(locale, "Request system plan")}</a>
         </article>
         <div class="platform-blueprint__layers">
           <article class="platform-blueprint__hub">
@@ -439,39 +461,39 @@ const structuredData = [
   <section class="section" aria-labelledby="landing-proof-title">
     <div class="section-header">
       <div>
-        <p class="eyebrow">{translateCopy(locale, "Proof layer")}</p>
+        <p class="eyebrow">{example?"Проверка на примере":translateCopy(locale, "Proof layer")}</p>
         <h2 id="landing-proof-title">{landingHeadings.proof}</h2>
       </div>
-      <p>{locale === "en" ? `For this campaign, the page needs to show what is broken now, what becomes structured, and which signals prove that ${primaryOutcome} is improving.` : translateCopy(locale, "For this campaign, the page needs to show what is broken now, what becomes structured, and which signals prove that the result is improving.")}</p>
+      <p>{example?example.metric:locale === "en" ? `For this campaign, the page needs to show what is broken now, what becomes structured, and which signals prove that ${primaryOutcome} is improving.` : translateCopy(locale, "For this campaign, the page needs to show what is broken now, what becomes structured, and which signals prove that the result is improving.")}</p>
     </div>
 
     <div class="before-after-engine">
       <article class="before-after-panel before-after-panel--before">
         <SystemIcon name="tools" />
         <span>{beforeSignal.title}</span>
-        <h3>{translateCopy(locale, "Manual pressure")}</h3>
-        <p>{beforeSignal.text}</p>
+        <h3>{example?.before??translateCopy(locale, "Manual pressure")}</h3>
+        <p>{example?.problem??beforeSignal.text}</p>
       </article>
 
       <article class="before-after-engine__core">
         <SystemIcon name={offer.icon} />
-        <span>{offer.formProjectType}</span>
-        <strong>{translateCopy(locale, "System engine")}</strong>
-        <p>{offer.desiredOutput}</p>
-        <a class="button secondary" href="#landing-intake">{translateCopy(locale, "Scope first build")}</a>
+        <span>{example?"Как это работает":offer.formProjectType}</span>
+        <strong>{example?.operation??translateCopy(locale, "System engine")}</strong>
+        <p>{example?.method??offer.desiredOutput}</p>
+        <a class="button secondary" href="#landing-intake">{example?sampleAction:translateCopy(locale, "Scope first build")}</a>
       </article>
 
       <article class="before-after-panel before-after-panel--after">
         <SystemIcon name="monitor" />
         <span>{afterSignal.title}</span>
-        <h3>{translateCopy(locale, "Operational output")}</h3>
-        <p>{afterSignal.text}</p>
+        <h3>{example?.after??translateCopy(locale, "Operational output")}</h3>
+        <p>{example?.result??afterSignal.text}</p>
       </article>
 
       <article class="before-after-engine__signals">
         <SystemIcon name="ranking" />
-        <span>{measurableSignal.title}</span>
-        <p>{measurableSignal.text}</p>
+        <span>{example?"Пример":measurableSignal.title}</span>
+        <p>{example?<a href={example.href}>{example.link} ↗</a>:measurableSignal.text}</p>
       </article>
     </div>
   </section>
@@ -479,18 +501,18 @@ const structuredData = [
   <section class="section landing-process" aria-labelledby="landing-process-title">
     <div class="section-header">
       <div>
-        <p class="eyebrow">{translateCopy(locale, "Implementation path")}</p>
+        <p class="eyebrow">{example?"Подготовка":translateCopy(locale, "Implementation path")}</p>
         <h2 id="landing-process-title">{landingHeadings.firstScope}</h2>
       </div>
-      <p>{locale === "en" ? `This page turns the ad click into a scoped system request: clear inputs, build modules, launch output, and a reason to start with ${offerLowerTitle}.` : translateCopy(locale, "This page turns the ad click into a scoped system request: clear inputs, build modules, launch output, and a reason to start.")}</p>
+      <p>{example?"Для первой проверки достаточно одного примера. Согласуем, что должно измениться и кто подтвердит результат.":locale === "en" ? `This page turns the ad click into a scoped system request: clear inputs, build modules, launch output, and a reason to start with ${offerLowerTitle}.` : translateCopy(locale, "This page turns the ad click into a scoped system request: clear inputs, build modules, launch output, and a reason to start.")}</p>
     </div>
 
     <div class="landing-process-grid">
-      {offer.process.map((step, index) => (
+      {(example?example.steps.map(([title,text])=>({title,text})):offer.process).map((step, index) => (
         <article>
           <div class="landing-process-grid__meta">
             <span>{String(index + 1).padStart(2, "0")}</span>
-            <small>{translateCopy(locale, "Build step")}</small>
+            <small>{example?"Шаг":translateCopy(locale, "Build step")}</small>
           </div>
           <h3>{translateCopy(locale, step.title)}</h3>
           <p>{translateCopy(locale, step.text)}</p>
@@ -499,9 +521,9 @@ const structuredData = [
     </div>
   </section>
 
-  <LeadProofPatterns locale={locale} ctaHref="#landing-intake" />
+  {!example&&<LeadProofPatterns locale={locale} ctaHref="#landing-intake" />}
 
-  {linkedCaseRoutes.length > 0 && (
+  {!example&&linkedCaseRoutes.length > 0 && (
     <section class="section" data-no-translate>
       <div class="section-header"><h2>{caseSectionTitle}</h2></div>
       <ul class="feature-list">
@@ -516,9 +538,9 @@ const structuredData = [
     <div class="landing-conversion__forms">
       <article class="glass-panel landing-quick-intake quick-intake">
         <div class="quick-intake__copy">
-          <p class="eyebrow">{translateCopy(locale, "Quick project signal")}</p>
-          <h2>{translateCopy(locale, "Send a short request first.")}</h2>
-          <p>{translateCopy(locale, "If the full brief feels early, send the pressure point and contact. The first reply can turn it into scope.")}</p>
+          <p class="eyebrow">{ruIntake?"Быстрый контакт":translateCopy(locale, "Quick project signal")}</p>
+          <h2>{ruIntake?sampleAction:translateCopy(locale, "Send a short request first.")}</h2>
+          <p>{ruIntake?"Оставьте контакт и опишите одну задачу. Если уже знаете требования и сроки, заполните подробное задание.":translateCopy(locale, "If the full brief feels early, send the pressure point and contact. The first reply can turn it into scope.")}</p>
         </div>
         <form
           class="quick-intake__form"
@@ -556,7 +578,7 @@ const structuredData = [
               <input id={`quick_name_${offer.slug}`} name="name" autocomplete="name" required />
             </div>
             <div class="field">
-              <label for={`quick_email_${offer.slug}`}>{translateCopy(locale, "Email")}</label>
+              <label for={`quick_email_${offer.slug}`}>{locale==="ru"?"Электронная почта":translateCopy(locale, "Email")}</label>
               <input id={`quick_email_${offer.slug}`} name="email" type="email" autocomplete="email" required />
             </div>
             <div class="field quick-intake__problem">
@@ -566,8 +588,8 @@ const structuredData = [
           </div>
           <TurnstileField />
           <div class="quick-intake__actions">
-            <button class="button primary" type="submit">{translateCopy(locale, "Send Quick Request")}</button>
-            <a class="button secondary" href="#landing-full-brief">{translateCopy(locale, "Open full brief")}</a>
+            <button class="button primary" type="submit">{ruIntake?"Отправить короткую заявку":translateCopy(locale, "Send Quick Request")}</button>
+            <a class="button secondary" href="#landing-full-brief">{ruIntake?"К подробному заданию":translateCopy(locale, "Open full brief")}</a>
           </div>
           <ContactChannels locale={locale} />
           <p class="form-status" data-form-status aria-live="polite"></p>
@@ -605,15 +627,15 @@ const structuredData = [
           <input id={`company_website_${offer.slug}`} name="company_website" tabindex="-1" autocomplete="off" />
         </div>
 
-        <p class="eyebrow">{translateCopy(locale, "Project intake")}</p>
-        <h2>{translateCopy(locale, "Ask for this system")}</h2>
+        <p class="eyebrow">{locale==="ru"?"Детали проекта":translateCopy(locale, "Project intake")}</p>
+        <h2>{ruIntake?"Подробное задание":translateCopy(locale, "Ask for this system")}</h2>
         <div class="form-grid landing-form-grid">
           <div class="field">
             <label for={`name_${offer.slug}`}>{translateCopy(locale, "Name")}</label>
             <input id={`name_${offer.slug}`} name="name" autocomplete="name" required />
           </div>
           <div class="field">
-            <label for={`email_${offer.slug}`}>{translateCopy(locale, "Email")}</label>
+            <label for={`email_${offer.slug}`}>{locale==="ru"?"Электронная почта":translateCopy(locale, "Email")}</label>
             <input id={`email_${offer.slug}`} name="email" type="email" autocomplete="email" required />
           </div>
           <div class="field full">
@@ -650,8 +672,8 @@ const structuredData = [
     </div>
 
     <aside class="glass-panel landing-faq">
-      <p class="eyebrow">{translateCopy(locale, "Buyer questions")}</p>
-      <h2>{translateCopy(locale, "Before a lead asks")}</h2>
+      <p class="eyebrow">{locale==="ru"?"Условия работы":translateCopy(locale, "Buyer questions")}</p>
+      <h2>{locale==="ru"?"Что важно знать до старта":translateCopy(locale, "Before a lead asks")}</h2>
       <LeadAssurance locale={locale} variant="embedded" />
       {offer.faq.map((entry) => (
         <details>
@@ -704,3 +726,4 @@ const structuredData = [
     })();
   </script>
 </Layout>
+<style>.field-sample{display:grid;gap:.7rem;margin-block:1rem;line-height:1.5;overflow-wrap:anywhere;min-width:0}.field-sample p{margin:0}.field-sample code{border-inline-start:2px solid currentColor;padding-inline-start:1em}.field-sample a{text-decoration:underline;text-underline-offset:4px}</style>

@@ -1,0 +1,53 @@
+---
+import ContactChannels from "@/components/ContactChannels.astro";
+import Layout from "@/layouts/Layout.astro";
+import ProductLeadForm from "@/components/ProductLeadForm.astro";
+import {directions,projects} from "./directions";
+import "@/styles/product-landing.css";
+---
+<Layout locale="ru" title="Обсудить проект | AlfaRank" description="Расскажите о задаче и оставьте электронную почту для ответа." bodyClass="product-page" fullWidth>
+<section class="intake" data-no-translate><div><a href="/ru/cases/">← Примеры проектов</a><h1>Обсудить проект</h1>
+<p>Что вы хотите изменить и какой результат нужен? Для первого разговора достаточно нескольких предложений.</p>
+<p>Если знаете адрес сайта, объём работы, сроки или бюджет, добавьте их в описание.</p>
+<aside id="channels"><h2>Написать напрямую</h2><ContactChannels locale="ru"/>{!import.meta.env.PUBLIC_CONTACT_EMAIL&&<a href="mailto:andrei@alfarank.com">andrei@alfarank.com ↗</a>}<p>Можно прислать ссылку на пример работы и указать, какая часть нужна вам.</p></aside></div>
+<ProductLeadForm locale="ru" offer="project-brief" projectType="Разработка" product="Проект AlfaRank" requestTitle="Обсудить" commentPlaceholder="Сейчас заказы собираем из трёх чатов. Хотим видеть их в одном месте." submitLabel="Отправить задачу">
+<label>Тема обращения<input id="topic" maxlength="180" value="Обсудить проект" list="topics"/></label>
+<datalist id="topics">{directions.map(d=><option value={d.title} data-area={d.id}/>)}{projects.map(p=><option value={p.name} data-work={p.key}/>)}</datalist>
+</ProductLeadForm></section>
+</Layout>
+<script>
+import {industryWork} from "./industry-work";
+import publicPaths from "./retained.json";
+const topic=document.querySelector<HTMLInputElement>('#topic')!;
+const params=new URLSearchParams(location.search);
+// Keep source_path on the form for routing. Store only a public RU path as its origin.
+const landing=topic.form!.elements.namedItem("landing_page");
+if(landing instanceof HTMLInputElement){
+ for(const candidate of [params.get("landing_page"),params.get("lp"),document.referrer]){
+  if(!candidate) continue;
+  try{
+   const url=new URL(candidate,location.origin);
+   if(url.origin!==location.origin || url.pathname===location.pathname || !publicPaths.includes(url.pathname)) continue;
+   landing.value=url.pathname;
+   break;
+  }catch{continue}
+ }
+}
+const opts=[...document.querySelectorAll<HTMLOptionElement>('#topics option')];
+const sector=params.get('offer')?.replace(/^industry-/,'');
+const area=opts.find(o=>o.dataset.area===params.get('direction'))?.value
+ ??(sector?industryWork[sector]?.[1]:undefined);
+const work=opts.find(o=>o.dataset.work===params.get('from'))?.value;
+topic.value=[area,work].filter(Boolean).join(' · ')||topic.value;
+function sync(){
+ const fields=topic.form!.elements;
+ for(const k of ['desired_result','desired_output','project_type'])(fields.namedItem(k) as HTMLInputElement).value=topic.value.trim()||'Обсудить проект';
+}
+topic.addEventListener('input',sync);sync();
+</script>
+<style>
+.intake{padding:6vw max(5%,calc((100% - 1250px)/2));display:grid;grid-template-columns:42fr 52fr;gap:6%;background:linear-gradient(125deg,#fff,#cce7ff);color:#153961;font-size:20px;min-height:74vh}.intake h1{font-size:clamp(42px,5vw,84px);line-height:1;letter-spacing:-.05em;color:inherit;margin:40px 0}.intake p{color:#385775;margin:24px 0}.intake a{color:#0856a2}.intake :global(.product-form){background:white;padding:clamp(20px,3vw,48px);border-radius:40px 5px;box-shadow:4px 8px #83afd4,15px 36px 55px -25px #1c4e8177;color:#153961;min-width:0}.intake :global(.product-form :is(input,textarea,label,small,span)){color:#153961}.intake :global(.product-form :is(input,textarea)){background:#f2f8ff;border-color:#b1cce5}
+@media(max-width:840px){.intake{grid-template-columns:100%;gap:34px;padding-block:44px}}
+</style>
+
+<style>#channels{scroll-margin-top:110px;border-top:1px solid #b3cfe5;padding-top:1rem}#channels h2{font-size:clamp(22px,2.2vw,32px);margin-bottom:.6em}</style>

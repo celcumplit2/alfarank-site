@@ -1,0 +1,225 @@
+---
+import { localizePath } from "@/data/i18n";
+import type { Locale } from "@/data/i18n";
+
+const { locale } = Astro.props as { locale: Locale };
+const page = "/capabilities/ecommerce-systems/";
+const copy = {
+  ru: {
+    title: "Проверка языковых версий",
+    sample: "Страница услуги «Создание интернет-магазина»",
+    evidence: "Выберите язык и запустите проверку. Сравним адрес страницы с указанным в коде, найдём ссылки на переводы и проверим, есть ли адрес в карте сайта.",
+    canonical: "Канонический адрес",
+    alternates: "Языковые версии",
+    caseLink: "Сравнить запросы на двух языках",
+    verify: "Проверить эту версию",
+    checking: "Проверяем HTML и sitemap…",
+    sitemap: "Адрес в карте сайта",
+    passed: "Совпадает",
+    different: "Нужно проверить",
+    unavailable: "Не удалось прочитать страницу или карту сайта. Можно повторить проверку."
+  },
+  ro: {
+    title: "Exemplu de audit AlfaRank",
+    sample: "Pagina de creare a magazinelor online",
+    evidence: "Alege o limbă și verifică adresa canonică, legăturile lingvistice și sitemap-ul pentru o pagină.",
+    canonical: "Adresă canonică",
+    alternates: "Versiuni lingvistice",
+    caseLink: "Proiectul de localizare LANG",
+    verify: "Verifică această versiune",
+    checking: "Verificăm HTML-ul și sitemap-ul…",
+    sitemap: "Adresă în sitemap",
+    passed: "Corespunde",
+    different: "Necesită verificare",
+    unavailable: "Pagina sau sitemap-ul nu a putut fi citit. Poți încerca din nou."
+  },
+  en: {
+    title: "AlfaRank audit example",
+    sample: "Online store development landing page",
+    evidence: "Choose a language to check one page’s canonical URL, language links and sitemap entry.",
+    canonical: "Canonical URL",
+    alternates: "Language alternatives",
+    caseLink: "LANG localization case study",
+    verify: "Check this version",
+    checking: "Checking HTML and sitemap…",
+    sitemap: "URL in sitemap",
+    passed: "Matches",
+    different: "Review needed",
+    unavailable: "We could not read the page or sitemap. You can try the check again."
+  }
+}[locale];
+
+const samples = [
+  { lang: "ru", label: "Русский" },
+  { lang: "ro", label: "Română" },
+  { lang: "en", label: "English" }
+] as const;
+const alternates = Object.fromEntries(samples.map(({ lang }) => [lang, localizePath(page, lang)]));
+alternates["x-default"] = alternates.en;
+---
+
+<div class="search-audit" id={locale==="ru"?"seo-audit":undefined} data-ru-audit={locale==="ru"?"":undefined} data-search-audit data-expected={JSON.stringify(alternates)}
+  data-canonical-origin={Astro.site?.origin ?? "https://alfarank.com"}
+  data-checking={copy.checking} data-pass={copy.passed} data-fail={copy.different} data-unavailable={copy.unavailable}>
+  <div class="search-audit__intro">
+    <p class="search-audit__title">{copy.title}</p>
+    <p>{copy.evidence}</p>
+  </div>
+  <div class="search-audit__example">
+    <p class="search-audit__sample">{copy.sample}</p>
+    <div class="search-audit__rows">
+      {samples.map(({ lang, label }) => (
+        <details name="service-audit-versions" data-audit-language={lang} open={lang === locale}>
+          <summary><span lang={lang}>{label}</span><span class="search-audit__code" aria-hidden="true">{lang.toUpperCase()}</span></summary>
+          <div class="search-audit__entry">
+            <span>{copy.canonical}</span>
+            <a href={localizePath(page, lang)} hreflang={lang}><code>{localizePath(page, lang)}</code></a>
+            <span>{copy.alternates}</span>
+            <span class="search-audit__languages">
+              {samples.filter((sample) => sample.lang !== lang).map((sample) => (
+                <a href={localizePath(page, sample.lang)} hreflang={sample.lang} aria-label={sample.label} lang={sample.lang}>{sample.lang.toUpperCase()}</a>
+              ))}
+            </span>
+          </div>
+          <div class="search-audit__check">
+            <button type="button" data-audit-verify hidden>{copy.verify}</button>
+            <div data-audit-feedback aria-live="polite" aria-atomic="true">
+              <p data-audit-status hidden></p>
+              <ul data-audit-results hidden>
+                <li>{copy.canonical} <strong data-audit-result></strong></li>
+                <li>{copy.alternates} <strong data-audit-result></strong></li>
+                <li>{copy.sitemap} <strong data-audit-result></strong></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+  {locale==="ru"&&<p data-no-translate>Здесь проверяются три признака одной страницы. Для полного аудита также нужны данные об обходе сайта и примеры адресов, по которым посетители попадают не в тот раздел.</p>}
+  <a class="search-audit__case" href={locale==="ru"?"#local-example":localizePath("/cases/content-systems/lang-localization/", locale)}>{copy.caseLink} <span aria-hidden="true">↗</span></a>
+</div>
+
+<script>
+  async function readStaticFile(path: string) {
+    const response = await fetch(path, { redirect: "error", credentials: "omit" });
+    if (!response.ok) throw new Error("Unable to read audit evidence");
+    return response.text();
+  }
+
+  async function readSitemap() {
+    const text = await readStaticFile("/sitemap.xml");
+    const xml = new DOMParser().parseFromString(text, "application/xml");
+    if (xml.documentElement.localName !== "urlset") throw new Error("Invalid sitemap");
+    const locations = Array.from(xml.getElementsByTagName("loc"), (entry) => entry.textContent?.trim());
+    return new Set(locations);
+  }
+
+  for (const audit of document.querySelectorAll<HTMLElement>("[data-search-audit]")) {
+    const expected: Record<string, string> = JSON.parse(audit.dataset.expected ?? "{}");
+    const origin = audit.dataset.canonicalOrigin;
+    const expectedLinks = Object.entries(expected);
+    let sitemap: ReturnType<typeof readSitemap> | undefined;
+
+    for (const version of audit.querySelectorAll<HTMLElement>("[data-audit-language]")) {
+      const button = version.querySelector<HTMLButtonElement>("[data-audit-verify]");
+      const status = version.querySelector<HTMLElement>("[data-audit-status]");
+      const results = version.querySelector<HTMLElement>("[data-audit-results]");
+      const target = expected[version.dataset.auditLanguage ?? ""];
+      if (!button || !status || !results || !target || !origin) continue;
+
+      button.hidden = false;
+      button.addEventListener("click", async () => {
+        if (button.getAttribute("aria-disabled") === "true") return;
+        button.setAttribute("aria-disabled", "true");
+        status.hidden = false;
+        status.textContent = audit.dataset.checking ?? "";
+        results.hidden = true;
+
+        try {
+          sitemap ??= readSitemap().catch((error) => {
+            sitemap = undefined;
+            throw error;
+          });
+          const [html, locations] = await Promise.all([readStaticFile(target), sitemap]);
+          const head = html.match(/<head\b[^>]*>[\s\S]*?<\/head>/i)?.[0];
+          if (!head) throw new Error("Missing HTML head");
+
+          const documentFragment = new DOMParser().parseFromString(head, "text/html");
+          const canonical = documentFragment.querySelectorAll("link[rel=canonical]");
+          const languageLinks = Array.from(documentFragment.querySelectorAll("link[rel=alternate][hreflang]"));
+          const canonicalUrl = new URL(target, origin).href;
+          const checks = [
+            canonical.length === 1 && canonical[0].getAttribute("href") === canonicalUrl,
+            languageLinks.length === expectedLinks.length && expectedLinks.every(([lang, path]) =>
+              languageLinks.filter((link) => link.getAttribute("hreflang") === lang
+                && link.getAttribute("href") === new URL(path, origin).href).length === 1),
+            locations.has(canonicalUrl)
+          ];
+
+          results.querySelectorAll<HTMLElement>("[data-audit-result]").forEach((entry, index) => {
+            entry.textContent = checks[index] ? audit.dataset.pass ?? "" : audit.dataset.fail ?? "";
+            entry.dataset.auditState = checks[index] ? "pass" : "fail";
+          });
+          status.hidden = true;
+          results.hidden = false;
+        } catch {
+          const localPreview = audit.hasAttribute("data-ru-audit") && ["localhost","127.0.0.1"].includes(location.hostname) && !target.startsWith("/ru/");
+          status.textContent = localPreview
+            ? "Этот адрес недоступен в локальном просмотре. Откройте русскую версию выше, чтобы проверить её адрес и ссылки на переводы."
+            : audit.dataset.unavailable ?? "";
+        } finally {
+          button.removeAttribute("aria-disabled");
+        }
+      });
+    }
+  }
+</script>
+
+<style>
+  .search-audit {
+    min-width: 0;
+    padding: clamp(15px, 2.5vw, 29px);
+    border: 1px solid #655b47;
+    border-radius: 19px;
+    background: linear-gradient(145deg,#071521e0,#182435df), url('/images/theme/service-seo-stage.webp') center / cover, #122134;
+    color: #edf7fd;
+    box-shadow: 0 24px 55px -37px #172d46b3;
+  }
+  .search-audit__intro p { margin: 0; }
+  .search-audit__intro p + p { margin-top: 4px; color: #d6e6f0; font-size: .9rem; }
+  .search-audit__title { color: #ffe6af; font-size: clamp(1.12rem, 2.1vw, 1.55rem); font-weight: 780; }
+  .search-audit__example { margin: 12px 0 7px; }
+  .search-audit__sample { margin: 0 0 6px; color: #f4f7fa; font-size: .9rem; font-weight: 700; }
+  .search-audit details { overflow: hidden; border: 1px solid #456076; border-radius: 8px; background: #122438; }
+  .search-audit details + details { margin-top: 6px; }
+  .search-audit summary { display: flex; justify-content: space-between; gap: 8px; align-items: center; min-height: 44px; padding: 6px 12px; cursor: pointer; list-style: none; font-weight: 700; }
+  .search-audit summary::-webkit-details-marker { display: none; }
+  .search-audit summary::after { content: "+" / ""; color: #ffe6af; }
+  .search-audit details[open] summary::after { content: "−" / ""; }
+  .search-audit__code { color: #d1deef; margin-inline-start: auto; font-size: .75rem; }
+  .search-audit__entry { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: baseline; gap: 5px 12px; border-top: 1px solid #456076; padding: 8px 12px; color: #dbeaf3; font-size: .85rem; }
+  .search-audit__entry code { overflow-wrap: anywhere; }
+  .search-audit__languages { display: flex; flex-wrap: wrap; gap: 4px 19px; align-items: baseline; }
+  [data-ru-audit] .search-audit__languages { gap: 10px; align-items: center; }
+  [data-ru-audit] .search-audit__languages a {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 46px; min-height: 46px; box-sizing: border-box;
+    border: 1px solid #597c98; border-radius: 6px; background: #20394e;
+    font-weight: 700; text-decoration: none;
+  }
+  [data-ru-audit] .search-audit__languages a:is(:hover,:focus-visible) {
+    background: #315d78; border-color: #c6eeff;
+  }
+  .search-audit a { color: #c6eeff; }
+  .search-audit__case { display: inline-flex; align-items: center; gap: 4px; min-height: 42px; font-size: .88rem; font-weight: 750; }
+  .search-audit__check { padding: 0 12px 9px; }
+  .search-audit__check button { min-height: 42px; padding: 6px 10px; border: 1px solid #597c98; border-radius: 6px; background: #20394e; color: #eff8fe; cursor: pointer; font: inherit; font-weight: 700; font-size: .84rem; }
+  .search-audit__check button[aria-disabled="true"] { opacity: .78; cursor: progress; }
+  .search-audit__check :is(p, ul) { margin: 8px 0 0; font-size: .84rem; color: #e1edf5; }
+  .search-audit__check ul { padding-inline-start: 18px; }
+  .search-audit__check strong { margin-inline-start: 4px; color: #c4f6d7; }
+  .search-audit__check strong[data-audit-state="fail"] { color: #ffe6af; }
+  .search-audit :is(summary,a,button):focus-visible { outline: 2px solid #ffe6af; outline-offset: -2px; }
+  @media (max-width: 490px) { .search-audit__entry { grid-template-columns: 1fr; } }
+</style>

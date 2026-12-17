@@ -1,0 +1,213 @@
+---
+const sections=[
+ [
+  "Сайт и компания",
+  [
+   [
+    "/ru/",
+    "Главная"
+   ],
+   [
+    "/ru/cases/",
+    "Каталог проектов"
+   ],
+   [
+    "/ru/industries/",
+    "Отрасли · обзор"
+   ],
+   [
+    "/ru/about/",
+    "О компании"
+   ],
+   [
+    "/ru/technologies/",
+    "Технологии"
+   ],
+   [
+    "/ru/alfa-pulse/",
+    "ALFA Pulse"
+   ],
+   [
+    "/ru/partner-program/",
+    "Партнёрская программа"
+   ],
+   [
+    "/ru/start-project/",
+    "Контакты и заявка"
+   ]
+  ]
+ ],
+ [
+  "Что можно заказать",
+  [
+   [
+    "/ru/capabilities/web-product-development/",
+    "Создание сайтов"
+   ],
+   [
+    "/ru/capabilities/ecommerce-systems/",
+    "Интернет-магазины"
+   ],
+   [
+    "/ru/solutions/automate-lead-processing/",
+    "Автоматизация продаж"
+   ],
+   [
+    "/ru/solutions/build-internal-tools/",
+    "Внутренние приложения"
+   ],
+   [
+    "/ru/solutions/build-data-monitoring-system/",
+    "Мониторинг данных"
+   ],
+   [
+    "/ru/capabilities/wordpress-api-integrations/",
+    "Плагины WordPress"
+   ],
+   [
+    "/ru/capabilities/seo-content-infrastructure/",
+    "Техническое SEO"
+   ],
+   [
+    "/ru/3d/",
+    "3D и игры"
+   ]
+  ]
+ ],
+ [
+  "Проекты · программы",
+  [
+   [
+    "/ru/programs/fido/",
+    "FIDO"
+   ],
+   [
+    "/ru/programs/furniphotocad/",
+    "FurniPhotoCAD"
+   ],
+   [
+    "/ru/programs/salesanswer-live/",
+    "SalesAnswer Live"
+   ],
+   [
+    "/ru/programs/adrevenue-loop/",
+    "AdRevenueLoop"
+   ],
+   [
+    "/ru/programs/bella-desktop/",
+    "Bella Desktop"
+   ],
+   [
+    "/ru/programs/say-to-slides/",
+    "SayToSlides"
+   ],
+   [
+    "/ru/programs/infographic-engine/",
+    "Infographic Engine"
+   ],
+   [
+    "/ru/programs/vidorix/",
+    "VIDORIX"
+   ],
+   [
+    "/ru/programs/brieftospeak/",
+    "BriefToSpeak"
+   ],
+   [
+    "/ru/programs/chess-companion/",
+    "Chess Companion"
+   ],
+   [
+    "/ru/programs/wow-qa/",
+    "WOW QA"
+   ]
+  ]
+ ],
+ [
+  "Проекты · сайты, CRM и игры",
+  [
+   [
+    "/ru/cases/public-platforms/reper-real-estate-website/",
+    "Сайт для недвижимости"
+   ],
+   [
+    "/ru/cases/commerce-systems/mobila-moldova/",
+    "Mobila Moldova"
+   ],
+   [
+    "/ru/cases/workflow-systems/real-estate-crm/",
+    "CRM для недвижимости"
+   ],
+   [
+    "/ru/cases/public-platforms/banki/",
+    "Маршрут банок"
+   ],
+   [
+    "/ru/cases/public-platforms/port07/",
+    "Порт 07"
+   ],
+   [
+    "/ru/cases/public-platforms/terra-return/",
+    "Terra Return"
+   ]
+  ]
+ ],
+ [
+  "Предложения для конкретных задач",
+  [
+   [
+    "/ru/lp/ai-content-workflow/",
+    "ИИ и редактура"
+   ],
+   [
+    "/ru/lp/automate-lead-processing/",
+    "Приём заявок"
+   ],
+   [
+    "/ru/lp/ecommerce-feed-system/",
+    "Товарные фиды"
+   ],
+   [
+    "/ru/lp/wordpress-crm-integration/",
+    "Интеграция WordPress и CRM"
+   ]
+  ]
+ ],
+ [
+  "Документы",
+  [
+   [
+    "/ru/privacy-policy/",
+    "Конфиденциальность"
+   ],
+   [
+    "/ru/cookie-policy/",
+    "Файлы cookie"
+   ],
+   [
+    "/ru/terms-and-conditions/",
+    "Условия использования"
+   ]
+  ]
+ ]
+] as const;
+---
+<details id="site-map" class="wrap" data-no-translate>
+ <summary>Карта сайта</summary>
+ <nav aria-label="Карта сайта">{sections.map(([title,items])=><div><h3>{title}</h3>{items.map(([href,label])=><a href={href}>{label} ↗</a>)}</div>)}</nav>
+</details>
+<script>
+ function revealMap(){
+  const map=document.querySelector<HTMLDetailsElement>('#site-map');
+  if(map && location.hash==='#site-map'){map.open=true;map.scrollIntoView()}
+ }
+ revealMap();window.addEventListener('hashchange',revealMap)
+</script>
+<style>
+#site-map{scroll-margin-top:96px;padding-block:3rem}
+summary{cursor:pointer;font-weight:700;font-size:clamp(26px,3vw,42px)}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:2rem;margin-top:2rem}
+nav div{border-top:1px solid #b2cde2;padding-block:1rem}
+nav h3{margin-bottom:1rem;font-size:22px}
+nav a{display:block;padding:.35rem 0}nav a:hover{text-decoration:underline}
+</style>

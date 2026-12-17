@@ -1,0 +1,100 @@
+---
+import {destination} from "@/ru/destination";
+import { responsiveEvidence } from "@/data/service-evidence-images";
+import type { Locale } from "@/data/i18n";
+
+const { locale } = Astro.props as { locale: Locale };
+const project = destination("/cases/content-systems/pdfka-document-studio/", locale);
+const copy = {
+  ru: {
+    label: "PDFKA · согласование документа", waiting: "Ожидает проверки",
+    approved: "Страница принята", changes: "Нужны исправления",
+    approve: "Принять", revise: "На исправление",
+    image: "Рабочий экран PDFKA с постраничной проверкой тестового документа",
+    detail: "Примите страницу или верните её автору. В демонстрации изменится статус, а сам файл останется прежним.",
+    link: "Открыть редактор презентаций SayToSlides"
+  },
+  ro: {
+    label: "PDFKA — exemplu de verificare a unei pagini", waiting: "Așteaptă verificarea",
+    approved: "Pagina a fost aprobată", changes: "Sunt necesare corecturi",
+    approve: "Aprobă", revise: "Cere corecturi",
+    image: "Ecranul PDFKA cu verificarea paginilor unui document de test",
+    detail: "În PDFKA, starea se salvează pentru fiecare pagină și se păstrează la regenerarea PDF-ului.",
+    link: "Proiectul PDFKA"
+  },
+  en: {
+    label: "PDFKA page review demo", waiting: "Awaiting review",
+    approved: "Page approved", changes: "Changes requested",
+    approve: "Approve", revise: "Request changes",
+    image: "PDFKA's page-by-page review screen with a test document",
+    detail: "In PDFKA, each page has its own review status, which survives rebuilding the PDF.",
+    link: "PDFKA case study"
+  }
+}[locale];
+---
+
+<figure class="review-workbench" data-document-review>
+  <a class="review-workbench__capture" href={project}>
+    <img src="/images/cases/pdfka-page-review.jpg" {...responsiveEvidence("/images/cases/pdfka-page-review.jpg", "hero")} width="1600" height="1200" alt={copy.image} fetchpriority="high" decoding="sync" />
+  </a>
+  <div class="review-workbench__controls" data-review-controls hidden>
+    <p class="review-workbench__title">{copy.label}</p>
+    <p class="review-workbench__status" data-review-status role="status">{copy.waiting}</p>
+    <div class="review-workbench__buttons">
+      <button type="button" data-review-state="approved" data-review-message={copy.approved}>{copy.approve}</button>
+      <button type="button" data-review-state="changes" data-review-message={copy.changes}>{copy.revise}</button>
+    </div>
+  </div>
+  <figcaption>
+    <p>{copy.detail}</p>
+    <a href={project}>{copy.link} <span aria-hidden="true">↗</span></a>
+  </figcaption>
+</figure>
+
+<script>
+  for (const preview of document.querySelectorAll("[data-document-review]")) {
+    const controls = preview.querySelector<HTMLElement>("[data-review-controls]");
+    const status = preview.querySelector<HTMLElement>("[data-review-status]");
+    if (!controls || !status) continue;
+    controls.hidden = false;
+    for (const button of controls.querySelectorAll<HTMLButtonElement>("[data-review-state]")) {
+      button.addEventListener("click", () => {
+        status.textContent = button.dataset.reviewMessage ?? "";
+        status.dataset.state = button.dataset.reviewState;
+      });
+    }
+  }
+</script>
+
+<style>
+  .review-workbench {
+    margin: 0;
+    min-width: 0;
+    padding: clamp(12px, 2.1vw, 22px);
+    border: 1px solid #a1b5c5;
+    border-radius: 19px;
+    background: linear-gradient(145deg, #f7fbff, #d9e8f2);
+    box-shadow: 0 25px 55px -38px #173d5eaa;
+    color: #193855;
+  }
+  .review-workbench__capture { display: block; border-radius: 11px; overflow: hidden; border: 1px solid #a1b5c5; }
+  .review-workbench__capture img { display: block; width: 100%; height: auto; aspect-ratio: 2.2 / 1; object-fit: cover; object-position: center 25%; }
+  .review-workbench__controls { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 7px 13px; margin-top: 12px; padding: 13px; border: 1px solid #b7ccdd; border-radius: 10px; background: #f9fcff; }
+  .review-workbench__controls[hidden] { display: none; }
+  .review-workbench__title { margin: 0; color: #152e4a; font-weight: 750; }
+  .review-workbench__status { grid-column: 1; margin: 0; color: #395875; font-size: .87rem; }
+  .review-workbench__status[data-state="approved"] { color: #175335; }
+  .review-workbench__status[data-state="changes"] { color: #803612; }
+  .review-workbench__buttons { display: flex; grid-column: 2; grid-row: 1 / span 2; flex-wrap: wrap; gap: 7px; }
+  .review-workbench button { min-height: 44px; padding: 5px 11px; border: 1px solid #698caa; border-radius: 8px; background: #fff; color: #20486d; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+  .review-workbench button:first-child { background: #175033; border-color: #175033; color: #fff; }
+  .review-workbench button:hover { outline: 1px solid #234b70; outline-offset: 1px; }
+  .review-workbench :is(a,button):focus-visible { outline: 2px solid #234b70; outline-offset: 3px; }
+  .review-workbench figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 10px; font-size: .88rem; }
+  .review-workbench figcaption p { flex: 1 1 260px; margin: 0; color: #385773; }
+  .review-workbench figcaption a { color: #124989; font-weight: 750; }
+  @media (max-width: 1100px) and (min-width: 791px), (max-width: 540px) {
+    .review-workbench__controls { grid-template-columns: 1fr; }
+    .review-workbench__buttons { grid-column: 1; grid-row: auto; }
+  }
+</style>

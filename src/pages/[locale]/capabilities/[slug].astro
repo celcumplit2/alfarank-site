@@ -1,4 +1,6 @@
 ---
+import { directions, context } from "@/ru/directions";
+import NewPage from "@/components/ServiceLanding.astro";
 import CapabilityPage from "@/pages/capabilities/[slug].astro";
 import { getCapabilities, translatedLocales } from "@/data/i18n";
 
@@ -14,4 +16,4 @@ export function getStaticPaths() {
 const { locale, item } = Astro.props;
 ---
 
-<CapabilityPage locale={locale} item={item} />
+{locale==="ru" && directions.some(g=>g.service.slug===item.slug) ? <NewPage locale="ru" slug={item.slug} /> : <CapabilityPage locale={locale} item={item} />}

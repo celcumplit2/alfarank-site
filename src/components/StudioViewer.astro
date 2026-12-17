@@ -1,0 +1,54 @@
+---
+import { localizePath, type Locale } from "@/data/i18n";
+import { studio } from "@/data/studio";
+interface Props { locale: Locale; furniture: boolean }
+const {locale,furniture}=Astro.props;
+const c=studio[locale];
+---
+        <div class="viewer" data-studio data-initial="0" data-labels={JSON.stringify(c.labels)} id={locale==="ru"&&furniture?"sofa-view":"demo"}>
+          {!furniture && <div class="tabs" role="group" aria-label={c.nav[3]}>{c.tabs.map((label,i)=><button type="button" data-kind aria-pressed={i===0?"true":"false"}>{label}</button>)}</div>}
+          <div data-view>
+            <canvas tabindex="0" aria-label={c.nav[4]}></canvas>
+            <button type="button" data-reset-view aria-label={c.nav[5]} title={c.nav[5]}>↺</button>
+            <p class="fallback" hidden>{c.nav[8]}</p>
+          </div>
+          <p class="hint">{c.nav[4]}</p>
+          <div class="variants">{c.labels[0].slice(0,3).map(label=><button type="button" data-variant>{label}</button>)}<button type="button" data-extra>{c.nav[6]}</button></div>
+          <output></output>
+          <small>{furniture?c.furnitureNote:c.nav[7]}</small>
+        </div>
+<script>
+  const root=document.querySelector<HTMLElement>("[data-studio]");
+  if(root) {
+    import("@/scripts/studio.js").then(({mount})=>mount(root)).catch(()=>{
+      root.querySelector<HTMLElement>(".fallback")!.hidden=false;
+      root.querySelectorAll<HTMLElement>("canvas,button,.hint").forEach(el=>el.hidden=true);
+    });
+  }
+</script>
+<style>
+  .viewer { min-width:0; text-align:center; padding:16px; background:#ffffff87; border:1px solid white; border-radius:24px; box-shadow:0 25px 50px #285c9414 }
+  [data-view] { position:relative; height:clamp(260px,30vw,420px); display:grid; place-items:center }
+  canvas { position:absolute; inset:0; width:100%; height:100%; cursor:grab; touch-action:pan-y }
+  canvas:active { cursor:grabbing }
+  .tabs,.variants { display:flex; flex-wrap:wrap; justify-content:center; gap:6px }
+  .viewer button { display:inline-flex; align-items:center; justify-content:center; padding:8px 12px; min-height:42px; background:white; border:1px solid #c7dbed; border-radius:10px; font-size:14px; font-weight:650; color:#17385f; cursor:pointer }
+  .viewer button:hover { border-color:#164dc3 }
+  .viewer button[aria-pressed=true] { color:white; background:#164dc3; border-color:#164dc3 }
+  .viewer [data-reset-view] { position:absolute; right:0; top:12px; font-size:24px; line-height:1 }
+  .viewer[data-scene="0"] [data-variant]::before { content:""; width:13px; height:13px; border:1px solid #fffd; border-radius:50%; margin-right:6px; background:#087d80 }
+  .viewer[data-scene="0"] [data-variant]:nth-child(2)::before { background:#d56035 }
+  .viewer[data-scene="0"] [data-variant]:nth-child(3)::before { background:#3d57bc }
+  .viewer .hint,.viewer small { display:block; color:#49647e; font-size:13px; line-height:1.45 }
+  .viewer .hint { margin-bottom:12px }
+  output { display:block; margin:12px 0 4px; font-weight:700; font-size:15px }
+  @media(max-width:980px){
+    [data-view] { height:clamp(230px,60vw,410px) }
+  }
+  @media(max-width:660px){
+    .viewer { padding:10px }
+    .viewer button { padding:8px; font-size:13px }
+    .tabs { display:grid; grid-template-columns:1fr 1fr }
+    .viewer [data-reset-view] { font-size:20px; width:42px; top:4px }
+}
+</style>

@@ -1,0 +1,106 @@
+---
+import {destination} from "@/ru/destination";
+import { responsiveEvidence } from "@/data/service-evidence-images";
+import indexableCases from "@/data/indexable-cases.json";
+import { livePortfolioCaptures } from "@/data/portfolio-visuals";
+import type { Locale } from "@/data/i18n";
+
+type Props = { locale: Locale; routes: readonly (keyof typeof indexableCases)[] };
+const { locale, routes } = Astro.props;
+const ruCases:Record<string,{title:string;summary:string}> = {
+      "/cases/content-systems/pdfka-document-studio/": {title:"SayToSlides и PDFKA",summary:"Когда меняется цена одного товара, достаточно исправить один слайд. Сравните исправленную страницу с исходной перед выпуском презентации."},
+      "/cases/content-systems/bella-desktop/": {title:"Bella Desktop",summary:"Проверьте, помещается ли длинное название товара на экране телефона. В редакторе можно изменить оформление страницы до публикации."},
+      "/cases/figma-design/fido/": {title:"FIDO",summary:"Если предложение нужно опубликовать на сайте, посмотрите, как перенести из Figma текст, изображения и форму запроса в готовую страницу."},
+      "/cases/workflow-systems/real-estate-crm/":{title:"CRM для недвижимости",summary:"Агент выбирает объект, связывает его с запросом покупателя и назначает показ. Проверьте, где хранится история переговоров."},
+    };
+const caseLink = { ru: "Посмотреть проект", ro: "Vezi proiectul", en: "Read the case study" }[locale];
+---
+
+<ul class:list={["service-projects", { "service-projects--single": routes.length === 1 }]} data-service-projects>
+  {routes.map((route) => {
+    const project = indexableCases[route];
+    const copy = locale==="ru" ? (ruCases[route]??project[locale]) : project[locale];
+    const capture = route === "/cases/commerce-systems/mobila-moldova/" ? livePortfolioCaptures["mobila-moldova"] : undefined;
+    return (
+      <li>
+        <a href={destination(route, locale)}>
+          <img src={capture?.src ?? project.image} {...responsiveEvidence(capture?.src ?? project.image, "gallery")} width={capture?.width} height={capture?.height} alt={project[locale].alt} loading="lazy" decoding="async" />
+          <div>
+            <h3>{copy.title}</h3>
+            <p>{copy.summary}</p>
+            <span class="service-projects__case-link">{locale==="ru"&&destination(route,locale).startsWith("/ru/programs/")?"Открыть программу":caseLink} <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .service-projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .service-projects a {
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid #d6e4f2;
+    border-radius: 12px;
+    background: #fff;
+    color: #102a4c;
+    text-decoration: none;
+  }
+
+  .service-projects a:is(:hover, :focus-visible) {
+    border-color: #3377cf;
+    outline-offset: 3px;
+  }
+
+  .service-projects img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #eaf3fc;
+  }
+
+  .service-projects a > div {
+    padding: 17px 20px 21px;
+  }
+
+  .service-projects a h3 {
+    margin: 0 0 8px;
+    font-size: clamp(18px, 2vw, 22px);
+    line-height: 1.2;
+  }
+
+  .service-projects a p {
+    margin: 0;
+    color: #405e7e;
+    line-height: 1.5;
+  }
+
+  .service-projects__case-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: #124b90;
+    font-weight: 750;
+  }
+
+  @media (min-width: 760px) {
+    .service-projects--single a {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .82fr);
+      align-items: center;
+    }
+
+    .service-projects--single a > div { padding: clamp(22px, 4vw, 57px); }
+  }
+</style>

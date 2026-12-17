@@ -1,0 +1,132 @@
+---
+import { responsiveEvidence } from "@/data/service-evidence-images";
+import { localizePath } from "@/data/i18n";
+import type { Locale } from "@/data/i18n";
+import indexableCases from "@/data/indexable-cases.json";
+
+const { locale } = Astro.props as { locale: Locale };
+const route = "/cases/wp-plugins/checontai-content-checker/";
+const project = indexableCases[route];
+const copy = {
+  ru: {
+    title: "ChecontAI в редакторе WordPress",
+    steps: [
+      ["Сохранение", "Когда автор сохраняет черновик, ChecontAI анализирует его на самом сайте. Текст остаётся в WordPress."],
+      ["Разбор примеров", "Откройте вкладку с примерами и прочитайте отмеченную фразу вместе с соседними предложениями. Так проще отличить лишний повтор от нужного термина."],
+      ["Отметка о проверке", "Редактор решает, какие фразы исправить, и отмечает статью как проверенную. Публикация остаётся отдельным действием."]
+    ],
+    discuss: "Обсудить проверку в WordPress",
+    topic: "Редакционная проверка в WordPress",
+    caseLink: "Сравнить текст до и после",
+    directoryLink: "Плагин на WordPress.org"
+  },
+  ro: {
+    title: "ChecontAI în editorul WordPress",
+    steps: [
+      ["Salvare", "La salvarea articolului, modulul calculează scorul editorial direct pe site. Textul rămâne în WordPress."],
+      ["Analiza exemplelor", "Editorul deschide fila cu exemple și sare la fragmentul evidențiat pentru a-l citi în context."],
+      ["Confirmarea verificării", "După lectură, editorul marchează articolul ca verificat. Marcajul consemnează verificarea editorială."]
+    ],
+    discuss: "Discută verificarea în WordPress",
+    topic: "Verificare editorială în WordPress",
+    caseLink: "Vezi proiectul",
+    directoryLink: "Modulul pe WordPress.org"
+  },
+  en: {
+    title: "ChecontAI in the WordPress editor",
+    steps: [
+      ["Save the post", "The plugin calculates an editorial score when a post is saved. The text stays within the WordPress site."],
+      ["Inspect an example", "The editor opens the Evidence tab and jumps to a highlighted passage to read it in context."],
+      ["Record the review", "After reading the post, the editor marks it as reviewed. The mark records that a human reviewed the post."]
+    ],
+    discuss: "Discuss a WordPress review workflow",
+    topic: "Editorial review in WordPress",
+    caseLink: "Read the case study",
+    directoryLink: "Plugin on WordPress.org"
+  }
+}[locale];
+const caseUrl = localizePath(route, locale);
+---
+
+<figure class="plugin-preview" data-plugin-preview>
+  <figcaption>{copy.title}</figcaption>
+  <a href={caseUrl} class="plugin-preview__capture">
+    <img src={project.image} {...responsiveEvidence(project.image, "hero")} width={project.imageWidth} height={project.imageHeight} alt={project[locale].alt} fetchpriority="high" decoding="sync" />
+  </a>
+  <ol class="plugin-preview__flow">
+    {copy.steps.map(([title, description], index) => (
+      <li>
+        <details name="plugin-review-step" open={index === 0}>
+          <summary><span class="plugin-preview__number" aria-hidden="true">{index + 1}</span>{title}</summary>
+          <p>{description}</p>
+        </details>
+      </li>
+    ))}
+  </ol>
+  <a class="plugin-preview__request" href="#service-request" data-service-topic={copy.topic}>
+    {copy.discuss} <span aria-hidden="true">→</span>
+  </a>
+  <div class="plugin-preview__links">
+    <a href={caseUrl}>{copy.caseLink} <span aria-hidden="true">↗</span></a>
+    <a href={project.product}>{copy.directoryLink} <span aria-hidden="true">↗</span></a>
+  </div>
+</figure>
+
+<style>
+  .plugin-preview {
+    min-width: 0;
+    margin: 0;
+    padding: clamp(13px, 2.1vw, 23px);
+    border: 1px solid #6b5d9b;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #141125d9, #151335b3), url('/images/theme/service-wordpress-stage.webp') center / cover, #211f42;
+    color: #f4f0ff;
+    box-shadow: 0 24px 55px -37px #30235ac4;
+  }
+  .plugin-preview figcaption { font-weight: 750; margin-bottom: 10px; }
+  .plugin-preview__capture { display: block; overflow: hidden; border: 1px solid #aba4ce; border-radius: 10px; }
+  .plugin-preview__capture img { display: block; width: 100%; height: auto; aspect-ratio: 2.1 / 1; object-fit: cover; object-position: center 32%; }
+  .plugin-preview__flow { display: grid; gap: 4px; margin: 10px 0; list-style: none; padding: 0; }
+  .plugin-preview__flow details { border-top: 1px solid #a296d280; }
+  .plugin-preview__flow summary {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    cursor: pointer;
+    font-size: .92rem;
+    font-weight: 750;
+    list-style: none;
+  }
+  .plugin-preview__flow summary::-webkit-details-marker { display: none; }
+  .plugin-preview__flow summary::after { margin-inline-start: auto; padding-inline: 8px; content: "+" / ""; color: #ddd0fc; }
+  .plugin-preview__flow details[open] summary::after { content: "−" / ""; }
+  .plugin-preview__number {
+    display: grid;
+    place-items: center;
+    flex: 0 0 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: #42356a;
+    color: #f4eeff;
+    font-size: .77rem;
+  }
+  .plugin-preview__flow details[open] .plugin-preview__number { background: #ded1ff; color: #231b42; }
+  .plugin-preview__flow p { margin: 0; padding: 0 10px 8px 33px; color: #e3dafa; line-height: 1.45; font-size: .9rem; }
+  .plugin-preview__request {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 7px 12px;
+    border-radius: 7px;
+    background: #e6ddff;
+    color: #211944;
+    font-size: .92rem;
+    font-weight: 750;
+  }
+  .plugin-preview__request:hover { background: #f4efff; }
+  .plugin-preview__links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 18px; }
+  .plugin-preview__links a { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; color: #e2d9ff; font-size: .9rem; font-weight: 750; }
+  .plugin-preview :is(a, summary):focus-visible { outline: 2px solid #f2e7ff; outline-offset: 3px; }
+</style>
