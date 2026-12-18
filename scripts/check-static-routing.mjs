@@ -14,7 +14,10 @@ assert.deepEqual(config,JSON.parse(read("public/_routes.json")));
 for(const path of ["/","/index.html","/drone-universe/","/game.js","/api/start-project","/api/private-access","/api/sales/session","/api/sales/export","/api/saltedge/runtime"]) {
   assert(invokes(path),path);
 }
-let total=0;
+const workPaths = Object.keys(JSON.parse(read("src/ru/works/summaries.json"))).map(slug=>"/ru/cases/works/"+slug+"/");
+if(workPaths.length!==36) throw Error("Expected 36 Russian works");
+for(const path of workPaths){assert(existsSync("dist"+path+"index.html"),path);assert(!invokes(path),path)}
+let total=workPaths.length;
 for(const prefix of ["","/ro","/ru"]){
   for(const source of pages){
     const path=prefix+source.slice(3);

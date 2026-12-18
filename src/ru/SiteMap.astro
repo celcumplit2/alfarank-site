@@ -12,7 +12,7 @@ const sections=[
 ---
 <details id="site-map" class="wrap" data-no-translate>
  <summary>Карта сайта</summary>
- <nav aria-label="Карта сайта">{sections.map(([title,items])=><div><h3>{title}</h3>{items.map(([href,label])=><a href={href}>{label} ↗</a>)}</div>)}</nav>
+ <nav aria-label="Карта сайта">{sections.map(([title,items])=><div><h3>{title}</h3>{items.map(([href,label])=><a data-ru-only={href.startsWith("/ru/cases/works/")||undefined} href={href}>{label} ↗</a>)}</div>)}</nav>
 </details>
 <script>
  function revealMap(){

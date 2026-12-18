@@ -14,21 +14,21 @@ import ProductLeadForm from '@/components/ProductLeadForm.astro';
 import SiteFooterBand from '@/components/SiteFooterBand.astro';
 import {portfolioIllustrations} from '@/data/portfolio-visuals';
 import {directions} from '@/ru/directions';
-import {previewWorks,workUrl,type Work} from '@/ru/works/catalog';
+import {publishedWorks,workUrl,type Work} from '@/ru/works/catalog';
 import Example from '@/ru/works/Example.astro';
 import '@/styles/product-landing.css';
 import '@/ru/works/work.css';
 import '@/ru/works/editorial.css';
 import '@/ru/works/interfaces.css';
 export function getStaticPaths(){
- return previewWorks.map(work=>({params:{slug:work.slug},props:{work}}));
+ return publishedWorks.map(work=>({params:{slug:work.slug},props:{work}}));
 }
 const {work:w}=Astro.props as {work:Work};
 const stories={...part1,...part2,...part3,...part4};
 const story=stories[w.slug as keyof typeof stories];
 const pages=import.meta.glob('@/ru/works/copy/*.json',{eager:true,import:'default'}) as Record<string,typeof import('@/ru/works/copy/trm.json')>;
 const copy=pages['/src/ru/works/copy/'+w.slug+'.json'];
-const related=copy.links.map(slug=>previewWorks.find(p=>p.slug===slug)!);
+const related=copy.links.map(slug=>publishedWorks.find(p=>p.slug===slug)!);
 const site=Astro.site??new URL('https://alfarank.com/');
 const url=new URL(workUrl(w.slug),site).href;
 const structured=[

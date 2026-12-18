@@ -9,6 +9,9 @@ const indexedCaseRoutes = new Set(Object.keys(indexedCases).flatMap((route) => [
 const studioRoutes = ["", "/ru", "/ro"].flatMap(prefix => [prefix + "/3d/", prefix + "/3d/furniture/"]);
 const programs = JSON.parse(await readFile(new URL("../src/data/program-pages.json", import.meta.url), "utf8"));
 const programRoutes = new Set(programs.map(item => item.href));
+const workPaths = Object.keys(JSON.parse(await readFile("src/ru/works/summaries.json","utf8"))).map(slug=>"/ru/cases/works/"+slug+"/");
+if(workPaths.length!==36) throw Error("Expected 36 Russian works");
+for(const path of workPaths) programRoutes.add(path);
 const expectedIndexablePages = programRoutes.size + 180 + studioRoutes.length + indexedCaseRoutes.size;
 
 async function listHtmlFiles(directory) {
@@ -103,7 +106,7 @@ for (const route of requiredIndexable) {
 }
 
 for (const pattern of requiredNoindexPatterns) {
-  const matching = pages.filter((page) => pattern.test(page.route) && !indexedCaseRoutes.has(page.route));
+  const matching = pages.filter((page) => pattern.test(page.route) && !indexedCaseRoutes.has(page.route) && !workPaths.includes(page.route));
   if (matching.length === 0) failures.push(`No pages matched expected noindex pattern: ${pattern}`);
   const incorrectlyIndexable = matching.filter((page) => !page.robots.includes("noindex"));
   if (incorrectlyIndexable.length > 0) {

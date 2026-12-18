@@ -1,4 +1,4 @@
-import {previewWorks,workUrl} from "./works/catalog";
+import {publishedWorks,workUrl} from "./works/catalog";
 import merged from "./merged.json";
 import { commercialServices } from "@/data/services";
 import { portfolioProjects, getPortfolioEvidence } from "@/data/portfolio-projects";
@@ -50,7 +50,7 @@ const examples=Object.entries(cards).map(([key,[need,name,description,type,actio
  return {key,need,name,description,type,action,href,tryHref:href.includes('#')?href:target.startsWith('/')?target:href+target,interactive:target.startsWith('#'),detail:product&&story?'/ru'+story.route:undefined,tech:[...new Set(tech)],group:directions.find(g=>g.ids.includes(key)&&!(key==='furniphotocad'&&g.order===2))!,art:story?.art};
 });
 import summaries from "./works/summaries.json";
-const additions=previewWorks.map(w=>{
+const additions=publishedWorks.map(w=>{
  const summary=summaries[w.slug as keyof typeof summaries];
  const href=workUrl(w.slug), group=directions[w.group-1],key='work-'+w.slug;
  return {key,need:summary.need,name:w.name,description:summary.description,type:w.type,action:w.action,href,tryHref:href+"#demo",interactive:true,group,tech:[],detail:undefined,art:undefined};

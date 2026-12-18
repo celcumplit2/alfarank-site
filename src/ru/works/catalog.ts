@@ -67,5 +67,5 @@ export const works:Work[] = [
  ask:'Что покупателю трудно выбрать без консультации?',placeholder:'Продаём столы в разных размерах. Стоимость доставки зависит от города, сборку можно заказать отдельно.'
  }
 ];
-export const previewWorks = import.meta.env.DEV || import.meta.env.ALFA_RU_WORKS === "1" ? works : [];
+export const publishedWorks = works;
 export const workUrl=(slug:string)=>'/ru/cases/works/'+slug+'/';

@@ -1,3 +1,4 @@
+import summaries from "@/ru/works/summaries.json";
 import retained from "@/ru/retained.json";
 
 const origin = "https://alfarank.com";
@@ -11,6 +12,7 @@ export function GET() {
     ).join("\n");
     return languages.map(lang=>"  <url>\n    <loc>"+url(path,lang)+"</loc>\n"+alternates+"\n  </url>");
   });
+  for (const slug of Object.keys(summaries)) entries.push("  <url><loc>"+origin+"/ru/cases/works/"+slug+"/</loc></url>");
   const xml = '<?xml version="1.0" encoding="UTF-8"?>\n'+
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+
     entries.join("\n")+'\n</urlset>';

@@ -123,11 +123,15 @@ for (const pathname of [
   const approvedCases = JSON.parse(await readFile(new URL("../src/data/indexable-cases.json", import.meta.url), "utf8"));
   const retained = JSON.parse(await readFile(new URL("../src/ru/retained.json", import.meta.url), "utf8"));
   const approvedCasePaths = new Set(Object.keys(approvedCases).flatMap((route) => [route, "/ro" + route, "/ru" + route]).filter(path => retained.includes("/ru"+path.replace(/^\/(ro|ru)\//,"/"))));
+const workPaths = Object.keys(JSON.parse(await readFile(new URL("../src/ru/works/summaries.json",import.meta.url),"utf8"))).map(slug=>"/ru/cases/works/"+slug+"/");
+if(workPaths.length!==36) throw Error("Expected 36 Russian works");
+  for(const path of workPaths)approvedCasePaths.add(path);
   const paths = urls.map((url) => new URL(url).pathname);
   const expectedPaths = retained.filter(path=>!path.endsWith("/thank-you/")).flatMap(path=>[path,path.slice(3),"/ro"+path.slice(3)]);
-  check("All three public languages have the approved sitemap", paths.length===105 && expectedPaths.every(path=>paths.includes(path)));
+  expectedPaths.push(...workPaths);
+  check("All three public languages have the approved sitemap", paths.length===141 && expectedPaths.every(path=>paths.includes(path)));
   const ruPaths = paths.filter(path => path.startsWith("/ru/"));
-  check("Russian sitemap matches the approved public pages", retained.length === 36 && ruPaths.length === 35 && ruPaths.every(path => retained.includes(path) && path !== "/ru/start-project/thank-you/"));
+  check("Russian sitemap matches the approved public pages", retained.length === 36 && ruPaths.length === 71 && ruPaths.every(path => (retained.includes(path)||workPaths.includes(path)) && path !== "/ru/start-project/thank-you/"));
   const caseDetailPaths = paths.filter((route) => /^\/cases\/[^/]+\/[^/]+\/$/.test(route.replace(/^\/(ro|ru)/, "")));
   const unapprovedCases = caseDetailPaths.filter((route) => !approvedCasePaths.has(route));
   const missingCases = [...approvedCasePaths].filter((route) => !caseDetailPaths.includes(route));

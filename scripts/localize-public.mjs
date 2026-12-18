@@ -64,6 +64,7 @@ function render(html, source, lang) {
     return value.replace(key, () => result);
   };
   const local = value => value.replace(/^(https:\/\/alfarank\.com)?\/ru\//, (_,host) => (host || "") + pathFor("/ru/",lang));
+  if (lang!=="ru" && source==="/ru/cases/") html=html.replace(/Все проекты \(\d+\) ↓/g,"Все проекты (17) ↓");
   const tree = parse(html, {scriptingEnabled:false});
   function visit(n) {
     const attr = key => n.attrs?.find(a=>a.name===key)?.value;
@@ -115,6 +116,7 @@ function render(html, source, lang) {
       }
       a.value=t(a.value);
     }
+    if (lang!=="ru" && n.childNodes) n.childNodes=n.childNodes.filter(child=>!child.attrs?.some(a=>a.name==="data-ru-only"));
     for(const child of n.childNodes||[]) visit(child);
     if (n.content) visit(n.content);
   }
