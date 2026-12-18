@@ -12,7 +12,7 @@ import "@/styles/product-landing.css";
 <aside id="channels"><h2>Написать напрямую</h2><ContactChannels locale="ru"/>{!import.meta.env.PUBLIC_CONTACT_EMAIL&&<a href="mailto:andrei@alfarank.com">andrei@alfarank.com ↗</a>}<p>Можно прислать ссылку на пример работы и указать, какая часть нужна вам.</p></aside></div>
 <ProductLeadForm locale="ru" offer="project-brief" projectType="Разработка" product="Проект AlfaRank" requestTitle="Обсудить" commentPlaceholder="Сейчас заказы собираем из трёх чатов. Хотим видеть их в одном месте." submitLabel="Отправить задачу">
 <label>Тема обращения<input id="topic" maxlength="180" value="Обсудить проект" list="topics"/></label>
-<datalist id="topics">{directions.map(d=><option value={d.title} data-area={d.id}/>)}{projects.map(p=><option data-ru-only={p.key.startsWith("work-")||undefined} value={p.name} data-work={p.key}/>)}</datalist>
+<datalist id="topics">{directions.map(d=><option value={d.title} data-area={d.id}/>)}{projects.map(p=><option value={p.name} data-work={p.key}/>)}</datalist>
 </ProductLeadForm></section>
 </Layout>
 <script>

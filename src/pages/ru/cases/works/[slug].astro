@@ -40,7 +40,7 @@ const studio=designs[w.slug];
 const illustration=studio?undefined:w.asset?{image:media(w.asset),alt:w.name}:portfolioIllustrations[w.art as keyof typeof portfolioIllustrations];
 const primary={href:'#demo',label:w.action},secondary={href:'#contact',label:'Обсудить проект'};
 ---
-<Layout locale="ru" title={copy.title+" | AlfaRank"} description={copy.desc} structuredData={structured} image={studio?media(photo(studio[1])).src:w.cover??w.image??illustration?.image.src} bodyClass="product-page" headerTheme="light" fullWidth alternateLocales={['ru']}>
+<Layout locale="ru" title={copy.title+" | AlfaRank"} description={copy.desc} structuredData={structured} image={studio?media(photo(studio[1])).src:w.cover??w.image??illustration?.image.src} bodyClass="product-page" headerTheme="light" fullWidth>
 <article class="ru-work" data-project={w.slug} data-line={w.group} data-no-translate>
 
 {illustration?<ProductHero eyebrow={w.name} headline={copy.heading[0]} headlineEnd={copy.heading[1]} description={w.lead} image={illustration.image} imageAlt={illustration.alt} primary={primary} secondary={secondary}/>:

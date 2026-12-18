@@ -11,8 +11,8 @@ const programs = JSON.parse(await readFile(new URL("../src/data/program-pages.js
 const programRoutes = new Set(programs.map(item => item.href));
 const workPaths = Object.keys(JSON.parse(await readFile("src/ru/works/summaries.json","utf8"))).map(slug=>"/ru/cases/works/"+slug+"/");
 if(workPaths.length!==36) throw Error("Expected 36 Russian works");
-for(const path of workPaths) programRoutes.add(path);
-const expectedIndexablePages = programRoutes.size + 180 + studioRoutes.length + indexedCaseRoutes.size;
+
+const expectedIndexablePages = programRoutes.size + workPaths.length + 180 + studioRoutes.length + indexedCaseRoutes.size;
 
 async function listHtmlFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -79,7 +79,7 @@ const pages = await Promise.all(files.map(async (file) => {
 }));
 const indexable = pages.filter((page) => !page.robots.includes("noindex"));
 
-const requiredIndexable = ["/", "/cases/", "/ru/alfa-pulse/", ...studioRoutes, ...indexedCaseRoutes, ...programRoutes];
+const requiredIndexable = ["/", "/cases/", "/ru/alfa-pulse/", ...studioRoutes, ...workPaths, ...indexedCaseRoutes, ...programRoutes];
 const requiredNoindexPatterns = [
   /^\/cases\/[^/]+\/[^/]+\/$/,
   /^\/(?:ro|ru)\/cases\/[^/]+\/[^/]+\/$/

@@ -125,11 +125,12 @@ for (const pathname of [
   const approvedCasePaths = new Set(Object.keys(approvedCases).flatMap((route) => [route, "/ro" + route, "/ru" + route]).filter(path => retained.includes("/ru"+path.replace(/^\/(ro|ru)\//,"/"))));
 const workPaths = Object.keys(JSON.parse(await readFile(new URL("../src/ru/works/summaries.json",import.meta.url),"utf8"))).map(slug=>"/ru/cases/works/"+slug+"/");
 if(workPaths.length!==36) throw Error("Expected 36 Russian works");
-  for(const path of workPaths)approvedCasePaths.add(path);
+  const translatedWorks=workPaths.flatMap(path=>[path,path.slice(3),"/ro"+path.slice(3)]);
+  for(const path of translatedWorks)approvedCasePaths.add(path);
   const paths = urls.map((url) => new URL(url).pathname);
   const expectedPaths = retained.filter(path=>!path.endsWith("/thank-you/")).flatMap(path=>[path,path.slice(3),"/ro"+path.slice(3)]);
-  expectedPaths.push(...workPaths);
-  check("All three public languages have the approved sitemap", paths.length===141 && expectedPaths.every(path=>paths.includes(path)));
+  expectedPaths.push(...translatedWorks);
+  check("All three public languages have the approved sitemap", paths.length===213 && expectedPaths.every(path=>paths.includes(path)));
   const ruPaths = paths.filter(path => path.startsWith("/ru/"));
   check("Russian sitemap matches the approved public pages", retained.length === 36 && ruPaths.length === 71 && ruPaths.every(path => (retained.includes(path)||workPaths.includes(path)) && path !== "/ru/start-project/thank-you/"));
   const caseDetailPaths = paths.filter((route) => /^\/cases\/[^/]+\/[^/]+\/$/.test(route.replace(/^\/(ro|ru)/, "")));

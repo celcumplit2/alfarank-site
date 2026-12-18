@@ -44,11 +44,16 @@ function demoAsset(src,lang,translate) {
 const read = path => readFileSync(path, "utf8");
 const copy = JSON.parse(read("src/data/public-copy.json"));
 const retained = JSON.parse(read("src/ru/retained.json"));
+const workCopy = JSON.parse(read("src/data/work-copy.json"));
+const workPaths = Object.keys(JSON.parse(read("src/ru/works/summaries.json"))).map(slug=>"/ru/cases/works/"+slug+"/");
+retained.push(...workPaths);
 const languages = { en:"English", ro:"Română", ru:"Русский" };
 const pathFor = (source, lang) => (lang === "en" ? "" : "/"+lang) + source.slice(3);
 const origin = "https://alfarank.com";
 
 function render(html, source, lang) {
+  const work=workPaths.includes(source);
+  const catalog=work||source==="/ru/cases/"||source==="/ru/start-project/";
   const missing = new Set();
   const t = value => {
     const key = value.trim();
@@ -56,7 +61,7 @@ function render(html, source, lang) {
       return {en:key,ro:"Solicitarea de proiect a fost primită | AlfaRank",ru:"Заявка на проект получена | AlfaRank"}[lang];
     }
     if (lang === "ru" || !/[а-яё]/i.test(key)) return value;
-    const result = copy[key]?.[lang === "en" ? 0 : 1];
+    const result = ((catalog && workCopy[key]) || copy[key] || workCopy[key])?.[lang === "en" ? 0 : 1];
     if (!result) {
       missing.add(key);
       return value;
@@ -64,7 +69,6 @@ function render(html, source, lang) {
     return value.replace(key, () => result);
   };
   const local = value => value.replace(/^(https:\/\/alfarank\.com)?\/ru\//, (_,host) => (host || "") + pathFor("/ru/",lang));
-  if (lang!=="ru" && source==="/ru/cases/") html=html.replace(/Все проекты \(\d+\) ↓/g,"Все проекты (17) ↓");
   const tree = parse(html, {scriptingEnabled:false});
   function visit(n) {
     const attr = key => n.attrs?.find(a=>a.name===key)?.value;
@@ -81,7 +85,7 @@ function render(html, source, lang) {
         content.value=content.value.replaceAll("Найдено проектов — ",lang==="en"?"Projects found — ":"Proiecte găsite — ")
           .replaceAll("Совпадений нет. Снимите один из фильтров.",lang==="en"?"No matches. Remove one of the filters.":"Niciun rezultat. Eliminați un filtru.");
       }
-      if (lang!=="ru" && (content.value.includes("[data-audit-verify]") || source.endsWith(".html") || (source==="/ru/programs/say-to-slides/" && content.value.includes("const briefs =")))) {
+      if (lang!=="ru" && ((work && attr("type")==="module") || content.value.includes("[data-audit-verify]") || source.endsWith(".html") || (source==="/ru/programs/say-to-slides/" && content.value.includes("const briefs =")))) {
         content.value=translateScript(content.value,t).replaceAll('lang="ru"','lang="'+lang+'"');
       }
       if (attr("type")==="application/ld+json" || attr("id")==="bella-compare-data" || attr("data-comparison-answers")!==undefined) {
@@ -114,9 +118,9 @@ function render(html, source, lang) {
           generated.set(a.value,true);
         }
       }
-      a.value=t(a.value);
+      if(work && a.name==="data-values") a.value=JSON.stringify(JSON.parse(a.value).map(t));
+      else a.value=t(a.value);
     }
-    if (lang!=="ru" && n.childNodes) n.childNodes=n.childNodes.filter(child=>!child.attrs?.some(a=>a.name==="data-ru-only"));
     for(const child of n.childNodes||[]) visit(child);
     if (n.content) visit(n.content);
   }
