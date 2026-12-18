@@ -49,9 +49,11 @@ const examples=Object.entries(cards).map(([key,[need,name,description,type,actio
  const href=(merged as Record<string,string>)[route]??route;
  return {key,need,name,description,type,action,href,tryHref:href.includes('#')?href:target.startsWith('/')?target:href+target,interactive:target.startsWith('#'),detail:product&&story?'/ru'+story.route:undefined,tech:[...new Set(tech)],group:directions.find(g=>g.ids.includes(key)&&!(key==='furniphotocad'&&g.order===2))!,art:story?.art};
 });
+import summaries from "./works/summaries.json";
 const additions=previewWorks.map(w=>{
+ const summary=summaries[w.slug as keyof typeof summaries];
  const href=workUrl(w.slug), group=directions[w.group-1],key='work-'+w.slug;
- return {key,need:w.title.join(" "),name:w.name,description:w.lead,type:w.type,action:w.action,href,tryHref:href+"#demo",interactive:true,group,tech:[],detail:undefined,art:undefined};
+ return {key,need:summary.need,name:w.name,description:summary.description,type:w.type,action:w.action,href,tryHref:href+"#demo",interactive:true,group,tech:[],detail:undefined,art:undefined};
 });
 export const projects=[...examples.filter(p=>!p.href.includes("#")),...additions];
 export const findProject=(key:string)=>examples.find(p=>p.key===key)??additions.find(p=>p.key===key)!;

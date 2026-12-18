@@ -1,9 +1,9 @@
 {
   "heading": [
-    "Публикация из WordPress",
+    "Автопостинг из WordPress",
     "в Telegram"
   ],
-  "title": "Анонсы статей WordPress в Telegram с MS SocialPush",
+  "title": "Автопостинг из WordPress в Telegram — MS SocialPush",
   "desc": "Соберите сообщение для Telegram из статьи WordPress. Сравните короткий и полный анонсы и разберите правила отправки после редакторской правки.",
   "links": [
     "blog-engine",
