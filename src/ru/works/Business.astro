@@ -1,4 +1,5 @@
 ---
+import TaskView from './TaskView.astro';
 import type {Work} from './catalog';
 const {work:w}=Astro.props as {work:Work};
 const groups:Record<string,{heading:string,filters:[string,string[]][],rows:[string,string,string,string][]}>={
@@ -6,9 +7,6 @@ const groups:Record<string,{heading:string,filters:[string,string[]][],rows:[str
  ['Рейс A · 17:40','7 ч 35 мин · бизнес-класс','Без пересадок','После 12:00'],
  ['Рейс B · 10:10','9 ч 15 мин · бизнес-класс','Через Дублин','До 12:00'],
  ['Рейс C · 11:30','7 ч 50 мин · бизнес-класс','Без пересадок','До 12:00']
- ]},
- 'trucker-finder':{heading:'Поиск по анкетам',filters:[['Полуприцеп',['Любой','Тент','Рефрижератор']],['Начало работы',['Любой день','Понедельник','Пятница']]],rows:[
- ['Алексей','Стаж 4 года · Чикаго','Тент','Понедельник'],['Марк','Стаж 7 лет · Чикаго','Рефрижератор','Пятница'],['Денис','Стаж 3 года · Чикаго','Рефрижератор','Понедельник'],['Сергей','Стаж 6 лет · Чикаго','Тент','Пятница']
  ]},
  'alfa-services':{heading:'Подбор специалиста',filters:[['Город',['Все города','Кишинёв','Бельцы']],['Помощь',['Все услуги','Подключение техники','Ремонт сантехники']]],rows:[
  ['Андрей · сегодня','Уточните, есть ли подвод воды.','Кишинёв','Подключение техники'],['Леонид · завтра','Укажите, где появилась течь.','Кишинёв','Ремонт сантехники'],['Антон · сегодня','Назовите модель стиральной машины.','Бельцы','Подключение техники'],['Игорь · завтра','Опишите неисправность смесителя.','Бельцы','Ремонт сантехники']
@@ -18,7 +16,7 @@ const data=groups[w.slug];
 ---
 {w.options&&<>
 <div class="selector"><strong>{w.name}</strong>{w.options.map(([label],i)=><button type="button" data-tab={i} aria-pressed={i===0}>{label}</button>)}</div>
-<div class="workspace" aria-live="polite">{w.options.map(([,title,text,status],i)=><div data-pane={i} hidden={i!==0}><small>{w.type} · {w.name}</small><h3>{title}</h3><p>{text}</p><output>{status}</output></div>)}</div>
+<div class="workspace" aria-live="polite">{w.options.map(([,title,text,status],i)=><div data-pane={i} hidden={i!==0}><TaskView slug={w.slug} index={i}/><h3>{title}</h3><p>{text}</p><output>{status}</output></div>)}</div>
 </>}
 {data&&<>
 <div class="selector"><strong>{data.heading}</strong>{data.filters.map(([label,options])=><label>{label}<select data-native-select data-criterion>{options.map((v,i)=><option value={i?v:''}>{v}</option>)}</select></label>)}</div>
@@ -55,6 +53,6 @@ for(const box of document.querySelectorAll<HTMLElement>('[data-workbench]')){
 .selector label{font-size:17px;font-weight:600;min-width:0;margin-bottom:12px;flex:1 1 145px}
 .selector select{display:block;width:100%;color:#12315c;border:1px solid #a9c6e5;background:white;border-radius:7px;font:inherit;margin-top:6px;padding:12px 8px}
 .result-row{padding-block:12px;border-top:1px solid #cadcec;display:grid;gap:3px}
-.result-row span{color:#185ab5;font-size:.9em}.workbench .workspace .result-row p{font-size:.86em;margin:0}
+.result-row span{color:#185ab5;font-size:.9em}:global(.workbench) .workspace .result-row p{font-size:.86em;margin:0}
 @media(min-width:761px){.selector label{flex:0 1 auto}}
 </style>

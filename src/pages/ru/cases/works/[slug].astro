@@ -1,5 +1,10 @@
 ---
-import Visual from '@/ru/works/Visual.astro';
+import part1 from '@/ru/works/stories0';
+import part2 from '@/ru/works/stories1';
+import part3 from '@/ru/works/stories2';
+import part4 from '@/ru/works/stories3';
+import Studio from '@/ru/works/Studio.astro';
+import {designs,photo} from '@/ru/works/designs';
 import fight from '@/ru/works/media/pole-boya-play.mp4?url';
 import {media} from '@/ru/works/media';
 import Layout from '@/layouts/Layout.astro';
@@ -16,6 +21,8 @@ export function getStaticPaths(){
  return previewWorks.map(work=>({params:{slug:work.slug},props:{work}}));
 }
 const {work:w}=Astro.props as {work:Work};
+const stories={...part1,...part2,...part3,...part4};
+const story=stories[w.slug as keyof typeof stories];
 const connected=[
  ['storefront','ecommerce-crm','furniture-describer','price-engine'],
  ['alfa-services','alfa-services-crm','field-service'],
@@ -29,10 +36,11 @@ const connected=[
 ].find(group=>group.includes(w.slug));
 const related=previewWorks.filter(p=>p!==w&&connected?.includes(p.slug)).slice(0,3);
 const group=directions[w.group-1];
-const illustration=w.asset?{image:media(w.asset),alt:w.name}:portfolioIllustrations[w.art as keyof typeof portfolioIllustrations];
+const studio=designs[w.slug];
+const illustration=studio?undefined:w.asset?{image:media(w.asset),alt:w.name}:portfolioIllustrations[w.art as keyof typeof portfolioIllustrations];
 const primary={href:'#demo',label:w.action},secondary={href:'#contact',label:'Обсудить проект'};
 ---
-<Layout locale="ru" title={w.name+" — "+w.title.join(" ")+" | AlfaRank"} description={w.lead} image={w.cover??w.image??illustration?.image.src} bodyClass="product-page" headerTheme="light" fullWidth alternateLocales={['ru']}>
+<Layout locale="ru" title={w.name+" — "+w.title.join(" ")+" | AlfaRank"} description={w.lead} image={studio?media(photo(studio[1])).src:w.cover??w.image??illustration?.image.src} bodyClass="product-page" headerTheme="light" fullWidth alternateLocales={['ru']}>
 <article class="ru-work" data-project={w.slug} data-no-translate>
 
 {illustration?<ProductHero eyebrow={w.name} headline={w.title[0]} headlineEnd={w.title[1]} description={w.lead} image={illustration.image} imageAlt={illustration.alt} primary={primary} secondary={secondary}/>:
@@ -40,9 +48,13 @@ const primary={href:'#demo',label:w.action},secondary={href:'#contact',label:'О
  <div class="product-shell product-hero-layout">
  <div class="product-hero-copy"><p class="product-eyebrow">{w.name}</p><h1>{w.title[0]} <span>{w.title[1]}</span></h1><p class="product-lead">{w.lead}</p>
  <div class="product-actions"><a class="product-button" href="#demo">{w.action} ↓</a><a class="product-link" href="#contact">Обсудить проект</a></div></div>
- {w.graphic?<Visual kind={w.graphic}/>:<img class="work-cover" src={w.cover} alt={w.name} loading="eager" fetchpriority="high"/>}
+ {studio?<Studio work={w}/>:<img class="work-cover" src={w.cover} alt={w.name} loading="eager" fetchpriority="high"/>}
  </div></section>}
 <section class="product-band product-white"><div class="product-shell product-head"><h2>{w.question}</h2><p class="product-lead">{w.context}</p></div></section>
+<section class="product-band product-ice walkthrough"><div class="product-shell">
+<h2>{story.heading}</h2>
+<div class="steps">{story.steps.map(([heading,text],i)=><div><span aria-hidden="true">0{i+1}</span><h3>{heading}</h3><p>{text}</p></div>)}</div>
+</div></section>
 <section class="product-band product-dark" id="demo"><div class="product-shell">
 <div class="product-head"><h2>{w.demo}</h2><p class="product-lead">{w.instruction}</p></div>
 <Example work={w}/>
@@ -50,11 +62,18 @@ const primary={href:'#demo',label:w.action},secondary={href:'#contact',label:'О
 </div></section>
 <section class="product-band product-white"><div class="product-shell">
 <div class="product-head"><h2>{w.outcome}</h2><p class="product-lead">{w.detail}</p></div>
+<div class="work-record">
+<div><span>Пример</span><h3>{story.example.caption}</h3><p>{story.example.note}</p></div>
+<dl>{story.example.rows.map(([label,value])=><div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+</div>
 {w.slug==='pole-boya'&&<figure class="work-proof"><video src={fight} controls playsinline preload="metadata" aria-label="Запись сражения в игре Поле боя"></video><figcaption>Запись боя. Поставьте видео на паузу, чтобы рассмотреть расположение отрядов.</figcaption></figure>}
 {w.image&&<figure class="work-proof"><a href={w.image} target="_blank" rel="noopener"><img loading="lazy" src={w.image} alt={w.caption}/></a><figcaption>{w.caption} <a href={w.image} target="_blank" rel="noopener">Увеличить ↗</a></figcaption></figure>}
 </div></section>
+<section class="product-band product-ice decisions"><div class="product-shell">
+{story.questions.map(([question,answer])=><div><h3>{question}</h3><p>{answer}</p></div>)}
+</div></section>
 {related.length>0&&<nav class="product-shell other-work" aria-label="Связанные проекты"><b>Ещё по теме</b>{related.map(r=><a href={workUrl(r.slug)}>{r.name} ↗</a>)}</nav>}
-<section class="product-band product-contact-band" id="contact"><div class="product-shell product-contact-layout"><div><p class="product-eyebrow">{w.name}</p><h2>{w.ask}</h2><p class="product-lead">Опишите свою задачу. В ответе разберём, какие части проекта вам подойдут и что потребуется изменить.</p>
+<section class="product-band product-contact-band" id="contact"><div class="product-shell product-contact-layout"><div><p class="product-eyebrow">{w.name}</p><h2>{w.ask}</h2><p class="product-lead">{story.contact}</p>
 <a class="product-link" href={group.orderHref}>{group.title} ↗</a></div>
 <ProductLeadForm locale="ru" offer={w.slug} product={w.name} projectType={group.title} requestTitle="Обсудить проект" submitLabel="Отправить задачу" commentPlaceholder={w.placeholder}/></div></section>
 </article>

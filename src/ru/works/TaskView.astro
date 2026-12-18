@@ -1,0 +1,53 @@
+---
+import {media} from './media';
+import {photo} from './designs';
+const {slug,index:i}=Astro.props;
+const shots:Record<string,string[]>={
+ trm:['yard','truck','driver'],
+ 'alfa-services-crm':['laundry','plumber','sink'],
+ 'business-class':['seat','ny','plane'],
+ 'furniture-describer':['closet','closet','closet'],
+ 'flight-landing':['ny','plane','coast'],
+ 'product-rewriter':['draft','desk','desk'],
+ 'translation-engine':['book','shipment','draft'],
+ 'amber-term':['heat','heat','roof'],
+ 'ord-fly':['park','creator','send'],
+ 'captainluxe':['seat','jet','coast']
+};
+const captions:Record<string,string[]>={
+ trm:['Тягач 14 · Ворота 3','Чикаго → Милуоки','12 из 12 палет'],
+ 'alfa-services-crm':['Заказ 27 · Ботаника','Шланг 2 м · Подключение','Визит завершён'],
+ 'business-class':['CDG　━ ✈ ━　JFK','Прибытие до 12:00','10 – 13 июня'],
+ 'furniture-describer':['BRICO · Фасад','Ш × В × Г　—','BRICO · Карточка'],
+ 'flight-landing':['CDG　━ ✈ ━　JFK','LHR　━ ✈ ━　BOS','FCO　━ ✈ ━　MIA'],
+ 'product-rewriter':['Импорт · 1 строка','Каталог · 120 × 60 см','BR-120-W · Белый'],
+ 'translation-engine':['RU　→　RO','Склад · Код модели','Размеры · см'],
+ 'amber-term':['Каталог · Отопление','Комната · Обмер','Объект · Осмотр'],
+ 'ord-fly':['Фестиваль · Задание','Автор · Ссылка','План публикации'],
+ 'captainluxe':['Журнал · Салоны','Подборка · Перелёты','My trips · Билеты']
+};
+const bars=[[50,0,10],[0,0,30],[0,30,15]];
+const chat=slug==='community-agent'||slug==='site-aware-chat';
+---
+{shots[slug]&&<div class="scene-data"><img src={media(photo(shots[slug][i])).src} alt="" loading="lazy"/><b>{captions[slug][i]}</b></div>}
+{slug==='field-service'&&<div class="schedule">
+<div class="legend"><span>Монтаж</span><span>Склад</span><span>Дорога</span></div>
+{bars.map((row,n)=><div class:list={['bar',{selected:n===i}]}><b>№ {n+1}</b><div>{row.map((v,j)=><span class={'leg'+j} style={{width:v/60*100+'%'}}>{v||''}</span>)}</div><b>{row.reduce((s,v)=>s+v)} мин</b></div>)}
+</div>}
+{chat&&<div class="dialog-title"><i></i>{slug==='site-aware-chat'?'Консультант · BR-120-W':'Обсуждение · Выставка'}</div>}
+{slug==='claimscore'&&<div class="evidence">{[['Март · 100','Апрель · 140'],['Интервью','Дата · не указана'],['Одна компания','Весь рынок?']][i].map(item=><b>{item}</b>)}</div>}
+{slug==='muscle-notes'&&<div class="record">{['Где','Когда','Описание'].map((field,n)=><span class:list={{chosen:i===n}}>{field}</span>)}</div>}
+<style>
+.scene-data{position:relative;overflow:hidden;margin:0 0 26px;border-radius:12px;background:#11263d}
+.scene-data img{width:100%;height:clamp(140px,15vw,210px);display:block;object-fit:cover;opacity:.92}
+.scene-data b{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,#020a1fee);padding:40px 18px 15px;font-size:clamp(17px,1.6vw,24px);color:white}
+.legend,.evidence,.record,.dialog-title{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:24px;font-size:15px}
+.dialog-title i{background:#26ac7d;width:10px;height:10px;border-radius:50%}
+.record span,.evidence b{background:#e6f2fe;color:#114678;border-radius:8px;padding:9px 12px}.record .chosen{color:white;background:#1458b5}
+.bar{display:grid;grid-template-columns:36px 1fr 56px;gap:8px;align-items:center;margin-bottom:10px;font-size:14px;opacity:.7}
+.selected{opacity:1}.selected>div{outline:2px solid #133653;outline-offset:2px}
+.bar>div{display:flex;background:#e9f1f7;border-radius:5px;overflow:hidden}.bar span{color:white;line-height:32px;text-align:center;font-weight:700}
+.legend span:before{content:'';display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:3px}
+.legend span:first-child:before,.leg0{background:#445e81}.legend span:nth-child(2):before,.leg1{background:#ad540a}.legend span:last-child:before,.leg2{background:#00776e}
+.schedule{margin-bottom:32px}
+</style>

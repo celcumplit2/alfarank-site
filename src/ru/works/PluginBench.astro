@@ -1,4 +1,5 @@
 ---
+import {media} from './media';
 const {slug}=Astro.props;
 ---
 {slug==='redirect-analyzer'&&<>
@@ -11,11 +12,11 @@ const {slug}=Astro.props;
 </>}
 {slug==='socialpush'&&<>
  <div class="selector"><strong>Статья WordPress</strong><label>Заголовок<input maxlength="80" data-post-title value="Выставка откроется 12 апреля"/></label><label><input type="checkbox" data-summary checked/> Добавить описание</label></div>
- <div class="workspace"><small>Telegram · Предпросмотр</small><div class="message"><b data-post-preview>Выставка откроется 12 апреля</b><p data-summary-copy>Начало в 10:00. Встречаемся у главного входа в городской парк.</p><span>Читать статью ↗</span></div></div>
+ <div class="workspace"><small>Telegram · Предпросмотр</small><div class="message"><img src={media("studio-park.webp").src} alt="Весенняя выставка в парке" loading="lazy" style="display:block;width:100%;border-radius:9px;margin:0 0 12px"/><b data-post-preview>Выставка откроется 12 апреля</b><p data-summary-copy>Начало в 10:00. Встречаемся у главного входа в городской парк.</p><span>Читать статью ↗</span></div></div>
 </>}
 {slug==='giftcard-builder'&&<>
  <div class="selector"><strong>Подарок</strong><label>Кому<input maxlength="30" data-recipient value="Мария" autocomplete="off"/></label><div class="choices">{[500,1000,1500].map(n=><button type="button" data-amount={n} aria-pressed={n===1000}>{n} MDL</button>)}</div></div>
- <div class="workspace"><div class="gift" aria-live="polite"><span>Подарочная карта</span><b data-gift-name>Мария</b><strong data-gift-value>1 000 MDL</strong><span>На покупки в магазине</span></div></div>
+ <div class="workspace"><div class="gift" style={{backgroundImage:'linear-gradient(95deg,#081b39ed,#081b3973),url('+media("studio-gift.webp").src+')',backgroundSize:'cover'}} aria-live="polite"><span>Подарочная карта</span><b data-gift-name>Мария</b><strong data-gift-value>1 000 MDL</strong><span>На покупки в магазине</span></div></div>
 </>}
 <script>
 for(const root of document.querySelectorAll<HTMLElement>('[data-workbench]')){
@@ -67,8 +68,8 @@ for(const root of document.querySelectorAll<HTMLElement>('[data-workbench]')){
 .workspace td:last-child{color:#154dac;font-weight:700}
 .message{border-radius:15px 15px 15px 2px;padding:22px;background:#e4f5ff;max-width:440px;box-shadow:0 10px 40px #0f579314}
 .message span{color:#1756ac;font-weight:650;display:block;margin-top:15px}
-.workbench .workspace .message p{margin:10px 0}
+:global(.workbench) .workspace .message p{margin:10px 0}
 .gift{padding:clamp(20px,4vw,44px);border-radius:18px;background:radial-gradient(circle at 115% 120%,#dcb460 30%,transparent 30.3%),radial-gradient(circle at 95% 100%,transparent 32%,#ffde8a 32.3%, transparent 32.7%),linear-gradient(120deg,#0d2244,#2455ab);display:grid;color:white;gap:12px;max-width:520px;box-shadow:0 16px 42px #05214136}
-.workbench .gift strong{font-size:clamp(23px,3.2vw,44px);color:#ffe2a3;letter-spacing:0}
+:global(.workbench) .gift strong{font-size:clamp(23px,3.2vw,44px);color:#ffe2a3;letter-spacing:0}
 .gift b{font-size:clamp(24px,2.3vw,35px)}.gift span{font-size:15px}
 </style>

@@ -73,7 +73,7 @@ for(const box of document.querySelectorAll<HTMLElement>('[data-workbench]')){
 .chessboard{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,440px);margin:auto;overflow:hidden;border-radius:8px;container-type:inline-size}
 .tile{display:grid;place-items:center;aspect-ratio:1;background:#ecf5f9;color:#081b35;font:normal 9cqw/1 'Segoe UI Symbol',serif}
 .tile.shaded{background:#84a7c9}.tile.arrival{background:#ffc44a}
-.workbench .workspace.sea{background:radial-gradient(#18677b,#082842);padding:18px;align-self:stretch}
+:global(.workbench) .workspace.sea{background:radial-gradient(#18677b,#082842);padding:18px;align-self:stretch}
 .sea svg{width:100%;max-height:435px}
-.workbench .sea output{color:#e8fbff;padding:16px 8px;font-size:18px}
+:global(.workbench) .sea output{color:#e8fbff;padding:16px 8px;font-size:18px}
 </style>

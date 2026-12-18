@@ -1,0 +1,49 @@
+---
+const steps=[
+ ['02 апреля','Источник','Рекомендация водителя','Рекрутер Мария','Отклик привязан к каналу «Рекомендации». Следующий шаг — уточнить опыт работы и доступность.','Новый отклик'],
+ ['04 апреля','Собеседование','Условия согласованы','Рекрутер Мария','Есть опыт на рефрижераторе. Водитель готов выехать из Чикаго 10 апреля. Диспетчеру нужно подтвердить фактический выход.','Ждём первый рейс'],
+ ['10 апреля','Выход в рейс','Начался отсчёт','Диспетчер Алексей','Выезд подтверждён. В этом примере 10 апреля считается первым рабочим днём. Контрольная дата — 8 июня.','День 1 из 60'],
+ ['08 июня','Контроль срока','Проверка выплаты','Координатор Ирина','Задайте свои даты или выберите один из двух примеров. Первый день входит в расчёт. Кнопки ниже возвращают исходную дату выезда.','1 000 $ · на проверку']
+];
+---
+<div class="selector"><strong>TrackDriver OS</strong>{steps.map(([date,name],i)=><button type="button" data-tab={i} aria-pressed={i===0}>{name}<small>{date}</small></button>)}</div>
+<div class="workspace" aria-live="polite">{steps.map(([date,,title,who,text,result],i)=><div data-pane={i} hidden={i!==0}>
+<small>{date} · {who}</small><h3>{title}</h3><p>{text}</p>
+{i===3&&<div class="period">
+<label>Первый рейс<input data-start type="date" value="2026-04-10" min="2026-01-01" max="2026-12-31"/></label>
+<label>Проверить на дату<input data-end type="date" value="2026-06-08" min="2026-01-01" max="2027-12-31"/></label>
+<div><progress value="60" max="60"></progress><div data-cutoff>День 60 · 8 июня 2026</div></div>
+</div>}
+{i===3&&<div class="choices"><button type="button" data-stay="yes" aria-pressed="true">Работает 8 июня</button><button type="button" data-stay="no" aria-pressed="false">Ушёл 20 мая</button></div>}
+<output>{result}</output>
+{i<3&&<button type="button" class="next-step" data-forward={i+1}>Дальше · {steps[i+1][1]} →</button>}
+</div>)}</div>
+<style>.period{display:flex;flex-wrap:wrap;gap:14px;font-size:16px}.period label{flex:1;min-width:155px}.period>div{flex-basis:100%}.period input,.period progress{width:100%;box-sizing:border-box;accent-color:#008373}.period input{display:block;padding:10px;background:white;color:#123552;border:1px solid #9bbad5;font-size:16px;border-radius:8px;margin-top:6px}.next-step{display:block;margin-top:20px;border:0;color:#075598;background:#e8f3ff;padding:12px 16px;border-radius:8px;font:inherit;cursor:pointer}</style>
+<script>
+const card=document.querySelector('[data-workbench="trucker-finder"]');
+card?.querySelectorAll<HTMLButtonElement>('[data-forward]').forEach(b=>b.onclick=()=>{const target=card.querySelector<HTMLButtonElement>('[data-tab="'+b.dataset.forward+'"]');target?.click();target?.focus({preventScroll:true})});
+if(card){
+ const start=card.querySelector<HTMLInputElement>('[data-start]')!;
+ const end=card.querySelector<HTMLInputElement>('[data-end]')!;
+ const choices=card.querySelectorAll<HTMLButtonElement>('[data-stay]');
+ const result=card.querySelector('[data-pane="3"] output')!;
+ const progress=card.querySelector('progress')!;
+ const cutoff=card.querySelector('[data-cutoff]')!;
+ function calculate(preset?:string){
+   choices.forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.stay===preset)));
+   const day=86400000;
+   const days=(end.valueAsNumber-start.valueAsNumber)/day+1;
+   if(!start.validity.valid||!end.validity.valid||!Number.isFinite(days)||days<1){
+    progress.value=0;cutoff.textContent='Проверьте даты';result.textContent='Укажите дату проверки не раньше первого рейса.';return;
+   }
+   const target=new Date(start.valueAsNumber+59*day);
+   cutoff.textContent='День 60 · '+target.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+   progress.value=Math.min(days,60);
+   result.textContent=days>=60?'1 000 $ · на проверку':'0 $ · дней работы — '+days+' из 60';
+ }
+ start.oninput=end.oninput=()=>calculate();
+ choices.forEach(b=>b.onclick=()=>{
+  start.value='2026-04-10';end.value=b.dataset.stay==='yes'?'2026-06-08':'2026-05-20';calculate(b.dataset.stay);
+ });
+}
+</script>

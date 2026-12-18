@@ -1,0 +1,81 @@
+---
+import {designs,photo} from './designs';
+import {media} from './media';
+const {work,small=false}=Astro.props;
+const [mode,pic,side,tint,title,sub,a,b,c,badge]=designs[work.slug];
+const main=media(photo(pic)).src,second=media(photo(side)).src;
+const rows=[a,b,c].map(x=>x.split('|'));
+const web=mode==='web',poster=mode==='poster',phone=mode==='phone',route=mode==='route',chart=mode==='chart',shop=mode==='shop';
+---
+<div class:list={['studio',mode,{exhibit:small}]} style={{'--hue':tint}} aria-hidden="true">
+<div class="screen" data-scene={work.slug}>
+ <img class="picture" src={main} alt="" loading={small?'lazy':'eager'}/>
+ <div class="veil"></div>
+ <div class="brand"><i></i>{work.name}</div>
+ <div class="code">{poster?'◆':'●   ●   ●'}</div>
+ {route&&<img class="map" src={second} alt="" loading="lazy"/>}
+ {poster?<div class="caption"><span>{sub}</span><b>{title}</b><div>{a}　 /　{b}　 /　{c}</div></div>:
+ web?<><div class="caption"><span>{sub}</span><b>{title}</b></div><div class="booking">{rows.slice(0,2).map(([key,val])=><div>{key}<b>{val}</b></div>)}<strong>{c}　↗</strong></div></>:
+ <div class="sheet">
+ {phone&&<><div class="notch"></div><img class="mini" src={second} alt="" loading="lazy"/></>}
+ <span>{sub}</span><b>{title}</b>
+ {chart&&<div class="metric"><strong>{badge}</strong>
+ {work.slug==='anomaly-ticket'?<svg viewBox="0 0 130 46"><path d="M1 8L24 6L47 11L61 7L76 9L94 40H125" stroke={tint} stroke-width="3" fill="none"/><circle cx="124" cy="40" r="5" fill={tint}/></svg>:
+ <div class="bars">{(work.slug==='price-engine'?[31,34,56,61,75,81]:[60,100]).map(h=><i style={{height:h+'%'}}></i>)}</div>}</div>}
+ {rows.map(([key,val],idx)=><div class="line"><i>{route?'0'+(idx+1):idx===2?'✓':'·'}</i>{key}<strong>{val}</strong></div>)}
+ {phone&&<div class="home"></div>}
+ </div>}
+ {!web&&!phone&&!poster&&!route&&!chart&&<div class="float"><img src={second} alt="" loading="lazy"/><div><span>{shop?'Витрина':mode==='editor'?'Материал':'Сводка'}</span><b>{badge}</b></div></div>}
+ {!small&&<div class="label">{poster?'Концепт сцены':'Демонстрационный макет'}</div>}
+</div>
+</div>
+<style>
+.studio{display:block;width:100%;min-width:0;container-type:inline-size;align-self:center;line-height:1.16;text-align:left;letter-spacing:normal;font-family:Inter,Arial,sans-serif}
+.screen{isolation:isolate;position:relative;aspect-ratio:1.43;background:#102439;color:#fff;overflow:hidden;border-radius:3.5cqw;box-shadow:0 3cqw 6cqw -3cqw #09244566;font-size:2.4cqw;font-weight:500}
+.studio.exhibit .screen{box-shadow:none}
+.studio img{display:block;max-width:none;max-height:none;border:0;box-shadow:none;object-fit:cover;border-radius:0}
+.studio .picture,.veil,.studio .map{position:absolute;inset:0;width:100%;height:100%}
+.veil{background:linear-gradient(180deg,#021120ac,transparent 32%,#04102018 65%,#02112099)}
+.brand,.code,.label{position:absolute;display:flex;align-items:center}
+.brand{top:5cqw;left:5cqw;font-size:3.25cqw;font-weight:750;gap:1.65cqw;text-shadow:0 1px 5px #0007}
+.brand i{width:3.3cqw;height:3.3cqw;transform:rotate(-15deg);border:0.8cqw solid;border-radius:32%;box-shadow:1.1cqw .7cqw var(--hue)}
+.code{top:5.8cqw;right:5cqw;font-size:1.65cqw;letter-spacing:.4cqw;opacity:.85}
+.label{left:4cqw;bottom:1.55cqw;font-size:1.9cqw;background:#061526c7;padding:.55cqw 1.2cqw;border-radius:.65cqw}
+.caption{position:absolute;bottom:24cqw;left:5cqw;right:3cqw}
+.caption b,.sheet b,.float b,.booking b{display:block;font-size:5.45cqw;letter-spacing:-.04em;line-height:1.12;margin-top:1cqw;font-weight:730}
+.caption span,.sheet span,.float span{font-size:2.15cqw;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.web .veil{background:linear-gradient(180deg,#0009,transparent 30%,#041627bd 66%,#07142bd9)}
+.booking,.sheet,.float{position:absolute;background:#fff;color:#14273a;box-shadow:0 1.2cqw 4cqw #030e2344;border-radius:2cqw}
+.booking{bottom:6cqw;left:4cqw;right:4cqw;display:flex;justify-content:space-between;align-items:center;padding:2.3cqw 2.7cqw;font-size:2.2cqw}
+.booking b{font-size:2.9cqw}.booking strong{background:var(--hue);color:white;padding:2.65cqw;border-radius:1.15cqw;font-size:2.4cqw}
+.poster .caption{bottom:9cqw}.poster .caption b{font:650 7.6cqw Georgia,serif;color:var(--hue);margin:1.3cqw 0}.poster .veil{background:linear-gradient(#08142387,transparent 30%,#061526eb)}
+.sheet{right:4cqw;bottom:6cqw;width:48cqw;padding:3.2cqw;box-sizing:border-box}
+.sheet b{font-size:3.72cqw;margin:1cqw 0 2.4cqw}
+.sheet span,.float span{color:var(--hue);font-size:1.78cqw}
+.line{display:flex;align-items:center;gap:1cqw;padding:1.8cqw 0;border-top:1px solid #dae3ec;font-size:2.22cqw;white-space:nowrap}
+.line strong{margin-left:auto;font-size:2.25cqw}
+.line i{display:grid;place-items:center;background:color-mix(in srgb,var(--hue) 12%,white);color:var(--hue);width:3.2cqw;height:3.2cqw;border-radius:50%;font:700 2cqw Arial}
+.line:last-child{color:var(--hue)}
+.float{display:flex;gap:1.7cqw;align-items:center;bottom:8cqw;left:4cqw;padding:1.3cqw 2cqw 1.3cqw 1.3cqw}
+.studio .float img{width:10cqw;height:10cqw;border-radius:1.3cqw}
+.float b{font-size:3.3cqw;margin-top:.4cqw}
+.desk .picture,.editor .picture,.chart .picture,.shop .picture,.phone .picture{width:72%;object-position:center}
+.desk .veil,.editor .veil,.chart .veil,.shop .veil,.phone .veil{background:linear-gradient(#061325b5,transparent 33%),linear-gradient(90deg,transparent 37%,#102439 72%,var(--hue) 140%)}
+.editor .sheet,.chart .sheet{width:54cqw}.editor .sheet{bottom:10cqw;padding:4.5cqw;border-top:1cqw solid var(--hue)}.editor .sheet b{font-family:Georgia,serif;font-size:4.4cqw}
+.shop .sheet{bottom:9cqw;transform:rotate(3deg)}.shop .float{transform:rotate(-4deg)}
+.studio .map{inset:14cqw 4cqw auto auto;width:45cqw;height:32cqw;border-radius:1.7cqw}
+.route .sheet{width:48cqw;bottom:6cqw;right:6cqw;background:#0b192df7;color:white;border:1px solid #ffffff38}
+.route .line{border-color:#ffffff25}.route .line i{background:#ffffff15}
+.route .picture{width:60%}.route .veil{background:linear-gradient(180deg,#021120c9,transparent 39%,#021120ad),linear-gradient(90deg,transparent 38%,#102439 60%)}
+.studio.route .map{left:4cqw;top:auto;bottom:7cqw;width:44cqw;height:23cqw;border:1px solid #fff6}
+.phone .sheet{width:39cqw;bottom:3cqw;right:8cqw;border:1.2cqw solid #101921;outline:.25cqw solid #cad4df;border-radius:5cqw;padding:4.3cqw 2.2cqw 3.5cqw;transform:rotate(4deg)}
+.phone .line,.phone .line strong{font-size:1.96cqw}.phone .sheet b{font-size:3cqw}.phone .line{padding:1.1cqw 0}
+.studio .mini{width:100%;height:17cqw;border-radius:2.6cqw;margin-bottom:1.5cqw}.notch,.home{position:absolute;top:1.2cqw;height:1.7cqw;width:10cqw;left:calc(50% - 5cqw);background:#101921;border-radius:2cqw}.home{top:auto;bottom:1cqw;height:.6cqw}
+.metric,.bars{display:flex;align-items:center;justify-content:space-between}.metric{margin-bottom:2cqw;color:var(--hue);font-size:6cqw}.metric svg,.bars{width:23cqw;height:9cqw}.bars{align-items:end;gap:1cqw}.bars i{flex:1;background:currentColor;border-radius:.55cqw}.bars i:nth-child(odd){opacity:.55}
+
+[data-scene="trm"] .map{height:16cqw;width:33cqw;object-position:0 60%}
+[data-scene="redirect-analyzer"] .picture,[data-scene="community-agent"] .picture,[data-scene="socialpush"] .picture{width:64%;object-position:57% center}
+[data-scene="trucker-finder"] .line:last-child{color:#087260}
+[data-scene="trucker-finder"] .sheet span,[data-scene="trucker-finder"] .float span{color:#087260}
+.phone .line{white-space:normal}
+</style>

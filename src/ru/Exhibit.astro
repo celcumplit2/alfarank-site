@@ -1,5 +1,6 @@
 ---
-import Visual from './works/Visual.astro';
+import Studio from './works/Studio.astro';
+import {designs,photo} from './works/designs';
 import {Image} from 'astro:assets';
 import {portfolioIllustrations as art} from '@/data/portfolio-visuals';
 import chess from '@/programs/assets/chess-hero-cutout.webp';
@@ -25,4 +26,4 @@ const extras:Record<string,string>={
 const src=work?.cover??extras[id]??capture?.src??'/images/ru-projects/'+id+'.jpg';
 const loading=eager?'eager':'lazy';
 ---
-{work?.graphic?<Visual kind={work.graphic} small/>:illustration&&!proof?<Image src={illustration.image} width={size} loading={loading} alt={illustration.alt} class:list={['exhibit',{screen:['banki','port07'].includes(id)}]}/>:<img class:list={['exhibit',{screen:id!=='chess-companion'}]} loading={loading} src={src} alt={work?.name??capture?.alt??item?.name}/>}
+{work&&designs[work.slug]?<Studio {work} small/>:illustration&&!proof?<Image src={illustration.image} width={size} loading={loading} alt={illustration.alt} class:list={['exhibit',{screen:['banki','port07'].includes(id)}]}/>:<img class:list={['exhibit',{screen:id!=='chess-companion'}]} loading={loading} src={src} alt={work?.name??capture?.alt??item?.name}/>}
