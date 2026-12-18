@@ -1,0 +1,59 @@
+---
+import PanelArt from './PanelArt.astro';
+const {kind,small=false}=Astro.props;
+const uid='art-'+kind+(small?'-card':'-cover');
+const plane=['flight','broker','landing','wowfare'].includes(kind);
+const truck=['road','driver','moving'].includes(kind);
+const depot=['order','dispatch','service'].includes(kind);
+const palette:Record<string,string>={road:'#e67721',driver:'#12689c',moving:'#f8b62b',order:'#cb7025',service:'#1d8b75',dispatch:'#1363c2',broker:'#0657aa',flight:'#17589f',landing:'#0b928b',wowfare:'#ea6537'};
+const accent=palette[kind]??'#116ad4';
+const url=(v:string)=>'url(#'+uid+v+')';
+---
+{!plane&&!truck&&!depot?<PanelArt kind={kind} small={small}/>:<svg viewBox="0 0 700 490" aria-hidden="true" class:list={['project-illustration',{exhibit:small}]} xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id={uid+'body'} x2=".9" y2=".8"><stop stop-color="#fff"/><stop offset="1" stop-color="#b5d6f1"/></linearGradient>
+<linearGradient id={uid+'navy'} x2=".75" y2="1"><stop stop-color="#245687"/><stop offset="1" stop-color="#081f43"/></linearGradient>
+<linearGradient id={uid+'tone'} x2="1" y2="1"><stop stop-color={accent}/><stop offset="1" stop-color="#082a5b"/></linearGradient>
+<filter id={uid+'blur'} x="-50%" y="-80%" width="200%" height="260%"><feGaussianBlur stdDeviation="12"/></filter>
+<g id={uid+'pin'}><path d="M0 15Q-31-19-31-34a31 31 0 1 1 62 0Q31-19 0 15" fill={accent} stroke="#fff" stroke-width="5"/><circle cy="-34" r="10" fill="#fff"/></g>
+<g id={uid+'carton'}><path d="M0 0l66-31 62 30-66 32" fill="#ffda9c"/><path d="M0 0v68l62 32V31" fill="#dea25b"/><path d="M62 31v69l66-32V-1" fill="#b77438"/><path d="M27-13l60 31v25l15-8V11L42-20" fill="#fff1c3"/><path d="M10 35l26 13v18L10 53" fill="#fff"/></g>
+</defs>
+<ellipse cx="350" cy="400" rx="265" ry="44" fill="#204470" opacity=".22" filter={url('blur')}/>
+{plane?<g>
+ <circle cx="346" cy="247" r="194" fill={url('tone')}/>
+ <g stroke="#93d6ff" stroke-opacity=".4" fill="none" stroke-width="2" transform="rotate(-24 346 247)">
+ {[65,138,192].map(r=><ellipse cx="346" cy="247" rx={r} ry="193"/>)}
+ {[-130,-70,0,70,130].map(r=><path d={`M${346-Math.sqrt(37249-r*r)} ${247+r}q${Math.sqrt(37249-r*r)} 45 ${Math.sqrt(37249-r*r)*2} 0`}/>)}
+ </g>
+ <path d="M87 306Q270-27 602 167" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="9 9"/>
+ <use href={'#'+uid+'pin'} x="111" y="280"/><use href={'#'+uid+'pin'} x="592" y="146"/>
+ <g transform={kind==='broker'?'translate(667 30) scale(-.92 .92)':'translate(7 -8)'}>
+ <path d="M215 320L90 226l48-19 173 69 154-64-83-112 34-11 158 110q63-10 72 9 4 24-95 58L405 307l-111 137-50 9 57-118-106 23-62 48-24-3 39-76Z" fill="#0b254a" opacity=".5" filter={url('blur')}/>
+ <g transform="rotate(-22 350 260)"><path d="M132 247L72 164h42l110 81h245l139 18q45 10 0 27l-185 12H203L77 277l-13-24Z" fill={url('body')}/>
+ <path d="M295 255L188 93h48l190 161M295 288L176 443h52l191-156" fill={url('body')}/>
+ <path d="M134 246l-27-79h36l72 79M536 266h45l17 10h-58" fill={accent}/>
+ {[0,1,2,3,4,5,6,7,8].map(i=><circle cx={262+i*29} cy="274" r="4" fill="#174b78"/>)}
+ {[175,340].map(y=><g><rect x="301" y={y} width="73" height="29" rx="13" fill={url('tone')}/><ellipse cx="365" cy={y+14} rx="9" ry="13" fill="#102b4c" stroke="#eef8ff" stroke-width="3"/></g>)}</g></g>
+</g>:<g>
+ <path d="M40 286L350 125l308 149v34L345 464 40 325" fill="#89b5d9"/>
+ <path d="M40 286L350 125l308 149L345 434Z" fill={url('body')}/>
+ <path d="M107 298l130-65 136 66 134-61 84 36" fill="none" stroke="#fff" stroke-width="34"/>
+ <path d="M107 298l130-65 136 66 134-61 84 36" fill="none" stroke={accent} stroke-dasharray="13 8" stroke-width="5"/>
+ {truck&&<g transform={kind==='driver'?'translate(697 0) scale(-1 1)':'translate(0 0)'}>
+ <path d="M136 110l135-60 210 97-136 67" fill="#fff"/><path d="M136 110v153l209 102V214" fill={url('body')}/><path d="M345 214l136-67v150l-136 68" fill={url('navy')}/>
+ {[0,1,2,3,4,5,6,7].map(i=><path d={`M${157+i*23} ${134+i*11}v117`} stroke="#aacde6" stroke-width="3"/>)}
+ <path d="M135 187l210 101v38L135 222" fill={accent}/>
+ <path d="M351 223l130-65 68 28 32 75v56l-131 68-99-42" fill={url('tone')}/>
+ <path d="M351 223l130-65 68 28-131 67" fill={accent}/>
+ <path d="M424 262l119-60 24 55-119 61" fill="#173b60" stroke="#8cc9e7" stroke-width="5"/>
+ <path d="M450 331l130-65v52l-130 67" fill={accent}/><path d="M454 367l127-62" stroke="white" stroke-width="12"/>
+ {[175,225,309,402].map((x,i)=><g transform={`translate(${x} ${i===3?366:217+x*.48}) skewY(16)`}><ellipse rx="23" ry="32" fill="#112842"/><ellipse rx="12" ry="17" fill="#aecce2"/></g>)}
+ <use href={'#'+uid+'pin'} x="551" y="137"/></g>}
+ {depot&&<g>
+ <g transform="translate(178 78) skewY(8)"><rect width="320" height="247" rx="21" fill={url('navy')}/><rect x="13" y="15" width="294" height="215" rx="10" fill="#fff"/><rect x="13" y="15" width="294" height="43" rx="8" fill={accent}/>
+ {[0,1,2].map(i=><g transform={`translate(35 ${78+i*47})`}><circle cx="13" cy="10" r="14" fill={i===1?accent:'#d2e5f5'}/><rect x="43" width={i===0?120:94} height="9" rx="4" fill="#244466"/><rect x="43" y="17" width={i===2?132:95} height="6" rx="3" fill="#b0cce3"/><path d="M208 9l7 7 14-16" stroke={accent} stroke-width="6" fill="none"/></g>)}</g>
+ {kind==='order'?<><use href={'#'+uid+'carton'} transform="translate(389 294) scale(1.25)"/><use href={'#'+uid+'carton'} x="492" y="260"/><use href={'#'+uid+'carton'} x="427" y="207"/></>:<><use href={'#'+uid+'pin'} transform="translate(521 290) scale(2.5)"/><use href={'#'+uid+'pin'} transform="translate(127 304) scale(1.6)"/></>}
+ </g>}
+</g>}
+</svg>}
+<style>.project-illustration{display:block;width:100%;height:auto;max-height:520px;overflow:visible}</style>

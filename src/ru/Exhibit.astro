@@ -1,4 +1,5 @@
 ---
+import Visual from './works/Visual.astro';
 import {Image} from 'astro:assets';
 import {portfolioIllustrations as art} from '@/data/portfolio-visuals';
 import chess from '@/programs/assets/chess-hero-cutout.webp';
@@ -6,9 +7,12 @@ import {findProject} from './directions';
 import {getPortfolioCapture, portfolioProjects} from '@/data/portfolio-projects';
 const {id, proof=false, eager=false, size=760}=Astro.props;
 const item=id==='catalog'?null:findProject(id);
-const key=item?.art;
-const illustration=id==='catalog'?art.catalog:key&&key!=='reper'?art[key]:null;
-const story=portfolioProjects.find(p=>p.art===key);
+import {previewWorks} from "./works/catalog";
+const work=previewWorks.find(w=>'work-'+w.slug===id);
+const key=(work?.art as keyof typeof art)??item?.art;
+import {media} from './works/media';
+const illustration=work?.asset?{image:media(work.asset),alt:work.name}:id==='catalog'?art.catalog:key&&key!=='reper'?art[key]:null;
+const story=work?undefined:portfolioProjects.find(p=>p.art===key);
 const capture=story&&key!=='reper'?getPortfolioCapture(story):undefined;
 const extras:Record<string,string>={
  'reper-real-estate-website':'/images/cases/portfolio/reper-catalog.jpg',
@@ -18,7 +22,7 @@ const extras:Record<string,string>={
  'bella-desktop':'/program-assets/bella-editor-poster.jpg',
  'say-to-slides':'/series-media/pdfka-page-review.jpg'
 };
-const src=extras[id]??capture?.src??'/images/ru-projects/'+id+'.jpg';
+const src=work?.cover??extras[id]??capture?.src??'/images/ru-projects/'+id+'.jpg';
 const loading=eager?'eager':'lazy';
 ---
-{illustration&&!proof?<Image src={illustration.image} width={size} loading={loading} alt={illustration.alt} class:list={['exhibit',{screen:['banki','port07'].includes(id)}]}/>:<img class:list={['exhibit',{screen:id!=='chess-companion'}]} loading={loading} src={src} alt={capture?.alt??item?.name}/>}
+{work?.graphic?<Visual kind={work.graphic} small/>:illustration&&!proof?<Image src={illustration.image} width={size} loading={loading} alt={illustration.alt} class:list={['exhibit',{screen:['banki','port07'].includes(id)}]}/>:<img class:list={['exhibit',{screen:id!=='chess-companion'}]} loading={loading} src={src} alt={work?.name??capture?.alt??item?.name}/>}

@@ -1,0 +1,61 @@
+.ru-work{--line:#cadcec;overflow-wrap:anywhere}
+.ru-work :is(#demo,#contact){scroll-margin-top:88px}
+.ru-work .product-hero h1{font-size:clamp(44px,5.45vw,80px);text-wrap:balance}
+.ru-work .product-hero{padding-block:clamp(42px,5vw,80px)}
+.ru-work .work-cover{width:100%;display:block;border-radius:14px;box-shadow:0 22px 46px #0b31532b}
+.ru-work .product-head{align-items:center;gap:clamp(20px,5vw,80px)}
+.ru-work .product-white .product-head:last-child{margin-bottom:0}
+.ru-work .product-contact-band :is(h2,p){margin-bottom:20px}
+.work-proof{margin:44px 0 0}
+.work-proof img{display:block;max-width:100%;max-height:650px;border:1px solid var(--line);margin:auto;border-radius:12px}
+.work-proof figcaption{text-align:center;color:#45617e;padding-top:18px}
+.work-proof figcaption a{white-space:nowrap;font-weight:650}
+.ru-work .work-live{margin-top:25px}
+.workbench{display:grid;grid-template-columns:minmax(220px,30%) minmax(0,1fr);background:#fff;color:#102c50;border-radius:16px;overflow:hidden;margin-top:38px;box-shadow:0 30px 80px #0003}
+.workbench [hidden]{display:none!important}
+.workbench .selector{background:#e7f2ff;display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:clamp(16px,2.3vw,32px)}
+.workbench strong,.workbench .workspace small{display:block;color:#42678f;text-transform:uppercase;letter-spacing:.095em;font-size:13px;font-weight:700;margin-bottom:10px}
+.workbench button{cursor:pointer;border:1px solid #c2d6ee;border-radius:9px;font:inherit;font-size:17px;font-weight:650;text-align:left;padding:14px 17px;color:#103567;background:white;transition:background .16s}
+.workbench button:hover{border-color:#2466c8}
+.workbench button:focus-visible{outline:3px solid #ec9722;outline-offset:2px}
+.workbench button[aria-pressed=true]{background:#144dbb;border-color:#144dbb;color:white}
+.workbench button small{display:block;font-size:14px;font-weight:400;margin-top:4px}
+.workbench .workspace{align-self:center;padding:clamp(24px,4vw,64px);min-width:0;font-size:clamp(17px,1.45vw,22px)}
+.ru-work .workspace h3{font-size:clamp(26px,2.6vw,42px);line-height:1.12;margin:14px 0 18px;letter-spacing:-.035em;color:#102c50}
+.ru-work .workspace p{color:#355272;margin:0 0 22px}
+.workbench .choices{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.workbench output{display:block;border-top:1px solid var(--line);padding-top:18px;margin-top:24px;font-weight:650;color:#1055aa}
+.workbench ul{margin-bottom:0;padding-left:22px}
+.workbench .fareline{height:13px;background:#cde1f4;border-radius:7px}
+.workbench .fareline i{display:block;width:48.1%;height:100%;border-radius:7px;background:#168f88}
+.workbench .hangar{background:radial-gradient(#1b496d,#071528);align-self:stretch;display:grid;place-items:center;padding:0}
+.hangar img{width:100%;height:clamp(280px,34vw,480px);object-fit:contain}
+.workbench input[type=checkbox]{width:20px;height:20px;accent-color:#164dc3;vertical-align:middle}
+@media(max-width:760px){
+.ru-work .product-hero h1{font-size:clamp(34px,9.8vw,57px)}
+.workbench{grid-template-columns:100%;margin-top:24px}
+.workbench .selector{flex-direction:row;flex-wrap:wrap}
+.workbench .selector strong{width:100%;margin-bottom:2px}
+.workbench button{font-size:15px;padding:11px 12px;min-height:44px}
+.workbench .selector button small{font-size:12px}
+.workbench .workspace{padding:21px}
+.workbench .hangar{padding:0}
+}
+
+.ru-work[data-project] .product-hero-scene img{border-radius:15px}
+.ru-work[data-project=survivor-stalker] .product-hero-scene img{max-height:430px}
+.workbench .scene-view{padding:0}
+.scene-view figure{margin:0}
+.scene-view img{width:100%;height:auto;display:block}
+.scene-view figcaption{padding:20px 24px;color:#173654}
+.workbench[data-workbench=survivor-stalker] figure img{height:clamp(220px,22vw,320px);object-fit:contain;background:radial-gradient(#245175,#05182e);padding:16px}
+
+.work-proof video{display:block;width:100%;max-height:680px;background:#081b35;border-radius:12px}
+.workbench .editor-views{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:18px;padding:20px;background:#e7f2ff}.editor-views figure{margin:0}.editor-views img{width:100%;height:auto}.editor-views figcaption{padding:10px 0;font-weight:600}
+
+.ru-work .work-proof a{color:#164dc3}
+.ru-work .other-work{border-top:1px solid #c8deef;padding-block:26px;display:flex;align-items:center;gap:12px 30px;flex-wrap:wrap}
+.ru-work .other-work a{color:#164dc3;font-weight:650}
+.ru-work .other-work a:hover{text-decoration:underline}
+.ru-work :is(p,h1,h2,h3,.product-lead){hyphens:none}
+@media(max-width:700px){.ru-work .other-work{display:grid;gap:14px}.ru-work .product-hero h1{font-size:clamp(32px,9.65vw,52px)}}

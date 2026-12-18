@@ -1,0 +1,45 @@
+---
+const {kind,small=false}=Astro.props;
+const scenes:Record<string,[string,string,string,string,string,string]> = {
+ captain:['#154683','LUX','Бизнес-класс','Лондон → Нью-Йорк','CaptainLuxe','✈'],
+ heat:['#bb4527','°C','Системы отопления','Котлы и радиаторы','Amber-Term','+'],
+ mobile:['#964395','18:00','Анонс фестиваля','Публикация в пятницу','Задания автора','✓'],
+ notes:['#187a74','02','Наблюдение','Вторник · вечер','Запись в дневнике','+'],
+ chess:['#a16a29','d5','Скандинавская защита','1. e4 d5  2. exd5','Порох и пика','♟'],
+ ship:['#0d6b84','90°','Бортовой залп','Курс фрегата','Морские сражения','⚓'],
+ redirect:['#116cbc','301','/blog/delivery/','/help/delivery/','Сравнить страницы','→'],
+ claim:['#cf6141','40%','Изменение спроса','За какой период?','Найти источник','?'],
+ price:['#008474','×1,08','Стол · 4 250 MDL','Новая цена · 4 590 MDL','Пересчёт цен','↗'],
+ post:['#168dcc','12.04','Выставка в парке','Открытие в 10:00','Анонс в Telegram','➤'],
+ gift:['#6146ac','MDL','Подарочная карта','1 000 MDL','Подарок для Марии','✦'],
+ translate:['#2353bd','RO','Письменный стол','Birou · BR-120-W','Перевод карточки','A'],
+ rewrite:['#7e4eae','120','Стол · 120 × 60 см','Белый, без тумбы','Текст для витрины','✎'],
+ moderate:['#126891','03','Вопрос по статье','Нужен ответ автора','Комментарии','…'],
+ chat:['#137e74','5 см','Ширина стола 120 см','Ниша 115 см','Помощь покупателю','?']
+};
+const [tone,value,first,second,caption,symbol]=scenes[kind];
+const id='surface-'+kind+(small?'-s':'-l');
+---
+<svg viewBox="0 0 700 490" class:list={['panel-art',{exhibit:small}]} aria-hidden="true">
+<defs>
+<linearGradient id={id} x2=".9" y2=".85"><stop stop-color={tone}/><stop offset="1" stop-color="#0d2549"/></linearGradient>
+<filter id={id+'shade'} x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dy="18" dx="4" stdDeviation="17" flood-color="#052851" flood-opacity=".23"/></filter>
+</defs>
+<g transform="rotate(-7 350 230)" filter={'url(#'+id+'shade)'}>
+ <rect x="71" y="69" width="523" height="341" rx="25" fill="#aac6df"/>
+ <rect x="71" y="58" width="525" height="343" rx="25" fill="#fff"/>
+ <path d="M71 115V82Q71 58 95 58H572Q596 58 596 82V115" fill="#153357"/>
+ {[0,1,2].map(i=><circle cx={103+i*23} cy="87" r="6.5" fill={['#fc9571','#ffe4a2','#82d4cb'][i]}/>)}
+ <rect x="196" y="80" width="285" height="14" fill="#49688a" rx="7"/>
+ <text x="104" y="171" fill={tone} font-size="21" font-weight="700">{caption}</text>
+ <text x="104" y="231" fill="#10315a" font-size="29" font-weight="700">{first}</text>
+ <text x="104" y="274" fill="#344f6c" font-size="24">{second}</text>
+ <rect x="104" y="310" width="188" height="10" rx="5" fill="#d4e6f7"/><rect x="104" y="337" width="234" height="10" rx="5" fill="#d4e6f7"/>
+</g>
+<g transform="rotate(9 502 345)" filter={'url(#'+id+'shade)'}>
+ <rect x="387" y="254" width="236" height="154" rx="20" fill={'url(#'+id+')'}/>
+ <text x="410" y="359" font-weight="700" font-size="50" fill="white">{value}</text>
+ <circle cx="579" cy="280" r="36" fill="#ffce74" stroke="#fff" stroke-width="5"/>
+ <text x="579" y="294" text-anchor="middle" font-size="42" font-weight="700" fill="#113256">{symbol}</text>
+</g></svg>
+<style>.panel-art{width:100%;display:block;height:auto;font-family:"Segoe UI",Arial,sans-serif}</style>

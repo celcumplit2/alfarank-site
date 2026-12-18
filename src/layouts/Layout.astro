@@ -171,7 +171,7 @@ const structuredData = JSON.stringify([
         {ruPublic && area && area.orderHref!==Astro.url.pathname && <nav class="ru-trail" data-no-translate aria-label="Раздел проекта">
           <a href="/ru/cases/#work-projects">Проекты</a><a href={area.orderHref}>{area.title}</a>
 
-          <a href={work?.key==="real-estate-crm"?"#contact":"/ru/start-project/?direction="+area.id+(work?"&from="+work.key:"")}>Обсудить задачу →</a>
+          <a href={work?.key==="real-estate-crm"||work?.key.startsWith("work-")?"#contact":"/ru/start-project/?direction="+area.id+(work?"&from="+work.key:"")}>Обсудить задачу →</a>
         </nav>}
         <slot />
       </main>

@@ -1,0 +1,60 @@
+---
+import type {Work} from './catalog';
+const {work:w}=Astro.props as {work:Work};
+const groups:Record<string,{heading:string,filters:[string,string[]][],rows:[string,string,string,string][]}>={
+ 'air-broker':{heading:'Лондон → Бостон',filters:[['Маршрут',['Любой','Без пересадок']],['Прилёт',['Весь день','До 12:00']]],rows:[
+ ['Рейс A · 17:40','7 ч 35 мин · бизнес-класс','Без пересадок','После 12:00'],
+ ['Рейс B · 10:10','9 ч 15 мин · бизнес-класс','Через Дублин','До 12:00'],
+ ['Рейс C · 11:30','7 ч 50 мин · бизнес-класс','Без пересадок','До 12:00']
+ ]},
+ 'trucker-finder':{heading:'Поиск по анкетам',filters:[['Полуприцеп',['Любой','Тент','Рефрижератор']],['Начало работы',['Любой день','Понедельник','Пятница']]],rows:[
+ ['Алексей','Стаж 4 года · Чикаго','Тент','Понедельник'],['Марк','Стаж 7 лет · Чикаго','Рефрижератор','Пятница'],['Денис','Стаж 3 года · Чикаго','Рефрижератор','Понедельник'],['Сергей','Стаж 6 лет · Чикаго','Тент','Пятница']
+ ]},
+ 'alfa-services':{heading:'Подбор специалиста',filters:[['Город',['Все города','Кишинёв','Бельцы']],['Помощь',['Все услуги','Подключение техники','Ремонт сантехники']]],rows:[
+ ['Андрей · сегодня','Уточните, есть ли подвод воды.','Кишинёв','Подключение техники'],['Леонид · завтра','Укажите, где появилась течь.','Кишинёв','Ремонт сантехники'],['Антон · сегодня','Назовите модель стиральной машины.','Бельцы','Подключение техники'],['Игорь · завтра','Опишите неисправность смесителя.','Бельцы','Ремонт сантехники']
+ ]}
+};
+const data=groups[w.slug];
+---
+{w.options&&<>
+<div class="selector"><strong>{w.name}</strong>{w.options.map(([label],i)=><button type="button" data-tab={i} aria-pressed={i===0}>{label}</button>)}</div>
+<div class="workspace" aria-live="polite">{w.options.map(([,title,text,status],i)=><div data-pane={i} hidden={i!==0}><small>{w.type} · {w.name}</small><h3>{title}</h3><p>{text}</p><output>{status}</output></div>)}</div>
+</>}
+{data&&<>
+<div class="selector"><strong>{data.heading}</strong>{data.filters.map(([label,options])=><label>{label}<select data-native-select data-criterion>{options.map((v,i)=><option value={i?v:''}>{v}</option>)}</select></label>)}</div>
+<div class="workspace"><small aria-live="polite" data-total>Найдено вариантов — {data.rows.length}</small>
+{data.rows.map(([title,note,a,b])=><div class="result-row" data-values={JSON.stringify([a,b])}><b>{title}</b><span>{a} · {b}</span><p>{note}</p></div>)}</div>
+</>}
+{w.slug==='ecommerce-crm'&&<>
+<div class="selector"><strong>Согласование заказа</strong><label>Количество столов<select data-native-select data-qty>{[1,2,3].map(n=><option>{n}</option>)}</select></label><label><input type="checkbox" data-assembly/> Подъём и сборка за 1 000 MDL за заказ</label></div>
+<div class="workspace"><small>М-104 · Было 4 250 MDL</small><h3 data-sum>Итого 4 250 MDL</h3><p data-stock>Передать на склад · 1 шт.</p><output aria-live="polite" data-team>Самовывоз. Подготовить заказ к выдаче.</output></div>
+</>}
+<script>
+for(const box of document.querySelectorAll<HTMLElement>('[data-workbench]')){
+ const filters=Array.from(box.querySelectorAll<HTMLSelectElement>('[data-criterion]'));
+ for(const field of filters)field.addEventListener('change',()=>{
+  let count=0;
+  for(const row of box.querySelectorAll<HTMLElement>('[data-values]')){
+   const values=JSON.parse(row.dataset.values!);
+   row.hidden=filters.some((f,i)=>f.value&&f.value!==values[i]);
+   if(!row.hidden)count++;
+  }
+  box.querySelector('[data-total]')!.textContent=count?'Найдено вариантов — '+count:'Совпадений нет. Измените условия.';
+ });
+ const qty=box.querySelector<HTMLSelectElement>('[data-qty]');
+ const assembly=box.querySelector<HTMLInputElement>('[data-assembly]');
+ if(qty&&assembly)box.addEventListener('change',()=>{
+  const n=Number(qty.value);
+  box.querySelector('[data-sum]')!.textContent='Итого '+String(n*4250+(assembly.checked?1000:0)).replace(/(\d)(\d{3})$/,'$1 $2')+' MDL';
+  box.querySelector('[data-stock]')!.textContent='Передать на склад · '+n+' шт.';
+  box.querySelector('[data-team]')!.textContent=assembly.checked?'Доставка с подъёмом. Собрать на месте · '+n+' шт.':'Самовывоз. Подготовить заказ к выдаче.';
+ });
+}
+</script>
+<style>
+.selector label{font-size:17px;font-weight:600;min-width:0;margin-bottom:12px;flex:1 1 145px}
+.selector select{display:block;width:100%;color:#12315c;border:1px solid #a9c6e5;background:white;border-radius:7px;font:inherit;margin-top:6px;padding:12px 8px}
+.result-row{padding-block:12px;border-top:1px solid #cadcec;display:grid;gap:3px}
+.result-row span{color:#185ab5;font-size:.9em}.workbench .workspace .result-row p{font-size:.86em;margin:0}
+@media(min-width:761px){.selector label{flex:0 1 auto}}
+</style>

@@ -1,0 +1,74 @@
+---
+const {slug}=Astro.props;
+---
+{slug==='redirect-analyzer'&&<>
+ <div class="selector"><strong>Страницы WordPress</strong><label>Страница A<input data-text-a maxlength="120" value="Настройка доставки для магазина"/></label><label>Страница Б<input data-text-b maxlength="120" value="Настройка доставки для ресторана"/></label></div>
+ <div class="workspace"><small>Сходство заголовков</small><h3 data-score>60%</h3><progress max="100" value="60"></progress><output aria-live="polite" data-common>Общие слова · настройка, доставки, для</output></div>
+</>}
+{slug==='price-engine'&&<>
+ <div class="selector"><strong>Пересчёт цен</strong><label>Коэффициент <b data-factor>1,08</b><input type="range" data-price min="70" max="150" value="108" step="1"/></label><button type="button" data-reset-price>Вернуть исходные цены</button></div>
+ <div class="workspace"><small>Прайс · MDL</small><table><thead><tr><th>Товар</th><th>Было</th><th>Стало</th></tr></thead><tbody>{[['Стул',750],['Стол',4250],['Шкаф',5650]].map(([name,price])=><tr><td>{name}</td><td>{price}</td><td data-original={price}>{Number(price)*108/100}</td></tr>)}</tbody></table><output aria-live="polite" data-price-delta>Изменение · +8%</output></div>
+</>}
+{slug==='socialpush'&&<>
+ <div class="selector"><strong>Статья WordPress</strong><label>Заголовок<input maxlength="80" data-post-title value="Выставка откроется 12 апреля"/></label><label><input type="checkbox" data-summary checked/> Добавить описание</label></div>
+ <div class="workspace"><small>Telegram · Предпросмотр</small><div class="message"><b data-post-preview>Выставка откроется 12 апреля</b><p data-summary-copy>Начало в 10:00. Встречаемся у главного входа в городской парк.</p><span>Читать статью ↗</span></div></div>
+</>}
+{slug==='giftcard-builder'&&<>
+ <div class="selector"><strong>Подарок</strong><label>Кому<input maxlength="30" data-recipient value="Мария" autocomplete="off"/></label><div class="choices">{[500,1000,1500].map(n=><button type="button" data-amount={n} aria-pressed={n===1000}>{n} MDL</button>)}</div></div>
+ <div class="workspace"><div class="gift" aria-live="polite"><span>Подарочная карта</span><b data-gift-name>Мария</b><strong data-gift-value>1 000 MDL</strong><span>На покупки в магазине</span></div></div>
+</>}
+<script>
+for(const root of document.querySelectorAll<HTMLElement>('[data-workbench]')){
+ const input=(key:string)=>root.querySelector<HTMLInputElement>('[data-'+key+']');
+ const write=(key:string,text:string)=>{root.querySelector<HTMLElement>('[data-'+key+']')!.textContent=text};
+ const price=input('price');
+ if(price){
+  const calculate=()=>{
+   const k=Number(price.value);
+   write('factor',(k/100).toFixed(2).replace('.',','));
+   root.querySelectorAll<HTMLElement>('[data-original]').forEach(td=>td.textContent=(Number(td.dataset.original)*k/100).toLocaleString('ru-RU',{maximumFractionDigits:2}));
+   write('price-delta','Изменение · '+(k>100?'+':'')+(k-100)+'%');
+  };
+  price.oninput=calculate;
+  root.querySelector('button[data-reset-price]')!.addEventListener('click',()=>{price.value='100';calculate()});
+  calculate();
+ }
+ if(input('text-a')){
+  const words=(id:string)=>new Set(input(id)!.value.toLowerCase().match(/[\p{L}\p{N}]+/gu)??[]);
+  root.addEventListener('input',()=>{
+   const a=words('text-a'),b=words('text-b'),common=[...a].filter(t=>b.has(t)),all=new Set([...a,...b]);
+   const score=all.size?Math.round(100*common.length/all.size):0;
+   write('score',score+'%');root.querySelector('progress')!.value=score;
+   write('common',!a.size||!b.size?'Заполните оба заголовка':common.length?'Общие слова · '+common.join(', '):'Общих слов нет');
+  });
+ }
+ if(input('post-title'))root.addEventListener('input',()=>{
+  write('post-preview',input('post-title')!.value.trim()||'Введите заголовок');
+  root.querySelector<HTMLElement>('[data-summary-copy]')!.hidden=!input('summary')!.checked;
+ });
+ if(input('recipient')){
+  input('recipient')!.oninput=()=>write('gift-name',input('recipient')!.value.trim()||'Для вас');
+  const amounts=root.querySelectorAll<HTMLButtonElement>('[data-amount]');
+  amounts.forEach(b=>b.onclick=()=>{
+   amounts.forEach(el=>el.setAttribute('aria-pressed',String(b===el)));
+   write('gift-value',Number(b.dataset.amount).toLocaleString('ru-RU')+' MDL');
+  });
+ }
+}
+</script>
+<style>
+.selector label{display:block;font-size:16px;font-weight:600;width:100%;margin-top:12px}
+.selector input:not([type=checkbox]){display:block;width:100%;box-sizing:border-box;border-radius:7px;border:1px solid #abc5dd;padding:12px 10px;font-size:16px;margin-top:6px;background:white;color:#102c50}
+.selector input[type=range]{accent-color:#1154c8;min-height:44px}
+.workspace progress{width:100%;accent-color:#1266d1}
+.workspace table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.workspace :is(th,td){padding:10px 3px;text-align:right;border-bottom:1px solid #ccdfef}
+.workspace :is(th,td):first-child{text-align:left}
+.workspace td:last-child{color:#154dac;font-weight:700}
+.message{border-radius:15px 15px 15px 2px;padding:22px;background:#e4f5ff;max-width:440px;box-shadow:0 10px 40px #0f579314}
+.message span{color:#1756ac;font-weight:650;display:block;margin-top:15px}
+.workbench .workspace .message p{margin:10px 0}
+.gift{padding:clamp(20px,4vw,44px);border-radius:18px;background:radial-gradient(circle at 115% 120%,#dcb460 30%,transparent 30.3%),radial-gradient(circle at 95% 100%,transparent 32%,#ffde8a 32.3%, transparent 32.7%),linear-gradient(120deg,#0d2244,#2455ab);display:grid;color:white;gap:12px;max-width:520px;box-shadow:0 16px 42px #05214136}
+.workbench .gift strong{font-size:clamp(23px,3.2vw,44px);color:#ffe2a3;letter-spacing:0}
+.gift b{font-size:clamp(24px,2.3vw,35px)}.gift span{font-size:15px}
+</style>

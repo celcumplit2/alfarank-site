@@ -1,0 +1,101 @@
+---
+import MoreBench from './MoreBench.astro';
+import PluginBench from './PluginBench.astro';
+import Business from './Business.astro';
+import {Image} from 'astro:assets';
+import {media} from './media';
+import type {Work} from './catalog';
+const {work:w}=Astro.props as {work:Work};
+const companies=[
+ ['Бюро «Линия»','Предложение отправлено','Уточнить, сколько столов нужно для переговорной.'],
+ ['Мастерская «Лён»','Согласование','Подтвердить ткань и дату поставки кресел.'],
+ ['Студия «Парк»','Подготовка счёта','Узнать, на какую компанию выставить счёт.']
+];
+const articles=[
+ ['Русский','/ru/events/spring/','Открытие весенней выставки','12 апреля в 10:00 в городском парке откроется выставка цветов. Вход свободный.'],
+ ['Română','/ro/evenimente/primavara/','Deschiderea expoziției de primăvară','Pe 12 aprilie, la ora 10:00, în parcul orașului se deschide expoziția de flori. Intrarea este liberă.'],
+ ['English','/events/spring/','Spring exhibition opens','The flower show opens in the city park at 10:00 on 12 April. Admission is free.']
+];
+---
+<div class="workbench" data-workbench={w.slug}>
+<Business work={w}/>
+<PluginBench slug={w.slug}/>
+<MoreBench slug={w.slug}/>
+{w.scenes&&<>
+  <div class="selector"><strong>{w.name}</strong>{w.scenes.map(([label],i)=><button type="button" data-tab={i} aria-pressed={i===0}>{label}</button>)}</div>
+  <div class="workspace scene-view" aria-live="polite">{w.scenes.map(([label,asset,desc],i)=><figure data-pane={i} hidden={i!==0}><Image src={media(asset)} width={Math.min(media(asset).width,1500)} format="webp" quality={86} alt={label} loading="lazy"/><figcaption>{desc}</figcaption></figure>)}</div>
+</>}
+{w.slug==='sales-tracker'&&<>
+ <div class="selector"><strong>Мои клиенты</strong>{companies.map(([name,stage],i)=><button type="button" data-tab={i} aria-pressed={i===0}>{name}<small>{stage}</small></button>)}</div>
+ <div class="workspace"><small>Следующий звонок</small>
+ {companies.map(([name,,task],i)=><div data-pane={i} hidden={i!==0}><h3>{name}</h3><p>{task}</p>
+ <div class="choices">{['Сегодня','Завтра','Через неделю'].map((v,j)=><button type="button" data-when={j} aria-pressed={j===0}>{v}</button>)}</div></div>)}
+ <output aria-live="polite">Сегодня · 3 звонка</output><ul>{companies.map(([name])=><li>{name}</li>)}</ul></div>
+</>}
+{w.slug==='anomaly-ticket'&&<>
+ <div class="selector"><strong>Повторный поиск</strong>{['Снова 890 €','Цена выросла до 1 850 €','Мест больше нет'].map((v,i)=><button type="button" data-tab={i} aria-pressed={i===0}>{v}</button>)}</div>
+ <div class="workspace"><small>Париж → Нью-Йорк · Бизнес-класс</small>
+ <h3>Первый запрос — 890 €</h3>
+ <p>Медиана по маршруту — 1 850 €</p><div class="fareline"><i></i></div>
+ {['890 € · Тариф подтвердился. Агент может открыть предложение и проверить правила возврата.','1 850 € · Цена вернулась к обычной. Предложение не попадёт в подборку.','Предложение исчезло. Отправлять клиенту старую цену нельзя.'].map((v,i)=><output data-pane={i} hidden={i!==0}>{v}</output>)}</div>
+</>}
+{w.slug==='checontai'&&<>
+ <div class="selector"><strong>Замечания редактора</strong>{['Повтор слова','Нет точного срока','Название кнопки'].map((v,i)=><button type="button" data-tab={i} aria-pressed={i===0}>{v}</button>)}</div>
+ <div class="workspace"><small>Страница магазина · Доставка</small>
+ {[
+ ['Доставка по городу доступна в день доставки заказа.','Повтор мешает понять, когда привезут заказ.','По городу привозим заказ в день покупки.'],
+ ['Мы доставим заказ в кратчайшие сроки.','Замените оценку на проверяемый срок.','Заказы до 14:00 привезём сегодня до 20:00.'],
+ ['Для расчёта доставки нажмите «Рассчитать доставку».','Название кнопки должно совпадать с интерфейсом.','Нажмите «Рассчитать доставку», чтобы узнать стоимость.']
+ ].map(([before,reason,after],i)=><div data-pane={i} hidden={i!==0}><h3 data-draft={before} data-edit={after}>{before}</h3><p>{reason}</p><button type="button" data-edit-toggle aria-pressed="false">Показать правку</button></div>)}</div>
+</>}
+{w.slug==='checontai'&&<div class="editor-views">{[['checontai-evidence.webp','Замечания в редакторе'],['checontai-queue.webp','Список проверенных материалов']].map(([n,label])=><figure><Image src={media(n)} format="webp" alt={label}/><figcaption>{label}</figcaption></figure>)}</div>}
+{w.slug==='drone-universe'&&<>
+ <div class="selector"><strong>Ангар · 05</strong>{[0,1,2,3,4].map(i=><button type="button" data-tab={i} aria-pressed={i===0}>{['Скаут','Стрелок','Защитник','Поддержка','Осадная'][i]}</button>)}</div>
+ <div class="workspace hangar">{[0,1,2,3,4].map(i=><img data-pane={i} hidden={i!==0} src={'/drone-universe/pick'+i+'.webp'} loading="lazy" alt={'Машина из ангара '+(i+1)}/>)}</div>
+</>}
+{w.slug==='blog-engine'&&<>
+ <div class="selector"><strong>Версии статьи</strong>{articles.map(([name],i)=><button type="button" data-tab={i} aria-pressed={i===0}>{name}</button>)}</div>
+ <div class="workspace">{articles.map(([,path,title,body],i)=><div data-pane={i} hidden={i!==0} lang={['ru','ro','en'][i]}><small>{path}</small><h3>{title}</h3><p>{body}</p></div>)}</div>
+</>}
+{w.slug==='storefront'&&<>
+ <div class="selector"><strong>Витрины</strong><button type="button" data-tab="0" aria-pressed="true">Mobila Moldova</button><button type="button" data-tab="1" aria-pressed="false">NIKET</button></div>
+ <div class="workspace"><div data-pane="0"><small>Корзина · 1 товар</small><h3>Стол — 4 250 MDL</h3>
+ <label><input type="checkbox" data-delivery/> Доставка с подъёмом и сборкой · 1 000 MDL</label><output aria-live="polite">Итого 4 250 MDL</output></div>
+ <div data-pane="1" hidden><small>Летние шины</small><h3>Маркировка шины</h3><div class="choices">{['185/65 R15','205/55 R16','225/45 R17'].map((v,i)=><button type="button" data-size={i} aria-pressed={i===0}>{v}</button>)}</div><output aria-live="polite">Ширина 185 мм · профиль 65% · диск 15″</output></div></div>
+</>}
+</div>
+<script>
+for(const root of document.querySelectorAll<HTMLElement>('[data-workbench]')){
+ root.addEventListener('click',event=>{
+  const button=(event.target as Element).closest('button');
+  if(!button)return;
+  const {tab,when,size}=button.dataset;
+  if(tab!==undefined){
+   root.querySelectorAll<HTMLElement>('[data-pane]').forEach(el=>el.hidden=el.dataset.pane!==tab);
+   root.querySelectorAll('[data-tab]').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
+  }
+  if(when!==undefined){
+   const panel=button.closest<HTMLElement>('[data-pane]')!;
+   panel.querySelectorAll('[data-when]').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
+   root.querySelectorAll('li')[Number(panel.dataset.pane)].hidden=when!=='0';
+   const n=root.querySelectorAll('li:not([hidden])').length;
+   root.querySelector('output')!.value=n?'Сегодня · '+n+(n===1?' звонок':' звонка'):'На сегодня звонков нет';
+  }
+  if(size!==undefined){
+   root.querySelectorAll('[data-size]').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
+   const [a,b,c]=button.innerText.split(/\/| R/);
+   root.querySelector('[data-pane="1"] output')!.textContent='Ширина '+a+' мм · профиль '+b+'% · диск '+c+'″';
+  }
+  if(button.hasAttribute('data-edit-toggle')){
+   const h=button.parentElement!.querySelector<HTMLElement>('[data-draft]')!;
+   const edited=button.getAttribute('aria-pressed')!=='true';
+   h.textContent=(edited?h.dataset.edit:h.dataset.draft)!;
+   button.textContent=edited?'Вернуть исходный текст':'Показать правку';
+   button.setAttribute('aria-pressed',String(edited));
+  }
+ });
+ root.querySelector<HTMLInputElement>('[data-delivery]')?.addEventListener('change',e=>{
+  root.querySelector('output')!.value=(e.target as HTMLInputElement).checked?'Итого 5 250 MDL':'Итого 4 250 MDL';
+ });
+}
+</script>

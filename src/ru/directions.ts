@@ -1,3 +1,4 @@
+import {previewWorks,workUrl} from "./works/catalog";
 import merged from "./merged.json";
 import { commercialServices } from "@/data/services";
 import { portfolioProjects, getPortfolioEvidence } from "@/data/portfolio-projects";
@@ -48,8 +49,12 @@ const examples=Object.entries(cards).map(([key,[need,name,description,type,actio
  const href=(merged as Record<string,string>)[route]??route;
  return {key,need,name,description,type,action,href,tryHref:href.includes('#')?href:target.startsWith('/')?target:href+target,interactive:target.startsWith('#'),detail:product&&story?'/ru'+story.route:undefined,tech:[...new Set(tech)],group:directions.find(g=>g.ids.includes(key)&&!(key==='furniphotocad'&&g.order===2))!,art:story?.art};
 });
-export const projects=examples.filter(p=>!p.href.includes("#"));
-export const findProject=(key:string)=>examples.find(p=>p.key===key)!;
+const additions=previewWorks.map(w=>{
+ const href=workUrl(w.slug), group=directions[w.group-1],key='work-'+w.slug;
+ return {key,need:w.title.join(" "),name:w.name,description:w.lead,type:w.type,action:w.action,href,tryHref:href+"#demo",interactive:true,group,tech:[],detail:undefined,art:undefined};
+});
+export const projects=[...examples.filter(p=>!p.href.includes("#")),...additions];
+export const findProject=(key:string)=>examples.find(p=>p.key===key)??additions.find(p=>p.key===key)!;
 export function context(path:string){
  const item=projects.find(p=>p.href===path||p.detail===path||p.tryHref===path);
  const group=directions.find(d=>d.href===path||d.orderHref===path)??item?.group??(path==='/ru/3d/furniture/'?directions[7]:undefined);

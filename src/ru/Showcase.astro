@@ -74,11 +74,11 @@ const situations=['Следующий контакт','Показ объекта
 <Directory/>
 <section class="wrap works" id="work-projects"><h2 id="programs">Все проекты</h2>
 <form class="filters" data-filter>
-<select data-native-select aria-label="Категория проекта" name="area"><option value="">Все категории</option>{directions.map((d,i)=>list.some(p=>d.ids.includes(p.key))&&<option value={d.id}>{["Сайты","Магазины","CRM","Программы","Мониторинг","WordPress","SEO и языки","3D и игры"][i]}</option>)}</select>
+<select data-native-select aria-label="Категория проекта" name="area"><option value="">Все категории</option>{directions.map((d,i)=>list.some(p=>d.ids.includes(p.key)||p.group===d)&&<option value={d.id}>{["Сайты","Магазины","CRM","Программы","Мониторинг","WordPress","SEO и языки","3D и игры"][i]}</option>)}</select>
 <select data-native-select name="kind" aria-label="Тип проекта"><option value="">Все типы проектов</option>{[...new Set(list.map(p=>p.type))].map(t=><option>{t}</option>)}</select>
 <label><input type="checkbox" name="app"/> Программы</label><label><input type="checkbox" name="demo"/> Можно попробовать</label>
 <button type="reset">Сбросить</button><output aria-live="polite"></output></form>
-<div class="rows">{list.map((p,i)=><article data-wide={(list.length===2||list.length===4||list.length===5&&i<2||list.length>6&&i%5<2)||undefined} data-solo={list.length===1||undefined} data-app={String(p.href.includes("/programs/"))} data-demo={String(p.interactive||p.key==="reper-real-estate-website")} data-area={directions.filter(d=>d.ids.includes(p.key)).map(d=>d.id).join("|")} data-kind={p.type}>
+<div class="rows">{list.map((p,i)=><article id={p.key.startsWith("work-")?p.key:undefined} data-wide={(list.length===2||list.length===4||list.length===5&&i<2||list.length>6&&i%5<2)||undefined} data-solo={list.length===1||undefined} data-app={String(p.href.includes("/programs/")||p.type==="Программа")} data-demo={String(p.interactive||p.key==="reper-real-estate-website")} data-area={directions.filter(d=>d.ids.includes(p.key)||d===p.group).map(d=>d.id).join("|")} data-kind={p.type}>
 <a class="print" href={p.href} aria-label={p.name}><Exhibit id={p.key} proof={false} size={740}/></a>
 <div><small>{p.type} · {p.name}</small><h3><a href={p.href}>{p.need}</a></h3><p>{p.description}</p>
 <a class="act" href={p.tryHref}>{p.action} ↗</a></div>
@@ -124,6 +124,7 @@ for(const f of document.querySelectorAll<HTMLFormElement>('[data-filter]')){
 </script>
 
 <style>
+.rows article[id]{scroll-margin-top:110px}
 .atlas .editorial-proof{position:relative;z-index:2;line-height:1.36;font-size:clamp(17px,1.45vw,23px);padding:1rem 0;border-top:1px solid currentColor}
 .editorial-proof small{display:block;opacity:.74;margin-bottom:.45rem;font-size:.77rem}
 .editorial-proof mark{background:#b9efff;color:#092744}
