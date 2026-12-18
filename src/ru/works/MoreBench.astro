@@ -1,15 +1,16 @@
 ---
+import {media} from './media';
 const {slug}=Astro.props;
 const ranks=['♜♞♝♛♚♝♞♜','♟♟♟♟♟♟♟♟','        ','        ','        ','        ','♙♙♙♙♙♙♙♙','♖♘♗♕♔♗♘♖'];
 const moves=[['Старт','Начальная позиция'],['1. e4','Белая пешка идёт с e2 на e4.'],['1… d5','Чёрная пешка идёт с d7 на d5.'],['2. exd5','Белая пешка с e4 берёт чёрную на d5.']];
 ---
 {slug==='wowfare'&&<>
  <div class="selector"><strong>Параметры поездки</strong><label><input type="checkbox" data-round checked/> Туда и обратно</label><label>Вылет<input type="date" value="2027-05-16" data-date-start/></label><label>Возвращение<input type="date" value="2027-05-22" data-date-end/></label></div>
- <div class="workspace"><small>Эконом · 1 пассажир</small><h3>Нью-Йорк → Лиссабон</h3><output data-trip aria-live="polite">16.05.2027 → 22.05.2027</output></div>
+ <div class="workspace"><div class="ticket-route" style={{backgroundImage:'linear-gradient(90deg,#101938ac,#10193866),url('+media('studio-lisbon.webp').src+')'}}><b>NYC</b><span data-direction>⇄</span><b>LIS</b></div><small>Эконом · 1 пассажир</small><h3>Нью-Йорк → Лиссабон</h3><output data-trip aria-live="polite">16.05.2027 → 22.05.2027</output></div>
 </>}
 {slug==='trek-movers'&&<>
  <div class="selector"><strong>Особенности переезда</strong>{['Лифта нет','Нужна упаковка','Разобрать стол','Парковка у соседнего дома'].map(label=><label><input type="checkbox" data-move value={label}/> {label}</label>)}</div>
- <div class="workspace"><small>Квартира · две комнаты</small><h3>Пасадена → Глендейл</h3><p>Коробки, диван, обеденный стол и четыре стула.</p><output data-inventory aria-live="polite">Дополнительных условий нет</output></div>
+ <div class="workspace"><div class="move-route"><img src={media('studio-pasadena.webp').src} alt="" loading="lazy"/><b data-count>0 из 4</b></div><small>Квартира · две комнаты</small><h3>Пасадена → Глендейл</h3><p>Коробки, диван, обеденный стол и четыре стула.</p><output data-inventory aria-live="polite">Дополнительных условий нет</output></div>
 </>}
 {slug==='powder-and-pike'&&<>
  <div class="selector"><strong>Партия · 01</strong>{moves.map(([label],i)=><button type="button" data-turn={i} aria-pressed={i===0}>{label}</button>)}</div>
@@ -37,6 +38,7 @@ for(const box of document.querySelectorAll<HTMLElement>('[data-workbench]')){
  if(get('round')){
   const draw=()=>{
    const both=get('round').checked,from=get('date-start').value,to=get('date-end').value;
+   get('direction').textContent=both?'⇄':'→';
    get('date-end').parentElement!.hidden=!both;
    const day=(d:string)=>d.split('-').reverse().join('.');
    get('trip').textContent=(!from||both&&!to)?'Выберите даты':both&&from>to?'Возвращение раньше вылета. Проверьте дату.':day(from)+(both?' → '+day(to):' · в одну сторону');
@@ -44,6 +46,7 @@ for(const box of document.querySelectorAll<HTMLElement>('[data-workbench]')){
   box.addEventListener('input',draw);draw();
  }
  if(get('inventory'))box.addEventListener('change',()=>{
+  get('count').textContent=box.querySelectorAll('[data-move]:checked').length+' из 4';
   get('inventory').textContent=Array.from(box.querySelectorAll<HTMLInputElement>('[data-move]:checked')).map(el=>el.value).join(' · ')||'Дополнительных условий нет';
  });
  const turns=box.querySelectorAll<HTMLButtonElement>('[data-turn]');

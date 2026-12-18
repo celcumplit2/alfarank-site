@@ -1,4 +1,5 @@
 ---
+import {media} from './media';
 const steps=[
  ['02 апреля','Источник','Рекомендация водителя','Рекрутер Мария','Отклик привязан к каналу «Рекомендации». Следующий шаг — уточнить опыт работы и доступность.','Новый отклик'],
  ['04 апреля','Собеседование','Условия согласованы','Рекрутер Мария','Есть опыт на рефрижераторе. Водитель готов выехать из Чикаго 10 апреля. Диспетчеру нужно подтвердить фактический выход.','Ждём первый рейс'],
@@ -8,6 +9,8 @@ const steps=[
 ---
 <div class="selector"><strong>TrackDriver OS</strong>{steps.map(([date,name],i)=><button type="button" data-tab={i} aria-pressed={i===0}>{name}<small>{date}</small></button>)}</div>
 <div class="workspace" aria-live="polite">{steps.map(([date,,title,who,text,result],i)=><div data-pane={i} hidden={i!==0}>
+<div class="driver-path">{['Отклик','Интервью','Рейс','Выплата'].map((item,n)=><span class:list={{past:i >= n}}>{i > n ?'✓':n+1}　{item}</span>)}</div>
+{i===0&&<img class="driver-pic" src={media('studio-driver.webp').src} alt="" loading="lazy"/>}
 <small>{date} · {who}</small><h3>{title}</h3><p>{text}</p>
 {i===3&&<div class="period">
 <label>Первый рейс<input data-start type="date" value="2026-04-10" min="2026-01-01" max="2026-12-31"/></label>

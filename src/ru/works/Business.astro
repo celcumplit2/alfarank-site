@@ -1,4 +1,5 @@
 ---
+import {media} from './media';
 import TaskView from './TaskView.astro';
 import type {Work} from './catalog';
 const {work:w}=Astro.props as {work:Work};
@@ -16,19 +17,61 @@ const data=groups[w.slug];
 ---
 {w.options&&<>
 <div class="selector"><strong>{w.name}</strong>{w.options.map(([label],i)=><button type="button" data-tab={i} aria-pressed={i===0}>{label}</button>)}</div>
-<div class="workspace" aria-live="polite">{w.options.map(([,title,text,status],i)=><div data-pane={i} hidden={i!==0}><TaskView slug={w.slug} index={i}/><h3>{title}</h3><p>{text}</p><output>{status}</output></div>)}</div>
+<div class="workspace" aria-live="polite">{w.options.map(([,title,text,status],i)=><div data-pane={i} hidden={i!==0}><TaskView slug={w.slug} index={i}/><h3>{title}</h3><p>{text}</p>
+{w.slug==='site-aware-chat'&&i===0&&<label class="niche">Ширина ниши · <b data-space>115</b> см<input type="range" min="95" max="145" value="115" data-niche/></label>}
+{w.slug==='community-agent'&&<div class="choices">{['Ответить','На проверку','Скрыть контакты'].map((v,j)=><button type="button" data-moderate={j} aria-pressed="false">{v}</button>)}</div>}
+{w.slug==='trm'&&i===2&&<label class="proof-check"><input type="checkbox" data-proof/> Подписанная накладная получена</label>}
+{w.slug==='claimscore'&&i===0&&<label class="niche">Заявок за апрель · <b data-april>140</b><input type="range" min="60" max="180" value="140" data-demand/></label>}
+{w.slug==='field-service'&&i===2&&<label class="proof-check"><input type="checkbox" data-supply/> Деталь доставили бригаде</label>}
+<output>{status}</output></div>)}</div>
 </>}
 {data&&<>
 <div class="selector"><strong>{data.heading}</strong>{data.filters.map(([label,options])=><label>{label}<select data-native-select data-criterion>{options.map((v,i)=><option value={i?v:''}>{v}</option>)}</select></label>)}</div>
 <div class="workspace"><small aria-live="polite" data-total>Найдено вариантов — {data.rows.length}</small>
-{data.rows.map(([title,note,a,b])=><div class="result-row" data-values={JSON.stringify([a,b])}><b>{title}</b><span>{a} · {b}</span><p>{note}</p></div>)}</div>
+{data.rows.map(([title,note,a,b])=><div class="result-row" data-values={JSON.stringify([a,b])}>{w.slug==='air-broker'?<>
+<div class="flight-number">{title.split(' · ')[0]}</div>
+<div class="flight-segment"><span>Лондон</span><i>{a==='Без пересадок'?'✈':'●'}</i><span>Бостон</span></div>
+<b>{title.split(' · ')[1]}</b><span>{a}</span><p>{note}</p>
+</>:<><img src={media(b==='Ремонт сантехники'?'studio-sink.webp':'studio-plumber.webp').src} alt="" loading="lazy"/><b>{title}</b><span>{a} · {b}</span><p>{note}</p></>}</div>)}</div>
 </>}
 {w.slug==='ecommerce-crm'&&<>
 <div class="selector"><strong>Согласование заказа</strong><label>Количество столов<select data-native-select data-qty>{[1,2,3].map(n=><option>{n}</option>)}</select></label><label><input type="checkbox" data-assembly/> Подъём и сборка за 1 000 MDL за заказ</label></div>
-<div class="workspace"><small>М-104 · Было 4 250 MDL</small><h3 data-sum>Итого 4 250 MDL</h3><p data-stock>Передать на склад · 1 шт.</p><output aria-live="polite" data-team>Самовывоз. Подготовить заказ к выдаче.</output></div>
+<div class="workspace"><small>М-104 · Было 4 250 MDL</small><div class="order-item"><img src={media('studio-desk.webp').src} alt="Письменный стол"/><div><b>Стол · BR-120-W</b><div data-line>1 × 4 250 MDL</div><div data-extra>Самовывоз</div></div></div><h3 data-sum>Итого 4 250 MDL</h3><p data-stock>Передать на склад · 1 шт.</p><output aria-live="polite" data-team>Самовывоз. Подготовить заказ к выдаче.</output></div>
 </>}
 <script>
 for(const box of document.querySelectorAll<HTMLElement>('[data-workbench]')){
+ const el=(s:string)=>box.querySelector<HTMLElement>(s)!;
+ const niche=box.querySelector<HTMLInputElement>('[data-niche]');
+ if(niche)niche.oninput=()=>{
+   const value=Number(niche.value),diff=value-120;
+   el('[data-space]').textContent=String(value);
+   el('[data-pane="0"] h3').textContent='«Стол встанет в нишу '+value+' см?»';
+   el('[data-pane="0"] p').textContent='Ширина стола 120 см. '+(diff===0?'Размеры совпадают. Зазора не останется.':diff>0?'По ширине подходит. Запас '+diff+' см.':'Не поместится. Не хватает '+(-diff)+' см.');
+ };
+ box.querySelectorAll<HTMLButtonElement>('[data-moderate]').forEach(btn=>btn.onclick=()=>{
+   const pane=btn.closest<HTMLElement>('[data-pane]')!;
+   pane.querySelectorAll('button').forEach(v=>v.setAttribute('aria-pressed',String(v===btn)));
+   const recommended=['Ответить со ссылкой на программу','Передать модератору для проверки','Скрыть контакты и продолжить в личном канале'][Number(pane.dataset.pane)];
+   pane.querySelector('output')!.textContent=(btn.dataset.moderate===pane.dataset.pane?'Подходит. ':'Сравните с правилом редакции. ')+recommended;
+ });
+ const proof=box.querySelector<HTMLInputElement>('[data-proof]');
+ if(proof)proof.onchange=()=>el('[data-pane="2"] output').textContent=proof.checked?'Документы готовы к передаче в бухгалтерию':'Проверить документы';
+ const demand=box.querySelector<HTMLInputElement>('[data-demand]');
+ if(demand)demand.oninput=()=>{
+   const k=Number(demand.value);
+   el('[data-april]').textContent=el('.index-chart div+div b').textContent=String(k);
+   el('.index-chart div+div').style.width=(k/180*100)+'%';
+   el('[data-pane="0"] h3').textContent=k===100?'«Число заявок не изменилось»':'«Число заявок '+(k>100?'выросло':'снизилось')+' на '+Math.abs(k-100)+'%»';
+ };
+ const supply=box.querySelector<HTMLInputElement>('[data-supply]');
+ if(supply)supply.onchange=()=>{
+   const ready=supply.checked,row=el('[data-pane="2"] .bar.selected');
+   row.querySelector<HTMLElement>('.leg1')!.hidden=ready;
+   row.querySelector('b:last-child')!.textContent=ready?'15 мин':'45 мин';
+   el('[data-pane="2"] h3').textContent=ready?'Прибытие в 10:15':'Прибытие в 10:45';
+   el('[data-pane="2"] p').textContent=ready?'Запчасть уже у мастера. Бригада выезжает сразу.':'До объекта 15 минут. Перед выездом нужно забрать деталь со склада, на это уйдёт ещё 30 минут.';
+   el('[data-pane="2"] output').textContent=ready?'Через 15 минут':'Через 45 минут';
+ };
  const filters=Array.from(box.querySelectorAll<HTMLSelectElement>('[data-criterion]'));
  for(const field of filters)field.addEventListener('change',()=>{
   let count=0;
@@ -43,6 +86,8 @@ for(const box of document.querySelectorAll<HTMLElement>('[data-workbench]')){
  const assembly=box.querySelector<HTMLInputElement>('[data-assembly]');
  if(qty&&assembly)box.addEventListener('change',()=>{
   const n=Number(qty.value);
+  box.querySelector('[data-line]')!.textContent=n+' × 4 250 MDL';
+  box.querySelector('[data-extra]')!.textContent=assembly.checked?'Подъём и сборка · +1 000 MDL':'Самовывоз';
   box.querySelector('[data-sum]')!.textContent='Итого '+String(n*4250+(assembly.checked?1000:0)).replace(/(\d)(\d{3})$/,'$1 $2')+' MDL';
   box.querySelector('[data-stock]')!.textContent='Передать на склад · '+n+' шт.';
   box.querySelector('[data-team]')!.textContent=assembly.checked?'Доставка с подъёмом. Собрать на месте · '+n+' шт.':'Самовывоз. Подготовить заказ к выдаче.';

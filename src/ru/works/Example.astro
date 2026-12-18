@@ -29,7 +29,7 @@ const articles=[
 </>}
 {w.slug==='sales-tracker'&&<>
  <div class="selector"><strong>Мои клиенты</strong>{companies.map(([name,stage],i)=><button type="button" data-tab={i} aria-pressed={i===0}>{name}<small>{stage}</small></button>)}</div>
- <div class="workspace"><small>Следующий звонок</small>
+ <div class="workspace"><div class="call-stats">{['Сегодня','Завтра','Через неделю'].map((label,i)=><div>{label}<b data-calls={i}>{i?0:3}</b></div>)}</div><small>Следующий звонок</small>
  {companies.map(([name,,task],i)=><div data-pane={i} hidden={i!==0}><h3>{name}</h3><p>{task}</p>
  <div class="choices">{['Сегодня','Завтра','Через неделю'].map((v,j)=><button type="button" data-when={j} aria-pressed={j===0}>{v}</button>)}</div></div>)}
  <output aria-live="polite">Сегодня · 3 звонка</output><ul>{companies.map(([name])=><li>{name}</li>)}</ul></div>
@@ -38,7 +38,14 @@ const articles=[
  <div class="selector"><strong>Повторный поиск</strong>{['Снова 890 €','Цена выросла до 1 850 €','Мест больше нет'].map((v,i)=><button type="button" data-tab={i} aria-pressed={i===0}>{v}</button>)}</div>
  <div class="workspace"><small>Париж → Нью-Йорк · Бизнес-класс</small>
  <h3>Первый запрос — 890 €</h3>
- <p>Медиана по маршруту — 1 850 €</p><div class="fareline"><i></i></div>
+ <p>Медиана по маршруту — 1 850 €</p><svg class="trend" viewBox="0 0 480 142" role="img" aria-label="Сравнение цены с медианой">
+ <path d="M15 28H462M15 108H462" stroke="#b5c8df" stroke-dasharray="4 3"/>
+ <text x="15" y="21" font-size="16" fill="#42546c">1 850 €</text>
+ <path d="M18 28H105L226 108" fill="none" stroke="#788ba8" stroke-width="4"/>
+ <path d="M226 108H437" data-curve stroke="#009275" stroke-width="5" fill="none"/>
+ <circle cx="226" cy="108" r="7" fill="#164aba"/><text x="205" y="136" fill="#214789" font-size="16">890 €</text>
+ <text data-fare-end x="454" y="85" fill="#193655" text-anchor="end" font-size="21" font-weight="700">890 €</text>
+ </svg>
  {['890 € · Тариф подтвердился. Агент может открыть предложение и проверить правила возврата.','1 850 € · Цена вернулась к обычной. Предложение не попадёт в подборку.','Предложение исчезло. Отправлять клиенту старую цену нельзя.'].map((v,i)=><output data-pane={i} hidden={i!==0}>{v}</output>)}</div>
 </>}
 {w.slug==='checontai'&&<>
@@ -57,13 +64,13 @@ const articles=[
 </>}
 {w.slug==='blog-engine'&&<>
  <div class="selector"><strong>Версии статьи</strong>{articles.map(([name],i)=><button type="button" data-tab={i} aria-pressed={i===0}>{name}</button>)}</div>
- <div class="workspace">{articles.map(([,path,title,body],i)=><div data-pane={i} hidden={i!==0} lang={['ru','ro','en'][i]}><small>{path}</small><h3>{title}</h3><p>{body}</p></div>)}</div>
+ <div class="workspace">{articles.map(([,path,title,body],i)=><div data-pane={i} hidden={i!==0} lang={['ru','ro','en'][i]}><small>{path}</small><img class="news-photo" src={media("studio-tulips.webp").src} alt="" loading="lazy"/><h3>{title}</h3><p>{body}</p></div>)}</div>
 </>}
 {w.slug==='storefront'&&<>
  <div class="selector"><strong>Витрины</strong><button type="button" data-tab="0" aria-pressed="true">Mobila Moldova</button><button type="button" data-tab="1" aria-pressed="false">NIKET</button></div>
- <div class="workspace"><div data-pane="0"><small>Корзина · 1 товар</small><h3>Стол — 4 250 MDL</h3>
+ <div class="workspace"><div data-pane="0"><img class="catalog-sample" src={media("studio-desk.webp").src} alt="Письменный стол" loading="lazy"/><small>Корзина · 1 товар</small><h3>Стол — 4 250 MDL</h3>
  <label><input type="checkbox" data-delivery/> Доставка с подъёмом и сборкой · 1 000 MDL</label><output aria-live="polite">Итого 4 250 MDL</output></div>
- <div data-pane="1" hidden><small>Летние шины</small><h3>Маркировка шины</h3><div class="choices">{['185/65 R15','205/55 R16','225/45 R17'].map((v,i)=><button type="button" data-size={i} aria-pressed={i===0}>{v}</button>)}</div><output aria-live="polite">Ширина 185 мм · профиль 65% · диск 15″</output></div></div>
+ <div data-pane="1" hidden><img class="catalog-sample" src={media("studio-tire.webp").src} alt="Пример шины" loading="lazy"/><small>Летние шины</small><h3>Маркировка шины</h3><div class="choices">{['185/65 R15','205/55 R16','225/45 R17'].map((v,i)=><button type="button" data-size={i} aria-pressed={i===0}>{v}</button>)}</div><output aria-live="polite">Ширина 185 мм · профиль 65% · диск 15″</output></div></div>
 </>}
 </div>
 <script>
@@ -73,6 +80,13 @@ for(const root of document.querySelectorAll<HTMLElement>('[data-workbench]')){
   if(!button)return;
   const {tab,when,size}=button.dataset;
   if(tab!==undefined){
+   const curve=root.querySelector('[data-curve]');
+   if(curve){
+    const index=Number(tab),label=root.querySelector('[data-fare-end]')!;
+    curve.setAttribute('d',['M226 108H437','M226 108L437 28','M226 108h0'][index]);
+    curve.setAttribute('stroke',index===1?'#b9511d':'#009275');
+    label.textContent=['890 €','1 850 €','Нет мест'][index];label.setAttribute('y',index===1?'59':'85');
+   }
    root.querySelectorAll<HTMLElement>('[data-pane]').forEach(el=>el.hidden=el.dataset.pane!==tab);
    root.querySelectorAll('[data-tab]').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
   }
@@ -81,6 +95,7 @@ for(const root of document.querySelectorAll<HTMLElement>('[data-workbench]')){
    panel.querySelectorAll('[data-when]').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
    root.querySelectorAll('li')[Number(panel.dataset.pane)].hidden=when!=='0';
    const n=root.querySelectorAll('li:not([hidden])').length;
+   root.querySelectorAll<HTMLElement>('[data-calls]').forEach(el=>el.textContent=String(root.querySelectorAll('[data-when="'+el.dataset.calls+'"][aria-pressed="true"]').length));
    root.querySelector('output')!.value=n?'Сегодня · '+n+(n===1?' звонок':' звонка'):'На сегодня звонков нет';
   }
   if(size!==undefined){

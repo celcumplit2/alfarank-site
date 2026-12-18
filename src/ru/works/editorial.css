@@ -1,0 +1,24 @@
+.ru-work .product-hero h1{font-size:clamp(39px,4.55vw,70px);line-height:1.05;hyphens:auto;overflow-wrap:break-word}
+.ru-work .compare-use{padding-top:0}
+.ru-work .compare-use h2,.ru-work .brief h2,.ru-work .decisions h2{max-width:28ch;margin-bottom:clamp(26px,3vw,46px)}
+.ru-work .use-pair,.ru-work .brief-copy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,4vw,68px)}
+.ru-work .use-pair>div{padding:clamp(22px,2.8vw,44px);background:#f1f6fc;border-radius:20px;border-top:4px solid #185ec0}
+.ru-work .use-pair>div+div{background:#eef9f7;border-color:#098073}
+.ru-work :is(.use-pair,.try-review) h3{font-size:clamp(23px,2.05vw,32px);line-height:1.16;text-wrap:balance;letter-spacing:-.035em;margin:0 0 16px}
+.ru-work :is(.use-pair,.try-review,.method-story,.brief) p{font-size:clamp(17px,1.28vw,21px);line-height:1.6;margin:0;color:#294966}
+.ru-work .try-review{padding-top:36px;margin-top:42px;border-top:1px solid #ffffff45}
+.ru-work .try-review p,.ru-work .brief p{color:#e2eefc}
+.ru-work .try-review h3{color:#fff;margin-bottom:26px}
+.ru-work .method-story .product-shell{display:grid;grid-template-columns:38fr 55fr;gap:7%;align-items:start}
+.ru-work .method-story p+p{margin-top:1em}
+.ru-work .method-story h2{font-size:clamp(30px,3vw,48px);text-wrap:balance}
+.ru-work .brief .brief-copy p{border-top:1px solid #5c83ab;padding-top:26px}
+.ru-work .other-work a{max-width:32ch}
+.ru-work .other-work{flex-wrap:wrap}
+@media(max-width:950px){
+.ru-work .use-pair,.ru-work .method-story .product-shell,.ru-work .brief-copy{grid-template-columns:minmax(0,1fr);gap:20px}
+.ru-work .method-story h2{margin-bottom:0}
+.ru-work .product-hero h1{font-size:clamp(32px,7.9vw,55px)}
+.ru-work .other-work a{max-width:100%}
+}
+@media(max-width:500px){.ru-work .product-hero h1{font-size:clamp(28px,8vw,40px)}.ru-work .product-hero h1 span{display:inline}}

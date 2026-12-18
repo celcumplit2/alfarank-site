@@ -4,15 +4,15 @@ const {slug}=Astro.props;
 ---
 {slug==='redirect-analyzer'&&<>
  <div class="selector"><strong>Страницы WordPress</strong><label>Страница A<input data-text-a maxlength="120" value="Настройка доставки для магазина"/></label><label>Страница Б<input data-text-b maxlength="120" value="Настройка доставки для ресторана"/></label></div>
- <div class="workspace"><small>Сходство заголовков</small><h3 data-score>60%</h3><progress max="100" value="60"></progress><output aria-live="polite" data-common>Общие слова · настройка, доставки, для</output></div>
+ <div class="workspace"><small>Сходство заголовков</small><div class="ring-score"><h3 data-score>60%</h3></div><div class="matching"><span data-shared>Совпало 3</span><span data-distinct>Разных слов 5</span></div><progress max="100" value="60"></progress><output aria-live="polite" data-common>Общие слова · настройка, доставки, для</output></div>
 </>}
 {slug==='price-engine'&&<>
  <div class="selector"><strong>Пересчёт цен</strong><label>Коэффициент <b data-factor>1,08</b><input type="range" data-price min="70" max="150" value="108" step="1"/></label><button type="button" data-reset-price>Вернуть исходные цены</button></div>
- <div class="workspace"><small>Прайс · MDL</small><table><thead><tr><th>Товар</th><th>Было</th><th>Стало</th></tr></thead><tbody>{[['Стул',750],['Стол',4250],['Шкаф',5650]].map(([name,price])=><tr><td>{name}</td><td>{price}</td><td data-original={price}>{Number(price)*108/100}</td></tr>)}</tbody></table><output aria-live="polite" data-price-delta>Изменение · +8%</output></div>
+ <div class="workspace"><small>Прайс · MDL</small><table><thead><tr><th>Товар</th><th>Было</th><th>Стало</th></tr></thead><tbody>{[['Стул',750],['Стол',4250],['Шкаф',5650]].map(([name,price])=><tr><td><img class="price-thumb" src={media(name==='Стол'?'studio-desk.webp':name==='Стул'?'studio-chair.webp':'studio-closet.webp').src} alt="" loading="lazy"/>{name}</td><td>{price}</td><td data-original={price}>{Number(price)*108/100}</td></tr>)}</tbody></table><output aria-live="polite" data-price-delta>Изменение · +8%</output></div>
 </>}
 {slug==='socialpush'&&<>
  <div class="selector"><strong>Статья WordPress</strong><label>Заголовок<input maxlength="80" data-post-title value="Выставка откроется 12 апреля"/></label><label><input type="checkbox" data-summary checked/> Добавить описание</label></div>
- <div class="workspace"><small>Telegram · Предпросмотр</small><div class="message"><img src={media("studio-park.webp").src} alt="Весенняя выставка в парке" loading="lazy" style="display:block;width:100%;border-radius:9px;margin:0 0 12px"/><b data-post-preview>Выставка откроется 12 апреля</b><p data-summary-copy>Начало в 10:00. Встречаемся у главного входа в городской парк.</p><span>Читать статью ↗</span></div></div>
+ <div class="workspace"><small>Telegram · Предпросмотр</small><div class="message"><span class="channel-name">Городские события</span><img src={media("studio-park.webp").src} alt="Весенняя выставка в парке" loading="lazy" style="display:block;width:100%;border-radius:9px;margin:0 0 12px"/><b data-post-preview>Выставка откроется 12 апреля</b><p data-summary-copy>Начало в 10:00. Встречаемся у главного входа в городской парк.</p><span>Читать статью ↗</span></div></div>
 </>}
 {slug==='giftcard-builder'&&<>
  <div class="selector"><strong>Подарок</strong><label>Кому<input maxlength="30" data-recipient value="Мария" autocomplete="off"/></label><div class="choices">{[500,1000,1500].map(n=><button type="button" data-amount={n} aria-pressed={n===1000}>{n} MDL</button>)}</div></div>
@@ -39,7 +39,8 @@ for(const root of document.querySelectorAll<HTMLElement>('[data-workbench]')){
   root.addEventListener('input',()=>{
    const a=words('text-a'),b=words('text-b'),common=[...a].filter(t=>b.has(t)),all=new Set([...a,...b]);
    const score=all.size?Math.round(100*common.length/all.size):0;
-   write('score',score+'%');root.querySelector('progress')!.value=score;
+   write('score',score+'%');write('shared','Совпало '+common.length);write('distinct','Разных слов '+all.size);
+   root.querySelector<HTMLElement>('.ring-score')!.style.setProperty('--value',score+'%');root.querySelector('progress')!.value=score;
    write('common',!a.size||!b.size?'Заполните оба заголовка':common.length?'Общие слова · '+common.join(', '):'Общих слов нет');
   });
  }
