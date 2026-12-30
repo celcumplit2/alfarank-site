@@ -1,0 +1,23 @@
+Drone Universe III · Additional components only. Original fleet credits remain applicable. Selected components resized, recombined and retinted. Spider Tank maps optimized for runtime.
+
+scout III
+D55 · Advanced Unmanned VTOL Gunship · Vaportrash · https://sketchfab.com/3d-models/advanced-unmanned-vtol-gunship-b3d5a661ecad40378aa74b7fe9929073 · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+
+shooter III
+D64 · Railgun Turret · Yudha Mfr · https://sketchfab.com/3d-models/railgun-turret-1b079166156d406d87ee710bbc6a0233 · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+D55 · Advanced Unmanned VTOL Gunship · Vaportrash · https://sketchfab.com/3d-models/advanced-unmanned-vtol-gunship-b3d5a661ecad40378aa74b7fe9929073 · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+
+defender III
+D36 · Bipedal Mech · Nabo · https://sketchfab.com/3d-models/bipedal-mech-9271b28473454a53bf037963a2878338 · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+D68 · Sci-fi turbocharger · Nokken · https://sketchfab.com/3d-models/sci-fi-turbocharger-071da6d19c7541d7b3a87c3bc12085ca · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+D55 · Advanced Unmanned VTOL Gunship · Vaportrash · https://sketchfab.com/3d-models/advanced-unmanned-vtol-gunship-b3d5a661ecad40378aa74b7fe9929073 · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+
+support III
+D55 · Advanced Unmanned VTOL Gunship · Vaportrash · https://sketchfab.com/3d-models/advanced-unmanned-vtol-gunship-b3d5a661ecad40378aa74b7fe9929073 · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+
+siege III
+L50 · SPIDER TANK · leoxx300 · https://sketchfab.com/3d-models/spider-tank-a8cc68c0f2cb4829879489894ec43c6b · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+D62 · Sci-Fi Turret/Cannon · Goob · https://sketchfab.com/3d-models/sci-fi-turretcannon-b5d4095b0f824fbf99eb3b060ed9372c · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+D68 · Sci-fi turbocharger · Nokken · https://sketchfab.com/3d-models/sci-fi-turbocharger-071da6d19c7541d7b3a87c3bc12085ca · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+D55 · Advanced Unmanned VTOL Gunship · Vaportrash · https://sketchfab.com/3d-models/advanced-unmanned-vtol-gunship-b3d5a661ecad40378aa74b7fe9929073 · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+Selected donor surfaces have additional edge wear, scratches and roughness variation.

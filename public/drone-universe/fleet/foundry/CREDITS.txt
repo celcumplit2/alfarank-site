@@ -1,0 +1,157 @@
+Drone Universe • 50 машин
+Фрагменты исходных моделей переработаны, изменены геометрия, компоновка, материалы, окраска, анимация и разрешение текстур.
+Sketchfab • Creative Commons Attribution 4.0 • https://creativecommons.org/licenses/by/4.0/
+
+Bore • Авторские игровые стволы, крепления и детали корпуса Drone Universe
+0–4 • Узлы исходной пятёрки Drone Universe
+XORG / Sci-FiBuggy— Vijaysarathi
+https://sketchfab.com/3d-models/sci-fibuggy-1941c0860a2945719f3cf1971b54201e
+Predator LTA — Vijaysarathi
+https://sketchfab.com/3d-models/predator-lta-military-vehicle-93e430f5279e4139ab82e6aa791f2157
+Sci-Fi Infantry combat vehicle — Dim Bagautdinov
+https://sketchfab.com/3d-models/sci-fi-infantry-combat-vehicle-58054ae4535042639bbb489e1b952909
+Yellow Heavy Robot 8K — Martark (@adyatttt)
+https://sketchfab.com/3d-models/yellow-heavy-robot-8k-downloadable-8fe08c70a9e1479e8d35d47e68b15afc
+Walker Robot 422 — Dmitry Shark
+https://sketchfab.com/3d-models/walker-robot-422-637f76f7b5ea4d8aac02593c54f5532f
+Defender, Support и Siege также содержат детали mech TL-22 от Comrade1280
+https://sketchfab.com/3d-models/mech-tl-22-2694c68765aa4f67ab81a259ff39d654
+
+D13 • Mechanical Scorpion — SINNIK
+https://sketchfab.com/3d-models/mechanical-scorpion-098fe7f9592248a0be5b0d6d56cab056
+
+D16 • Sci - Fi Buggy — TiyaMakes
+https://sketchfab.com/3d-models/sci-fi-buggy-085bd97876a64eacbc041299ac945e9c
+
+D20 • Sci-fi Vehicle — D.Milekhin
+https://sketchfab.com/3d-models/sci-fi-vehicle-5c132357d52a4cc4b79b3f8481dd46c5
+
+D21 • Mars Rover — w82yuu
+https://sketchfab.com/3d-models/mars-rover-fa3ea873b12e4dd69ac970fd7c6fb066
+
+D23 • Armored Car — Fredrik Johansen
+https://sketchfab.com/3d-models/armored-car-1a3ffbb3ccea4c42a6cf6e81ca8216d2
+
+D25 • ARHAN P51 "VALTRA" — Mayess
+https://sketchfab.com/3d-models/arhan-p51-valtra-6f92e0acc0d44989a6ae3b74fc67cc62
+
+D29 • Sci Fi Tank Vehicle — TRYFIELD
+https://sketchfab.com/3d-models/sci-fi-tank-vehicle-7ace94de58a245d08b3890a61a137d00
+
+D36 • Bipedal Mech — Nabo
+https://sketchfab.com/3d-models/bipedal-mech-9271b28473454a53bf037963a2878338
+
+D38 • Mech Toad (Light Battle Suit) — N1K
+https://sketchfab.com/3d-models/mech-toad-light-battle-suit-96bec8f7ad1148da93088caed426e1eb
+
+D40 • Heavy evil mech concept ll — 3DWorkbench
+https://sketchfab.com/3d-models/heavy-evil-mech-concept-ll-8299454098ed416db02db2bbca148da0
+
+D41 • Mech Puma (Heavy Battle Suit) — N1K
+https://sketchfab.com/3d-models/mech-puma-heavy-battle-suit-29d02ce657704bf1a6b2376714a45991
+
+D42 • Heavy Mech Forest Variant - Rigged and Animated — HighPolyDensity
+https://sketchfab.com/3d-models/heavy-mech-forest-variant-rigged-and-animated-f1cae631be404ed1ae3e84073a96ecbb
+
+D43 • AR-22 Armadillo (Heavy Battle Mech) — N1K
+https://sketchfab.com/3d-models/ar-22-armadillo-heavy-battle-mech-6355e3510a544ce4bb219b0b5832933c
+
+D45 • W9231 Combat Mech (Rigged) — anusher3D
+https://sketchfab.com/3d-models/w9231-combat-mech-rigged-2388257bc61049bf841ea4094af7faa7
+
+D47 • Sci-fi Drone — JazOone
+https://sketchfab.com/3d-models/sci-fi-drone-ac4d06d3a46d4d9cbc5beb33b896cde0
+
+D51 • Quadcopter - C5100 — VIRKM
+https://sketchfab.com/3d-models/quadcopter-c5100-9c8f69ba7b544da5a74c08156f204b58
+
+D53 • Vtol Glider — VertaScan
+https://sketchfab.com/3d-models/vtol-glider-1a60b3a242ec43cdb5a71a3b7b7e7328
+
+D54 • Heavy VTOL gunship — Kai Xiang
+https://sketchfab.com/3d-models/heavy-vtol-gunship-86d336e0fa6f40329de8cda4a71d8a17
+
+D55 • Advanced Unmanned VTOL Gunship — Vaportrash
+https://sketchfab.com/3d-models/advanced-unmanned-vtol-gunship-b3d5a661ecad40378aa74b7fe9929073
+
+D58 • Sci-fi Turret 3 — everlasting17th
+https://sketchfab.com/3d-models/sci-fi-turret-3-28fb90b851b5454589f5170b08c8c66d
+
+D64 • Railgun Turret — Yudha Mfr
+https://sketchfab.com/3d-models/railgun-turret-1b079166156d406d87ee710bbc6a0233
+
+D65 • RAILGUN FBX MODEL 02 — eyewhel3
+https://sketchfab.com/3d-models/railgun-fbx-model-02-9b3ee25dad804064854bf0cedfddb11c
+
+D67 • Railgun turret — Obi-Wanya
+https://sketchfab.com/3d-models/railgun-turret-dec38c449d5c45b68201c7e7c4d14bb4
+
+D68 • Sci-fi turbocharger — Nokken
+https://sketchfab.com/3d-models/sci-fi-turbocharger-071da6d19c7541d7b3a87c3bc12085ca
+
+D69 • Sci-Fi Shield Generator — rivetech
+https://sketchfab.com/3d-models/sci-fi-shield-generator-e69f4eeaf4034cd2aee03b89396d1882
+
+D75 • Sci Fi Energy Core 1 — FilipZelinka
+https://sketchfab.com/3d-models/sci-fi-energy-core-1-a5aefe7b281f46529aed2ec9d873bc52
+
+D79 • Sci-fi Compact-Radar — JazOone
+https://sketchfab.com/3d-models/sci-fi-compact-radar-6a81f881ec3d4f11b45c4bdf32f30f8c
+
+D80 • HDR-O Radar CAT-19 — BlackMike
+https://sketchfab.com/3d-models/hdr-o-radar-cat-19-30ed76a6b4e44cf4b429a6d764e97054
+
+L50 • SPIDER TANK — leoxx300
+https://sketchfab.com/3d-models/spider-tank-a8cc68c0f2cb4829879489894ec43c6b
+
+Компоновка по файлам
+defender1.glb  —  2, D55, Bore
+defender10.glb  —  D41, L50, D43, D36, D55, D68, D75, D23, 4, Bore
+defender2.glb  —  D41, D36, D43, D55, D75, D23, Bore
+defender3.glb  —  4, 2, D41, D55, D43, D36, D75, Bore
+defender4.glb  —  D41, D40, D55, D43, D80, D75, Bore
+defender5.glb  —  D41, D45, D36, D75, D55, 2, D43, D23, Bore
+defender6.glb  —  L50, D43, D38, D58, D55, D36, D75, D23, D79, Bore
+defender7.glb  —  D41, D43, D38, D75, D55, D36, D80, D23, Bore
+defender8.glb  —  D41, D42, D43, D40, D55, D36, D75, D23, Bore
+defender9.glb  —  4, D41, D55, D36, D75, D79, D43, D38, D23, Bore
+scout1.glb  —  0, D55, D43, Bore
+scout10.glb  —  D21, D43, D68, D55, D40, D67, 1, D79, 0, D75, D23, Bore
+scout2.glb  —  D16, D21, D55, D23, 0, D79, Bore
+scout3.glb  —  D21, D64, D67, D55, D79, 0, D23, D75, Bore
+scout4.glb  —  3, D55, D68, 2, D36, 0, D75, D23, Bore
+scout5.glb  —  D25, 3, D58, D23, D75, D55, 0, Bore
+scout6.glb  —  L50, 4, D55, D23, D21, 0, D75, D43, Bore
+scout7.glb  —  D54, D55, D68, D75, D65, 0, D16, Bore
+scout8.glb  —  1, D41, D43, D55, D23, 0, D75, Bore
+scout9.glb  —  D20, D43, L50, D75, D55, D23, D79, 0, D21, Bore
+shooter1.glb  —  1, D55, 2, 0, Bore
+shooter10.glb  —  L50, D43, 4, D41, D55, D23, 0, D75, Bore
+shooter2.glb  —  D23, D64, D43, D75, D55, 4, 0, D79, Bore
+shooter3.glb  —  D21, D64, D79, D55, 0, D23, D75, Bore
+shooter4.glb  —  L50, 4, D55, D23, 0, D43, Bore
+shooter5.glb  —  D25, D41, D55, D23, 0, D75, Bore
+shooter6.glb  —  D13, D55, D64, D29, D68, 0, D23, D21, D75, Bore
+shooter7.glb  —  3, D47, D65, D40, D75, D55, D21, D23, 0, D43, Bore
+shooter8.glb  —  D20, D64, D42, D55, D23, D43, 0, Bore
+shooter9.glb  —  D54, D68, D64, D67, D75, D55, D23, 0, D21, D79, Bore
+siege1.glb  —  4, D55, D47, D75, L50, D36, Bore
+siege10.glb  —  L50, D41, D38, D55, D79, D43, D75, D36, D69, 4, Bore
+siege2.glb  —  L50, D43, D38, D40, D75, D55, D47, D36, Bore
+siege3.glb  —  4, L50, D43, D75, D55, Bore
+siege4.glb  —  L50, D38, D43, D55, D36, D80, D23, Bore
+siege5.glb  —  D41, D29, D55, L50, D38, D69, D75, D79, Bore
+siege6.glb  —  L50, D43, D41, D40, D55, D64, D75, D36, Bore
+siege7.glb  —  4, D43, D64, D47, D55, L50, D75, D36, Bore
+siege8.glb  —  L50, D45, D43, D36, D68, D55, 4, D29, D75, D69, Bore
+siege9.glb  —  D41, D13, D47, 4, D55, L50, D36, D75, D43, D38, D69, Bore
+support1.glb  —  3, D55, Bore
+support10.glb  —  L50, D54, D43, D55, D68, 3, D67, 2, Bore
+support2.glb  —  D51, D55, 2, D68, Bore
+support3.glb  —  D55, D68, 3, D79, D67, Bore
+support4.glb  —  D53, D55, D68, D40, D65, Bore
+support5.glb  —  L50, D55, D36, D75, D68, Bore
+support6.glb  —  D54, D47, D68, 4, D55, 2, Bore
+support7.glb  —  L50, D43, D68, D55, D38, D36, D75, Bore
+support8.glb  —  D13, D43, D55, D68, D64, D41, Bore
+support9.glb  —  D53, D21, D47, D55, D68, D40, D75, 2, Bore

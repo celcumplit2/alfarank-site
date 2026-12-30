@@ -1,0 +1,54 @@
+#wallet{color:var(--hot);font-weight:700;font-variant-numeric:tabular-nums}
+#levels{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:1.5vh 0 .8vh;grid-column:1/-1}
+#levels button{background:#0a1a25aa;border:1px solid #a2c5df50;border-radius:6px;text-align:left;font-weight:650;font-size:clamp(12px,1vw,17px);padding:1.3vh .63vw}
+#levels b{color:var(--hot);margin-right:.18em}
+#levels button[aria-pressed=true]{border-color:var(--hot);background:#ffcc601a}
+#levels button:hover{background:#ffffff16}
+#levels small{display:block;color:#afc8d6;font-weight:500;margin-top:4px;font-size:.86em}
+#terms{color:#c2e2ee;grid-column:1/-1;font-size:clamp(12px,1.03vw,16px);margin-top:2.2vh;line-height:1.3}
+#bay #trade,#bay #startBattle{position:static;margin:1.2vh 0 0;height:clamp(42px,7vh,70px);font:bold clamp(15px,1.35vw,24px) system-ui;color:#132532;background:var(--hot);border:0;border-radius:6px;grid-column:1/-1}
+#bay #trade:disabled{cursor:default;background:#223948;color:#b9cede;border:1px solid #bcd9eb30}
+#bay #trade:enabled:hover,#bay #startBattle:hover{background:#ffe3a1}
+#bay aside{min-height:0}
+#unitName{font-size:clamp(27px,min(3.85vw,6vh),74px);margin:1vh 0}
+#brief{margin-bottom:1.6vh;font-size:clamp(12px,min(1.2vw,2.15vh),20px)}
+#specs{gap:1.45vh}
+#info{gap:1vw}#info a{white-space:nowrap}
+@media(orientation:landscape) and (max-height:640px){
+ #specs{gap:.85vh;font-size:12px}#specs i{margin-top:.38vh}
+ #levels button{font-size:11px;padding:.75vh .4vw}#levels small{margin-top:1px}
+ #terms,#levels{margin-top:1vh}#brief{font-size:11px;margin-bottom:1vh}
+ #bay #trade,#bay #startBattle{height:36px;font-size:14px}
+ #info{font-size:10px}#wallet{font-size:13px}
+}
+@media(orientation:landscape) and (max-height:445px){
+ #brief,.eyebrow{display:none}#unitName{font-size:21px}
+ #terms{font-size:10px}#levels button{font-size:10px}
+ #specs i{display:none}#specs{font-size:11px}
+ #bay aside{max-height:100%;overflow:auto;justify-content:start;touch-action:pan-y}
+ #bay #trade,#bay #startBattle{min-height:30px;font-size:12px}
+}
+@media(orientation:portrait){
+ #wallet{font-size:12px}.mode{display:none}
+ #levels{margin:.35vh 0 1vh}#levels button{padding:.8vh 1.4vw;font-size:clamp(10px,2.9vw,15px)}
+ #levels small{margin-top:1px}#unitName{font-size:5.2vw}
+ #brief{margin:0;font-size:clamp(10px,2.73vw,15px)}
+ #terms{margin-top:1.25vh;font-size:clamp(10px,2.8vw,15px)}
+ #specs{gap:.6vh;margin-top:1vh}#info{font-size:10px}#how{display:none}
+ #bay #trade,#bay #startBattle{height:5.6vh}
+}
+@media(orientation:portrait) and (max-height:700px){
+ #specs i{display:none}#specs{font-size:11px}
+ #bay #trade,#bay #startBattle{min-height:35px;height:35px}
+}
+
+#levels{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:1.15vh 0 .3vh}
+#levels button{padding:.8vh 0;text-align:center;position:relative}
+#levels small{font-size:clamp(9px,.79vw,14px);overflow:hidden;text-overflow:ellipsis}
+#levels button[data-state=locked]:not([aria-pressed=true]) b{color:#8ea3b1}
+#levels button[data-state=owned]:before,#levels button[data-state=ready]:before{position:absolute;content:"";width:5px;height:5px;background:#75e2bc;top:6px;left:6px;border-radius:50%}
+#levels button[data-state=ready]:before{background:var(--hot)}
+#levels button[aria-pressed=true] small{color:var(--hot)}
+#levels b{margin:0}
+@media(orientation:portrait){#levels{margin-bottom:.5vh}#levels button{padding:.45vh 0}#levels small{font-size:clamp(9px,2.5vw,14px)}}
+@media(orientation:landscape) and (max-height:560px),(orientation:portrait) and (max-height:700px){#levels small{display:none}#levels{grid-template-columns:repeat(10,minmax(0,1fr))}#levels button:before{display:none}}
