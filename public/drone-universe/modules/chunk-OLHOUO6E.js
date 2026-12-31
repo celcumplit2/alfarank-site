@@ -1,0 +1,1 @@
+import{T as n,X as a}from"./chunk-NBFJ2TMH.js";var u=Array.from({length:8},(l,r)=>{let t=(r+.5)*Math.PI/4,s=Math.cos(t),i=Math.sin(t),e=(o,c)=>new n(s*o,c,i*o);return{frame:new a().makeRotationY(-t).multiply(new a().makeTranslation(0,0,1.34)),h:e(2.48,2.04),k:e(4.39,3.67),a:e(6.47,.04),phase:r%2*Math.PI}});export{u as a};
