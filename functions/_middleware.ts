@@ -138,11 +138,11 @@ export const onRequest: PagesFunction<Env> = async ({ request, env, next }) => {
   // Keep the public URL at the root. The underlying static files stay in the game directory.
   const gameRoot = onGameHost && url.pathname === "/" && isRead;
   const gameAsset = onGameHost && isRead &&
-    /^\/(?:(?:fleet|command)\/[a-z0-9_.\/-]+|(?:fleet|command)\/[a-z0-9_.\/-]+|(?:packs|terrain)\/[a-z0-9_.-]+|(?:boot|game)\.js|(?:hero|pick\d+)\.webp|licenses\.txt|4(?:_\d+\.png|\.gltf|\.bin))$/i.test(url.pathname);
+    /^\/(?:(?:fleet|command)\/[a-z0-9_.\/-]+|(?:fleet|command)\/[a-z0-9_.\/-]+|(?:packs|terrain|vfx)\/[a-z0-9_.-]+|(?:boot|game)\.js|(?:hero|pick\d+)\.webp|licenses\.txt|4(?:_\d+\.png|\.gltf|\.bin))$/i.test(url.pathname);
   if (gameRoot || gameAsset || gameEntry) {
     let page: Response;
     if (gameRoot || gameAsset) {
-      url.pathname = gameRoot && url.searchParams.has("deploy") ? gamePath + "battle/" : gamePath + url.pathname.slice(1);
+      url.pathname = gameRoot && (url.searchParams.has("deploy") || url.searchParams.has("vehicle")) ? gamePath + "battle/" : gamePath + url.pathname.slice(1);
       page = await next(new Request(url.toString(), request));
     } else {
       page = await next();

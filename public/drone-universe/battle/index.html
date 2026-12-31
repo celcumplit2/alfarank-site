@@ -130,16 +130,19 @@ body:not(.inBay) #licenses{display:none}
 @media(max-width:900px){#fleet button{font-size:clamp(9px,1.24vw,13px)}#fleet button[aria-pressed=true]:after{top:4px;left:4px;width:4px;height:4px}}
 @media(orientation:portrait){#fleet button{font-size:clamp(9px,2.6vw,16px)}#fleet{gap:1vw}#unitName{font-size:5.4vw}#fleet img{height:62%}}
 @media(max-width:360px){#fleet button{font-size:8px}}
-</style><link rel="stylesheet" href="/drone-universe/career.css">
+</style><link rel="stylesheet" href="/drone-universe/career.css?v=32">
 
+<link rel="stylesheet" href="/drone-universe/arsenal.css?v=32">
+<dialog id="workshop"><button id="wkDone">Готово ×</button><h2 id="wkTitle"></h2><div id="wkMode"></div><div id="wkList"></div></dialog>
+<button hidden id="smokeFire">Дым</button><button hidden id="auxFire">Доп.</button><button hidden id="modeFire">Режим</button>
 <canvas id=view></canvas><canvas id=ui></canvas><div id="load">
 <div class="sunDisc"></div><img class="hero" fetchpriority="high" src="./fleet/hero.webp" alt="">
 <div class="splashText"><svg viewBox="0 0 60 42" fill="currentColor" aria-hidden="true"><path d="M0 4h16l14 24L44 4h16L36 41H24z"/><path d="M21 4h18l-9 16z"/></svg><h1>DRONE<br>UNIVERSE</h1>
 <div class="progress" role="status"><span id="phase">Загрузка игры</span><b id="pct"></b></div><div id="track"><i></i></div>
 <button id="retry" hidden>Повторить</button></div></div>
 <main id="bay" hidden>
-<header><div class="brand"><svg viewBox="0 0 60 42" fill="currentColor" aria-hidden="true"><path d="M0 4h16l14 24L44 4h16L36 41H24z"/><path d="M21 4h18l-9 16z"/></svg>DRONE UNIVERSE</div><div class="mode"><i></i> Командный бой <b>3 × 3</b></div><div id="wallet"></div></header>
-<section id="studio" aria-label="Осмотр машины">
+<header><div class="brand"><svg viewBox="0 0 60 42" fill="currentColor" aria-hidden="true"><path d="M0 4h16l14 24L44 4h16L36 41H24z"/><path d="M21 4h18l-9 16z"/></svg>DRONE UNIVERSE</div><button id="trial">Полигон</button><div id="wallet"></div></header>
+<section id="studio" aria-label="Осмотр машины" style="position:relative"><button id="gear">Вооружение</button>
 <div id="pending" hidden></div><div class="deck"></div><div id="orbit" tabindex="0" role="group" aria-label="Вращайте машину перетаскиванием или стрелками. Плюс и минус меняют масштаб."></div>
 <div class="tools"><button id="less" aria-label="Отдалить">−</button><button id="more" aria-label="Приблизить">+</button></div>
 <div class="rotate"><svg width="24" height="15" viewBox="0 0 24 15" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 12C-3 12-3 2 12 2S27 11 16 12M9 9l3 3-3 2.5"/></svg>Потяните для поворота</div>
@@ -148,7 +151,7 @@ body:not(.inBay) #licenses{display:none}
 <aside><div class="eyebrow">Ветка развития <span id="slot"></span></div>
 <nav id="levels" aria-label="Уровни машины"><button></button><button></button><button></button></nav>
 <h2 id="unitName" aria-live="polite"></h2><p id="brief"></p>
-<div id="specs"><div><span>Прочность</span><b></b><i></i></div><div><span>Обзор</span><b></b><i></i></div><div><span>Дальность импульса</span><b></b><i></i></div><div><span>Урон</span><b></b><i></i></div><div><span>Перезарядка</span><b></b><i></i></div></div>
+<div id="specs"><div><span>Прочность</span><b></b><i></i></div><div><span>Обзор</span><b></b><i></i></div><div><span>Дальность огня</span><b></b><i></i></div><div><span>Урон</span><b></b><i></i></div><div><span>Перезарядка</span><b></b><i></i></div></div>
 <div id="terms" aria-live="polite"></div>
 <button id="trade" hidden></button>
 <button id="startBattle" hidden>Начать бой <span aria-hidden="true">⟶</span></button>
@@ -168,4 +171,4 @@ body:not(.inBay) #licenses{display:none}
 <button class="resume" id="continue">Продолжить</button>
 <button class="resume" id="again">Выбор машины</button></div>
 <a id="licenses" href="./licenses.txt" target="_blank" rel="noopener">Лицензии</a>
-<script id="entry" type="module" src="./boot.js" data-game="/drone-universe/game.js?v=07c"></script></html>
+<script id="entry" type="module" src="/drone-universe/boot.js?v=32" data-game="/drone-universe/game.js?v=32"></script></html>
