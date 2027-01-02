@@ -100,7 +100,7 @@ footer{left:1rem;right:1rem}
 #stage #preview{z-index:1;inset:21% 0 0 21%;width:49%;height:53%;object-fit:contain;filter:drop-shadow(0 1rem .7rem #0009)}
 #preview[hidden],#load:empty{display:none}
 #load{z-index:3;top:28%;left:47%;font:600 .8rem Arial;letter-spacing:.09rem;text-transform:uppercase;padding:.45rem .75rem;border-radius:.2rem;background:#071620db;color:#ffe2a2;pointer-events:auto}
-#stage[data-state=error] #load{cursor:pointer}
+#stage[data-state=error] #load,#stage[data-detail=failed] #load{cursor:pointer}
 .controls .bayMode{display:flex;margin-left:.56rem;background:#09141de8;border:1px solid var(--line);padding:.14rem;gap:.08rem}
 .controls .bayMode button{height:100%;width:auto;padding:0 .85rem;border:0;font-size:.88rem;white-space:nowrap;color:#c5d1de;background:transparent}
 .controls .bayMode button[aria-pressed=true]{color:#191607;background:#ffb637}
@@ -116,3 +116,196 @@ footer{left:1rem;right:1rem}
 @media(max-aspect-ratio:6/5){
  .home:before,.mod:before{background:linear-gradient(#06121d66,transparent 43%,#07111d88 63%,#07111d 77%),url(bay.webp) center top/auto 78% no-repeat}
 }
+
+/* Fast bay only. Keep all controls and the full depot layers in place. */
+:is(.home,.mod):has(#stage[data-mode=fast])::before{
+ background:
+ radial-gradient(ellipse 42% 35% at 46% 63%,#217da94a,transparent 90%),
+ radial-gradient(ellipse 58% 58% at 46% 35%,#24495b 0%,#112934 52%,#07141f 89%),
+ #07141f
+}
+#stage[data-mode=fast]::before{
+ content:'';position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(90deg,#89dae712 1px,transparent 1px),linear-gradient(#89dae70b 1px,transparent 1px);
+ background-size:4.25rem 4.25rem;
+ mask-image:radial-gradient(ellipse at 46% 42%,#000 10%,transparent 68%)
+}
+
+/* Orbital deck */
+:root{--ice:#74efff;--foil:#8cdafa66;--cut:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));--deck:linear-gradient(118deg,#12364df7,#061321f7 58%,#102338fa);--amber:#ffbd51}
+main{--a:var(--amber);--soft:#aecadf;--line:#77cce745}
+main:is(.tree,.user,.medal):before{background:url(orbit.svg) center/cover,radial-gradient(ellipse 32% 1% at 80% 17%,#a1ffff,transparent 75%),radial-gradient(circle at 80% 17%,#eaffff,#37cfff77 3%,#335aff22 16%,transparent 32%),radial-gradient(ellipse 97% 125% at 105% 138%,#030812 78%,#092548 93%,#17528a 98%,#8deaff 99.85%,#2db6ff77 100%,#16467555 102%,transparent 107%),linear-gradient(115deg,#040916,#0e2240 70%,#060e1b)}
+main:is(.tree,.user,.medal):after{background:linear-gradient(90deg,#050b18a3,transparent 78%),linear-gradient(transparent 65%,#030918bb);backdrop-filter:none}
+main:is(.home,.mod):not(.inspect) #app:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#041527a1,transparent 28%,transparent 72%,#00132999),linear-gradient(#01234388,transparent 34%,transparent 62%,#03142488 76%,#020816 96%)}
+main header{background:linear-gradient(108deg,#10304a,#061222 21%,#050d1b 74%,#112538);border-color:#4684a9;box-shadow:0 4px 24px #0007,inset 0 -3px #061321}
+header .brand{color:white;letter-spacing:.055em}
+header .logo{filter:drop-shadow(0 0 8px #ff9d0045)}
+header nav button{color:#b6cce0;letter-spacing:.055em;position:relative}
+header nav button svg,.pilot svg,.kit button svg:first-child,.grid strong svg,.stat svg,.controls svg,.arsenalLink svg{color:var(--ice)}
+header nav button.active{background:linear-gradient(#1486b922,#23cfff42);box-shadow:inset 0 -3px var(--ice);color:white;text-shadow:0 0 10px #52deff}
+header nav button.active:before{content:"";position:absolute;bottom:2px;border:5px solid transparent;border-bottom-color:var(--ice)}
+header .rangeMode,header .rangeMode.on{border-radius:0;clip-path:var(--cut);background:#0b2835;color:#aaffef;border-color:#51ffe0aa}
+.rangeMode:before{content:"";width:6px;height:6px;background:currentColor;box-shadow:0 0 8px;border-radius:100%}
+header .rangeMode:not(.on){color:#ffcc72;border-color:#ffbb6099}
+main h1,main h2,#wkTitle{font-style:italic;letter-spacing:.005em;text-shadow:0 2px 3px #0009,0 0 19px #6ccfff45}
+main .kicker{color:var(--ice)}
+main .state{margin-bottom:.85rem}
+main .panel,main .kit button:not(.textBtn),#workshop[open]{background:linear-gradient(90deg,var(--ice) 0 46px,transparent 46px) top left/100% 2px no-repeat,repeating-linear-gradient(125deg,#75ccff22 0 3px,transparent 3px 6px) bottom right/4rem 5px no-repeat,var(--deck);border:1px solid var(--foil);clip-path:var(--cut);border-radius:0}
+main .spec h3{font-style:italic;letter-spacing:.04em}
+main .track{height:.38rem;background:#264159;mask:repeating-linear-gradient(90deg,black 0 calc(5% - 2px),transparent calc(5% - 2px) 5%)}
+main .track i,#load #track i{background:linear-gradient(90deg,#277cc6,#66faff)}
+main .outline,main .controls>button,main .bayMode,#workshop button,#load button:not(#retry),#load a{background:linear-gradient(120deg,#163b51ed,#071629f5);color:#e3f8ff;border:1px solid #67cfe994;border-radius:0}
+main .outline,main .kit button:not(.textBtn){clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)}
+main .designation .arsenalLink{height:auto;min-height:4rem;padding:.6rem 1rem;vertical-align:middle;text-align:left}
+.arsenalLink small{display:block;text-transform:none;color:var(--ice);font-size:.96rem;font-weight:500;letter-spacing:0;margin-top:.18rem}
+main .outline:enabled:hover,main .controls button:hover,main .kit button:enabled:hover,#workshop button:enabled:hover,#load button:enabled:hover{border-color:white;background-color:#2682a8;box-shadow:inset 0 0 20px #61dfff66;color:white}
+main .controls .bayMode button[aria-pressed=true]{background:#78e8ff;color:#021726}
+main .gold,#load #retry{color:#211405;background:repeating-linear-gradient(120deg,#fff1 0 2px,transparent 2px 6px) right/19% 100% no-repeat,linear-gradient(105deg,#ffdc78,#ffab28 75%,#ff861b);clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);box-shadow:inset 0 2px #fff29b,inset 0 -3px #ba5d13;font-style:italic;letter-spacing:.09em}
+main .gold:hover,#load #retry:hover{filter:brightness(1.17);color:black}
+main .hangbar{border-color:var(--foil);background:linear-gradient(90deg,var(--ice) 8%,transparent 8%) top left/100% 2px no-repeat}
+main .card{background:radial-gradient(ellipse at 50% 60%,#23547499,transparent 70%),linear-gradient(135deg,#172d42ec,#050f1ff5);border-color:#407192}
+main .hangbar .card{clip-path:var(--cut)}
+main .card img{transition:transform .2s;filter:drop-shadow(0 .42rem .18rem #010812)}
+main .card:hover img{transform:translateY(-3%) scale(1.055)}
+main .card:hover{border-color:#b0f7ff;color:white}
+main .card.active,main .kit button.active,#workshop #kitBar button[aria-pressed=true]{background:linear-gradient(125deg,#704221,#271a19 92%);border-color:var(--amber);color:#ffda87;box-shadow:inset 0 -3px var(--amber),inset 0 0 26px #ff9a1538}
+main .card.active:after{content:"";position:absolute;right:3px;top:3px;width:1.25rem;height:1.25rem;background:var(--amber);clip-path:polygon(100% 0,100% 100%,0 0)}
+main .hangbar .card.active:after{right:auto;left:0;top:auto;bottom:0;transform:rotate(180deg)}
+main .grid strong{display:flex;align-items:center;gap:.45rem}
+main .grid .card:not(.active,.locked){border-bottom-color:#5bc8ef}
+main .legend span:nth-child(2):before{background:var(--amber)}
+main .legend span:first-child:before{background:#5bc8ef}
+main .detail b{color:#e3faff}
+main .crest{background:radial-gradient(#256493,#071528);color:var(--ice)}
+main th,main .metrics label{color:var(--ice)}
+main .empty{background:linear-gradient(125deg,#113650dd,#021125d4)}
+#workshop::backdrop{background:#010915c9}
+#workshop[open]{padding:clamp(12px,2vw,26px);color:#f1fbff;max-height:95dvh}
+#workshop #wkTitle{font-size:clamp(20px,2.2vw,36px);text-transform:uppercase}
+#workshop #wkDone{background:#82e6ff;color:#061828;font-weight:800;clip-path:var(--cut)}
+#workshop #kitBar{height:auto;margin:12px 0}
+#workshop #kitBar button{clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);letter-spacing:.035em}
+#workshop #wkList{scrollbar-color:#53c6e6 #0b2539;scrollbar-width:thin;padding-right:5px}
+#workshop .kitFit>div{background:linear-gradient(#16415a,#0b2336);border-color:#4ccde8}
+#workshop .kitFit small,#workshop #wkList h3{color:var(--ice);letter-spacing:.08em}
+#workshop .weaponRow.equipped{border-left-color:#58ffd1;background:linear-gradient(100deg,#10454b,#0b2339)}
+#workshop button:disabled{color:#b8ccda;opacity:.75}
+#workshop .equipped button:disabled{color:#84ffdf;opacity:1;border-color:#5bfedf66;background:#0f383f}
+main button:focus-visible,main a:focus-visible,#workshop button:focus-visible{outline:2px solid white;outline-offset:-4px}
+@media(max-aspect-ratio:6/5){
+header nav button svg{display:block;width:1.7rem;height:1.7rem}
+header nav button{flex-direction:column;gap:.4rem}
+header aside{display:flex;position:absolute;right:1rem;bottom:3.8rem;z-index:4}
+header aside:has(.rangeMode){font-size:0;gap:0}
+header aside:has(.rangeMode)>*{display:none}
+header aside .rangeMode,header aside .rangeMode.on{position:static;display:flex;min-height:2.6rem;font-size:1rem}
+main header aside{bottom:.18rem;right:9rem}
+main footer{font-size:.83rem}
+main .designation .arsenalLink{padding:.55rem .75rem}
+main .grid strong{flex-direction:column;align-items:start}
+main .grid strong svg{width:1.8rem;height:1.8rem}
+main .grid{grid-template-columns:7rem repeat(10,9rem);scrollbar-color:var(--ice) #07162c}
+main .grid .card{height:clamp(5.65rem,11dvh,10.5rem)}
+main .grid img{height:70%}
+main .grid .card b{font-size:1rem}
+main .research{max-height:calc(100dvh - 24rem)}
+main .mod .controls,main.mod .controls{left:1rem;bottom:16rem}
+main .controls button{min-height:3.4rem}
+main .controls .bayMode button{min-height:3rem}
+main .detail>div{font-size:1.1rem}
+main .detail{padding:1.25rem}
+main .detail button,main .detail a{min-height:4rem}
+}
+@media(max-width:620px){
+#workshop[open]{width:96vw;max-height:94dvh}
+#workshop #wkList{max-height:61dvh}
+#workshop #kitBar{display:flex;flex-wrap:wrap;gap:4px}
+#workshop #kitBar button{min-height:34px;font-size:11px;flex:1 1 28%}
+#workshop .kitFit>div{padding:6px}
+}
+@media(prefers-reduced-motion:reduce){main *{transition:none!important}}
+main .legend{background:#041424eb;padding:.5rem .8rem;top:8.6rem;color:#dcf7ff}
+
+main.user:after{background:linear-gradient(#020c1c90,#050d19aa)}
+main .profile [data-c=export]{margin-left:1rem;font-size:1rem;padding:.45rem .8rem;border:1px solid var(--foil);background:#0b243b;color:var(--ice)}
+#load #retry,#load a{width:min(100%,435px);min-height:40px;margin:8px 0 0;box-sizing:border-box}
+#load a{display:flex;justify-content:center;align-items:center;text-decoration:none}
+#load a:hover{color:var(--ice);border-color:currentColor}
+#workshop .kitFit button{display:block;position:relative;text-align:left;font-weight:bold;font-size:13px;padding:9px 7px;border:0;border-top:2px solid #4ccde8;background:linear-gradient(#16415a,#0b2336);min-width:0;white-space:normal}
+#workshop .kitFit button:after{content:'›';position:absolute;right:6px;top:5px;color:var(--ice);font-size:16px}
+#workshop .kitFit button small{display:block;font-size:10px;margin-bottom:5px}
+@media(max-aspect-ratio:6/5){
+main .profile [data-c=export]{display:flex;margin:.55rem 0}
+main .kit .textBtn{text-shadow:0 1px 4px black;background:#051429cc}
+}
+@media(max-width:620px){#workshop .kitFit button{padding:6px;font-size:12px}}
+#workshop .kitFit button small{padding-right:14px}
+#workshop .kitFit button{flex:1 1 0}
+@media(max-width:620px){#workshop .kitFit button{flex:1 1 40%}}
+#load a{margin-left:0!important}
+
+main .designation .allMobile{display:none}
+@media(max-aspect-ratio:6/5){
+ main .designation .allMobile{display:inline-flex;vertical-align:middle;margin-left:.6rem;min-height:4rem}
+ main.home .spec{clip-path:none}
+}
+
+header .wallet{margin:0;gap:.8rem}
+header .wallet span{margin:0}
+header .wallet span:first-child svg{color:var(--amber)}
+.guideShort{display:none}
+@media(hover:hover){header nav button:not(.active):hover{background:#174361;color:white}}
+@media(max-aspect-ratio:6/5){
+ header nav button{font-size:.91rem;letter-spacing:.015em}
+ main .controls{align-items:stretch;gap:.32rem}
+ main .controls>button:not(.walk){width:3.7rem}
+ main .controls>button{min-height:4.1rem}
+ main .controls .bayMode button,main .controls .walk{font-size:1.05rem}
+ main .controls .bayMode button{padding:0 .55rem}
+ main .controls button svg{width:1.65rem;height:1.65rem}
+ main.home .spec button{min-height:3.8rem}
+ main .hangbar .card b{font-size:.92rem}
+ main:has(.wallet) .guideLong{display:none}
+ main:has(.wallet) .guideShort{display:inline}
+ main header aside{right:8rem;gap:.5rem}
+ main header aside .wallet{display:flex;flex-direction:column;align-items:end;gap:.05rem;font-size:.96rem;line-height:1.15}
+ main header aside .wallet svg{width:1.05rem;height:1.05rem}
+ main header aside .wallet span{gap:.3rem}
+ main header aside .rangeMode{min-height:2.65rem}
+}
+@media(max-height:500px) and (min-aspect-ratio:6/5){
+ main header{gap:1rem;padding:0 1.5rem}
+ header nav button{font-size:1.25rem;padding:0 .88rem;letter-spacing:0}
+ header .rangeMode,main .controls .bayMode button,main .controls .walk{font-size:1.19rem}
+ main .controls>button{min-height:3.8rem}
+ main .controls>button:not(.walk){width:3.8rem}
+ main .controls .bayMode button{min-height:3.35rem}
+ main .hangbar .card b,main .outline{font-size:1.25rem}
+ main .hangbar .gold{font-size:1.55rem;min-height:4rem}
+ main .arsenalLink small{font-size:1.18rem}
+}
+
+@media(max-aspect-ratio:6/5){
+ main .results .victory{display:grid;grid-template-columns:auto auto;column-gap:1.4rem;row-gap:.5rem;margin:2.6rem auto 1.8rem;align-items:center}
+ main .victory>svg{grid-row:1/3;width:5.4rem;height:5.4rem}
+ main .victory .kicker{font-size:1.08rem;letter-spacing:.1rem;white-space:nowrap}
+ main .victory h1{font-size:3.8rem;margin:0}
+ main .results .tabs button{min-height:4.5rem;font-size:1.16rem}
+ main .results td{height:4.7rem;font-size:1.21rem}
+ main .results th{font-size:1rem;letter-spacing:0}
+ main .results>.panel:has(table){padding:1.4rem 1.2rem}
+ main .results .leave>*{min-height:4.6rem}
+ main .results .report{display:grid;grid-template-columns:1fr;gap:.75rem;padding:1.6rem}
+ main .results .report img{width:100%;height:16rem}
+ main .results .report .metrics{margin-top:1.1rem}
+ main .results .report .metrics label{font-size:1.08rem}
+ main .results .reward{gap:2rem;padding:1.6rem}
+ main .results .reward label{font-size:1rem}
+}
+
+#startup{position:absolute;inset:0;display:grid;justify-items:center;align-content:center;text-align:center;background:#071723e6;font-size:clamp(14px,1.3vw,20px);pointer-events:auto}
+#startup strong{font-size:1.7em;font-style:italic;color:#eaf9ff}
+#startup p{max-width:min(88vw,32em);line-height:1.4}
+#startup button{min-height:44px;padding:0 1.4em;border:1px solid var(--ice);background:#102f46;color:var(--ice);font-size:1em}
+#startup:not(.delayed) button{animation:offerRetry 5s step-end backwards}
+@keyframes offerRetry{from{visibility:hidden}to{visibility:visible}}
